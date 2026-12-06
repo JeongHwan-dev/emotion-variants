@@ -56,7 +56,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
         env:
-          HUSKY: 0
+          VP_GIT_HOOKS: 0
 
       - name: Run ${{ matrix.script }}
         run: pnpm run ${{ matrix.script }}

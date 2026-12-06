@@ -1,8 +1,8 @@
-@import "tailwindcss";
-@import "fumadocs-ui/css/neutral.css";
-@import "fumadocs-ui/css/preset.css";
-@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
-@import "d2coding/d2coding-subset.css";
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+@import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+@import 'd2coding/d2coding-subset.css';
 
 /* `static` keeps the variable in the output even when only Emotion styles read it. */
 @theme static {
@@ -10,7 +10,7 @@
 }
 
 :root {
-  --font-sans: "Pretendard Variable", Pretendard, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Pretendard Variable', Pretendard, ui-sans-serif, system-ui, sans-serif;
   --font-mono: D2Coding, ui-monospace, SFMono-Regular, Menlo, monospace;
   --color-fd-primary: #c4399f;
   --color-fd-primary-foreground: #fff;

@@ -1,7 +1,7 @@
 packages:
-  - "."
-  - "examples/*"
-  - "docs"
+  - '.'
+  - 'examples/*'
+  - 'docs'
 
 # Moved from .npmrc: pnpm 11+ restricts .npmrc to auth/registry settings only.
 ignoreWorkspaceRootCheck: true
@@ -14,6 +14,18 @@ allowBuilds:
   esbuild: true
 
 overrides:
-  glob@^10: "^14.0.2"
-  uuid: "^11.1.1"
-  ws: "^8.23.0"
+  glob@^10: '^14.0.2'
+  uuid: '^11.1.1'
+  ws: '^8.23.0'
+  vite@*: 'catalog:'
+  vitest@*: 'catalog:'
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
+  vitest: 5.1.2
+  vite-plus: 1.9.0
+  '@vitest/coverage-v8': 5.1.2
+peerDependencyRules:
+  allowAny:
+    - vitest
+  allowedVersions:
+    vitest: '*'

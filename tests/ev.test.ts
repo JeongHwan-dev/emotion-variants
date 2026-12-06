@@ -1,7 +1,7 @@
 import { cache, css } from '@emotion/css';
 import createEmotion from '@emotion/css/create-instance';
 import type { SerializedStyles } from '@emotion/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 import { createClassName, createEv, ev } from '../src/ev';
 
 const { className, classNameMap } = createClassName(css);

@@ -1,10 +1,13 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "ignoreWorkspaces": ["docs", "examples/*"],
-  "lint-staged": false,
+  "ignoreIssues": {
+    "pnpm-workspace.yaml": ["catalog"]
+  },
   "workspaces": {
     ".": {
-      "project": ["src/**/*.ts", "tests/**/*.ts"]
+      "project": ["src/**/*.ts", "tests/**/*.ts"],
+      "ignoreDependencies": ["@commitlint/cli"]
     }
   }
 }

@@ -3,28 +3,31 @@
   "version": "3.0.0",
   "description": "Type-safe variant API for Emotion, with slots, extend, and responsive variants",
   "keywords": [
-    "emotion",
-    "variants",
-    "css-in-js",
-    "typescript",
-    "design-system",
-    "react",
-    "type-safe",
-    "slots",
-    "responsive",
     "compound-variants",
-    "styling"
+    "css-in-js",
+    "design-system",
+    "emotion",
+    "react",
+    "responsive",
+    "slots",
+    "styling",
+    "type-safe",
+    "typescript",
+    "variants"
   ],
-  "author": "Jeonghwan Park",
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/JeongHwan-dev/emotion-variants.git"
-  },
   "homepage": "https://emotion-variants.org",
   "bugs": {
     "url": "https://github.com/JeongHwan-dev/emotion-variants/issues"
   },
+  "license": "MIT",
+  "author": "Jeonghwan Park",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JeongHwan-dev/emotion-variants.git"
+  },
+  "files": [
+    "dist"
+  ],
   "type": "module",
   "sideEffects": false,
   "main": "./dist/index.cjs",
@@ -45,36 +48,29 @@
   "publishConfig": {
     "provenance": true
   },
-  "files": [
-    "dist"
-  ],
   "scripts": {
-    "build": "tsdown",
-    "dev": "tsdown --watch",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage",
+    "build": "vp pack",
+    "dev": "vp pack --watch",
+    "test": "vp test run",
+    "test:watch": "vp test",
+    "test:coverage": "vp test run --coverage",
     "test:types": "tsc --noEmit",
-    "lint": "biome lint .",
-    "lint:fix": "biome lint --write .",
-    "format": "biome format .",
-    "format:fix": "biome format --write .",
-    "check": "biome check .",
-    "check:fix": "biome check --write .",
+    "lint": "vp lint",
+    "lint:fix": "vp lint --fix",
+    "format": "vp fmt --check",
+    "format:fix": "vp fmt",
+    "check": "vp check",
+    "check:fix": "vp check --fix",
     "knip": "knip",
     "docs:dev": "pnpm build && pnpm --filter emotion-variants-docs dev",
     "docs:build": "pnpm build && pnpm --filter emotion-variants-docs build",
     "docs:preview": "pnpm --filter emotion-variants-docs preview",
     "prepublishOnly": "pnpm build",
-    "prepare": "husky",
+    "prepare": "vp config",
     "changeset": "changeset",
     "release": "changeset publish"
   },
-  "peerDependencies": {
-    "@emotion/react": "^11.0.0"
-  },
   "devDependencies": {
-    "@biomejs/biome": "^2.0.6",
     "@changesets/changelog-github": "^1.0.1",
     "@changesets/cli": "^3.0.2",
     "@commitlint/cli": "^21.3.0",
@@ -83,15 +79,16 @@
     "@emotion/react": "^11.13.5",
     "@types/node": "^22.0.0",
     "@types/react": "^18.3.12",
-    "@vitest/coverage-v8": "^5.1.0",
+    "@vitest/coverage-v8": "catalog:",
     "happy-dom": "^21.0.4",
-    "husky": "^9.1.7",
     "knip": "^6.34.0",
-    "lint-staged": "^16.2.7",
     "react": "^18.3.1",
-    "tsdown": "^0.23.0",
     "typescript": "^5.7.2",
-    "vitest": "^5.1.0"
+    "vite-plus": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "@emotion/react": "^11.0.0"
   },
   "packageManager": "pnpm@12.3.4"
 }

@@ -93,22 +93,22 @@ type OnlySlots<T, N extends string> = [N] extends [never]
 /**
  * Anything `ev()` returns, which is what `extend` accepts.
  */
-// biome-ignore lint/suspicious/noExplicitAny: matches an ev() result of any config
+// oxlint-disable-next-line typescript/no-explicit-any -- matches an ev() result of any config
 type AnyEv = EvFunction<any, any> | EvSlotsFunction<any, any, any>;
 
 /**
  * The slot names of the config being extended, or `never` when it has none.
  */
-// biome-ignore lint/suspicious/noExplicitAny: only the slot names are read
+// oxlint-disable-next-line typescript/no-explicit-any -- only the slot names are read
 type ParentSlots<E> = [E] extends [EvSlotsFunction<infer N, any, any>] ? N : never;
 
 /**
  * The variant configuration of the config being extended.
  */
-// biome-ignore lint/suspicious/noExplicitAny: only the variants are read
+// oxlint-disable-next-line typescript/no-explicit-any -- only the variants are read
 type ParentVariants<E> = [E] extends [EvFunction<infer P, any>]
   ? P
-  : // biome-ignore lint/suspicious/noExplicitAny: only the variants are read
+  : // oxlint-disable-next-line typescript/no-explicit-any -- only the variants are read
     [E] extends [EvSlotsFunction<any, infer P, any>]
     ? P
     : never;
@@ -150,7 +150,7 @@ export interface EvConfig<
    * variants, and default variants are inherited. A config with `slots` can only extend
    * one with `slots`
    */
-  // biome-ignore lint/suspicious/noExplicitAny: matches a slot function of any config
+  // oxlint-disable-next-line typescript/no-explicit-any -- matches a slot function of any config
   extend?: E & ([N] extends [never] ? unknown : EvSlotsFunction<any, any, any>);
   /** Base styles applied to all variants. Use `slots` instead when it is declared */
   base?: [N | ParentSlots<E>] extends [never] ? CSSObject : never;
@@ -281,9 +281,7 @@ export interface EvSlotsFunction<
    * @param variants - Optional variant values shared by every slot
    * @returns Style functions keyed by slot name
    */
-  (
-    variants?: EvVariants<T, B>,
-  ): {
+  (variants?: EvVariants<T, B>): {
     [K in N]: (slotVariants?: EvVariants<T, B>) => SerializedStyles[];
   };
 
@@ -409,7 +407,6 @@ export interface Ev<B extends string = never> {
    * <button className={className(button, { size: 'large', color: 'primary' })}>Click me</button>
    * ```
    */
-  // biome-ignore lint/style/useShorthandFunctionType: a call signature keeps the JSDoc on hover
   <
     T extends VariantConfig<Record<string, Record<string, CSSObject>>>,
     N extends string = never,
