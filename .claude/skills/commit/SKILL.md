@@ -39,16 +39,17 @@ These are the default types of `@commitlint/config-conventional`. `commitlint.co
 | Scope | Use for |
 | --- | --- |
 | `core` | `src/`, `tests/`, and the library README. Also the fallback when a change spans the project |
-| `docs` | The documentation site under `docs/` |
+| `site` | The documentation site under `docs/` |
 | `examples` | `examples/` |
 | `package` | `package.json` metadata and version bumps |
 | `deps` | Dependency changes and overrides |
-| `ci` | `.github/workflows/` |
+| `workflows` | `.github/workflows/` |
 | `github` | Other files under `.github/` |
 | `claude` | `CLAUDE.md` and `.claude/` |
 
 - Before inventing a scope, check which ones `git log --oneline -30` already uses. Nothing checks scope names, so a typo or a near-duplicate goes straight in.
 - Add a new scope to this table when you start using it.
+- Never use a scope that repeats the type, as in `ci(ci)` or `docs(docs)`.
 
 ## Examples
 
@@ -57,8 +58,8 @@ feat(core): add extend to build one ev() result on another
 fix(core): apply default variants when a prop is undefined
 refactor(core): build ev() results with expressions instead of mutation
 build(deps): override glob and uuid to clear Dependabot alerts
-ci(ci): set read-only token permissions
-docs(docs): use "Emotion Variants" as site name
+ci(workflows): set read-only token permissions
+docs(site): use "Emotion Variants" as site name
 ```
 
 ## Description
@@ -69,7 +70,7 @@ docs(docs): use "Emotion Variants" as site name
 
 ## Several things changed
 
-- With two or three targets, list the scopes with commas: `docs(docs,examples): rename the size variant`.
+- With two or three targets, list the scopes with commas: `docs(site,examples): rename the size variant`.
 - With more, use the area that covers them, or `core` when none does. Never drop the scope.
 - When the changes are different in kind, split them into separate commits.
 
