@@ -14,7 +14,7 @@ allowed-tools: Bash, Read, Glob, Grep, AskUserQuestion
 
 Type and scope are lowercase English, and the description is English. **The scope is required.** Never drop it, as in `ci: ...`.
 
-`commitlint` checks the type and the scope in the `commit-msg` hook (`commitlint.config.mjs`).
+`commitlint` checks the type and the scope in the `commit-msg` hook (`.vite-hooks/commit-msg`, `commitlint.config.mjs`).
 
 ## Type
 

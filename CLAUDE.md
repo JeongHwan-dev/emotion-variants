@@ -5,10 +5,10 @@ Type-safe variant API for Emotion, with slots, extend, and responsive variants.
 ## Commands
 
 ```bash
-pnpm build          # tsdown -> dist/
-pnpm test           # vitest run
+pnpm build          # vp pack (tsdown) -> dist/
+pnpm test           # vp test run (Vitest)
 pnpm test:types     # tsc --noEmit (src + tests)
-pnpm check          # biome lint + format (check:fix to write)
+pnpm check          # vp check: Oxfmt + Oxlint (check:fix to write)
 pnpm knip           # unused files, exports, dependencies
 pnpm docs:dev       # build the library, then run the docs site
 pnpm changeset      # add a changeset for a published change
@@ -22,7 +22,8 @@ A change is done when `pnpm test:types`, `pnpm check`, `pnpm test`, and `pnpm kn
 
 - Single published package at the repo root, inside a pnpm workspace that also holds `docs/` (Next.js + Fumadocs site, four locales) and `examples/design-system/` (Vite + Storybook).
 - `src/ev.ts` holds the implementation, `src/types.ts` holds every public type, and `src/index.ts` is the only entry point.
-- `tsdown` builds ESM (`.js`) and CJS (`.cjs`) with type definitions.
+- `vp pack` (tsdown) builds ESM (`.js`) and CJS (`.cjs`) with type definitions.
+- `vite.config.ts` holds the `pack`, `test`, `lint`, `fmt`, and `staged` config. Git hooks live in `.vite-hooks/`.
 - No runtime dependencies. The only peer dependency is `@emotion/react ^11`.
 - Tests live in `tests/`, not next to the source: `ev.test.ts` for runtime behavior, `types.test.ts` for type inference.
 

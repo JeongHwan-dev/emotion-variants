@@ -15,7 +15,7 @@ Review the files you were given. With no files given, review `git diff main...HE
 
 Read `CLAUDE.md` and the matching files in `.claude/rules/` first. They are the source of the conventions, so do not restate them from memory.
 
-1. **Public API and types**: Does inference still work for string, number, and boolean variants? Is there an `any` without a `biome-ignore` reason? Is every new public type exported from `src/index.ts`? Does an exported signature change in a way that breaks existing callers?
+1. **Public API and types**: Does inference still work for string, number, and boolean variants? Is there an `any` without an `oxlint-disable-next-line` reason? Is every new public type exported from `src/index.ts`? Does an exported signature change in a way that breaks existing callers?
 2. **TSDoc**: Does every new or changed export have a summary, `@param`, `@returns`, and an `@example` that matches the implementation?
 3. **Tests**: Does a behavior change have a runtime test in `tests/ev.test.ts` and a type test in `tests/types.test.ts`?
 4. **Docs**: Does a public API change update the same page in all four locales under `docs/content/docs/`?
@@ -40,5 +40,5 @@ What the change does well, if anything is worth noting.
 
 - Report only what you verified by reading the code. Every finding has a `file:line`.
 - With no findings, write "none". Do not pad the report.
-- Leave formatting and lint to Biome.
+- Leave formatting and lint to `vp check`.
 - Say which of the seven checks you could not complete, and why.
