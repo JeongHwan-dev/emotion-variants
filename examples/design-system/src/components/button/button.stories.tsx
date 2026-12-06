@@ -1,5 +1,5 @@
 /** @jsxImportSource @emotion/react */
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ComponentProps } from 'react';
 import { Button } from './button';
 
