@@ -43,7 +43,7 @@ These are the default types of `@commitlint/config-conventional`. `commitlint.co
 | `examples` | `examples/` |
 | `package` | `package.json` metadata and version bumps |
 | `deps` | Dependency changes and overrides |
-| `ci` | `.github/workflows/` |
+| `workflows` | `.github/workflows/` |
 | `github` | Other files under `.github/` |
 | `claude` | `CLAUDE.md` and `.claude/` |
 
@@ -57,7 +57,7 @@ feat(core): add extend to build one ev() result on another
 fix(core): apply default variants when a prop is undefined
 refactor(core): build ev() results with expressions instead of mutation
 build(deps): override glob and uuid to clear Dependabot alerts
-ci(ci): set read-only token permissions
+ci(workflows): set read-only token permissions
 docs(docs): use "Emotion Variants" as site name
 ```
 
