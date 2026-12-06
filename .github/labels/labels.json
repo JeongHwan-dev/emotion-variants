@@ -10,16 +10,6 @@
     "color": "#FF6B6B"
   },
   {
-    "name": "🚑 hotfix",
-    "description": "Hotfix",
-    "color": "#FF4444"
-  },
-  {
-    "name": "💥 breaking",
-    "description": "Breaking change",
-    "color": "#C40948"
-  },
-  {
     "name": "⚡ perf",
     "description": "Performance improvement",
     "color": "#FDB813"
@@ -45,23 +35,18 @@
     "color": "#FF69B4"
   },
   {
+    "name": "📦 build",
+    "description": "Build system, bundler, or dependency changes",
+    "color": "#8B5A2B"
+  },
+  {
     "name": "🔧 chore",
-    "description": "Build, package updates, or other non-functional changes",
+    "description": "Other changes that do not touch src or tests",
     "color": "#808080"
   },
   {
     "name": "👷 ci",
     "description": "CI/CD configuration changes",
     "color": "#FF8C00"
-  },
-  {
-    "name": "🗑️ remove",
-    "description": "Remove unused code or files",
-    "color": "#FF7F50"
-  },
-  {
-    "name": "⏪ revert",
-    "description": "Revert previous commit",
-    "color": "#9370DB"
   }
 ]

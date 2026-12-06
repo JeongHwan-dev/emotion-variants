@@ -5,6 +5,7 @@
  * - .github/labels/labels.json (used by sync-labels-to-github workflow)
  * - .github/labels/labeler.yml (for GitHub Actions labeler)
  * - commitizen.config.mjs (commit type selection list)
+ * - commitlint.config.mjs (allowed commit types)
  *
  * Auto-sync: When this file is changed in a PR, GitHub Actions will automatically update related files and add a commit.
  */
@@ -22,20 +23,6 @@ export const LABELS = [
     description: 'Bug fix',
     emoji: '🐛',
     color: '#FF6B6B',
-    isCommitType: true,
-  },
-  {
-    value: 'hotfix',
-    description: 'Hotfix',
-    emoji: '🚑',
-    color: '#FF4444',
-    isCommitType: true,
-  },
-  {
-    value: 'breaking',
-    description: 'Breaking change',
-    emoji: '💥',
-    color: '#C40948',
     isCommitType: true,
   },
   {
@@ -74,8 +61,15 @@ export const LABELS = [
     isCommitType: true,
   },
   {
+    value: 'build',
+    description: 'Build system, bundler, or dependency changes',
+    emoji: '📦',
+    color: '#8B5A2B',
+    isCommitType: true,
+  },
+  {
     value: 'chore',
-    description: 'Build, package updates, or other non-functional changes',
+    description: 'Other changes that do not touch src or tests',
     emoji: '🔧',
     color: '#808080',
     isCommitType: true,
@@ -85,20 +79,6 @@ export const LABELS = [
     description: 'CI/CD configuration changes',
     emoji: '👷',
     color: '#FF8C00',
-    isCommitType: true,
-  },
-  {
-    value: 'remove',
-    description: 'Remove unused code or files',
-    emoji: '🗑️',
-    color: '#FF7F50',
-    isCommitType: true,
-  },
-  {
-    value: 'revert',
-    description: 'Revert previous commit',
-    emoji: '⏪',
-    color: '#9370DB',
     isCommitType: true,
   },
 ];

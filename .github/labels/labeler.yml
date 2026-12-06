@@ -4,12 +4,6 @@
 🐛 fix:
   - head-branch: ['fix/']
 
-🚑 hotfix:
-  - head-branch: ['hotfix/']
-
-💥 breaking:
-  - head-branch: ['breaking/']
-
 ⚡ perf:
   - head-branch: ['perf/']
 
@@ -25,14 +19,11 @@
 💄 style:
   - head-branch: ['style/']
 
+📦 build:
+  - head-branch: ['build/']
+
 🔧 chore:
   - head-branch: ['chore/']
 
 👷 ci:
   - head-branch: ['ci/']
-
-🗑️ remove:
-  - head-branch: ['remove/']
-
-⏪ revert:
-  - head-branch: ['revert/']
