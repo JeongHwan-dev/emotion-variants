@@ -25,7 +25,9 @@ function remarkDropH1() {
   return function drop(node: Node) {
     if (!node.children) return;
     node.children = node.children.filter((child) => child.type !== 'heading' || child.depth !== 1);
-    node.children.forEach(drop);
+    for (const child of node.children) {
+      drop(child);
+    }
   };
 }
 

@@ -320,6 +320,7 @@ export function createClassName(css: (...styles: SerializedStyles[]) => string):
  * Declare the breakpoints once, mobile first, and every variant prop of the returned
  * `ev` also takes an object keyed by `initial` and the breakpoint names.
  *
+ * @param options - Responsive configuration
  * @param options.breakpoints - Media queries keyed by breakpoint name, smallest first
  * @returns An object holding the configured `ev` function
  *

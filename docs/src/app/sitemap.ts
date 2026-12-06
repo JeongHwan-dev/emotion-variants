@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
-import { i18n, type Lang } from '@/lib/i18n';
+import { i18n } from '@/lib/i18n';
+import type { Lang } from '@/lib/i18n';
 import { alternateLanguages, home, SITE } from '@/lib/site';
 import { source } from '@/lib/source';
 
