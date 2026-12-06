@@ -12,7 +12,7 @@ allowed-tools: Bash, AskUserQuestion
 type/short-topic
 ```
 
-- **type**: the same list as commits, from `.github/labels/labels.config.mjs`.
+- **type**: the same list as commits, the default types of `@commitlint/config-conventional` (see the commit skill).
 - **short-topic**: English, lowercase letters, digits, and hyphens only, three or four words at most.
 
 Examples: `feat/slots`, `docs/fumadocs`, `ci/ci-permissions`, `fix/boolean-default-variant`.

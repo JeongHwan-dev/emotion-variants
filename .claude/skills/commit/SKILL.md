@@ -30,8 +30,9 @@ Type and scope are lowercase English, and the description is English. **The scop
 | `refactor` | A structural change with no behavior change |
 | `perf` | A performance improvement |
 | `test` | Adding or changing tests |
+| `revert` | Reverting an earlier commit |
 
-The list lives in `.github/labels/labels.config.mjs`, which also feeds commitizen, commitlint, and the PR labels. To change a type, edit that file and run `pnpm generate:labels`.
+These are the default types of `@commitlint/config-conventional`. `commitlint.config.mjs` does not override them.
 
 ## Scope
 
