@@ -1,4 +1,5 @@
-import { i18n, type Lang } from './i18n';
+import { i18n } from './i18n';
+import type { Lang } from './i18n';
 
 export const SITE = 'https://emotion-variants.org';
 
