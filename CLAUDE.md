@@ -1,0 +1,44 @@
+# emotion-variants
+
+Type-safe variant API for Emotion, with slots, extend, and responsive variants.
+
+## Commands
+
+```bash
+pnpm build          # tsdown -> dist/
+pnpm test           # vitest run
+pnpm test:types     # tsc --noEmit (src + tests)
+pnpm check          # biome lint + format (check:fix to write)
+pnpm knip           # unused files, exports, dependencies
+pnpm docs:dev       # build the library, then run the docs site
+pnpm changeset      # add a changeset for a published change
+```
+
+## Done criteria
+
+A change is done when `pnpm test:types`, `pnpm check`, `pnpm test`, and `pnpm knip` all pass.
+
+## Architecture
+
+- Single published package at the repo root, inside a pnpm workspace that also holds `docs/` (Next.js + Fumadocs site, four locales) and `examples/design-system/` (Vite + Storybook).
+- `src/ev.ts` holds the implementation, `src/types.ts` holds every public type, and `src/index.ts` is the only entry point.
+- `tsdown` builds ESM (`.js`) and CJS (`.cjs`) with type definitions.
+- No runtime dependencies. The only peer dependency is `@emotion/react ^11`.
+- Tests live in `tests/`, not next to the source: `ev.test.ts` for runtime behavior, `types.test.ts` for type inference.
+
+## Conventions
+
+- Never import `@emotion/css` in `src`. Users pass their own `css` function through `createClassName(css)`.
+- Named exports only. Import types with `import type`.
+- Change a public API in this order: `src/types.ts`, `src/ev.ts`, `src/index.ts`, `tests/`, `docs/`.
+- Prefix thrown error messages with `[emotion-variants]`.
+- A change to what npm publishes (`src/`, `README.md`, or the published fields of `package.json`) needs a changeset file (`pnpm changeset`) in the same PR. Changes to the docs site, examples, CI, and tooling do not.
+- Commits follow `type(scope): subject` with a required scope and a lowercase imperative English subject. Branches are named `type/short-topic` and PRs target `main`.
+
+Path-scoped rules in `.claude/rules/` add detail for `src/`, `tests/`, and `docs/content/`.
+
+## Agents & Skills
+
+- `.claude/skills/commit`, `branch`, `pr`: the git workflow for this repo. Each one shows a draft and waits for approval before it acts.
+- `.claude/agents/code-reviewer`: read-only review of the current branch against the conventions above.
+- `.claude/agents/doc-writer`: writes and fixes TSDoc without touching code.

@@ -1,0 +1,45 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm build)",
+      "Bash(pnpm test)",
+      "Bash(pnpm test *)",
+      "Bash(pnpm test:types)",
+      "Bash(pnpm test:coverage)",
+      "Bash(pnpm lint)",
+      "Bash(pnpm lint:fix)",
+      "Bash(pnpm format)",
+      "Bash(pnpm format:fix)",
+      "Bash(pnpm check)",
+      "Bash(pnpm check:fix)",
+      "Bash(pnpm knip)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r \".tool_response.filePath // .tool_input.file_path\" | { read -r f; case \"$f\" in *.ts|*.tsx|*.mts|*.mjs|*.cjs|*.json) cd \"$CLAUDE_PROJECT_DIR\" && pnpm exec biome format --write \"$f\" ;; esac; } >/dev/null 2>&1 || true",
+            "timeout": 30,
+            "statusMessage": "Formatting"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -e \".stop_hook_active\" >/dev/null && exit 0; cd \"$CLAUDE_PROJECT_DIR\" || exit 0; [ -z \"$(git status --porcelain -- \"src/*.ts\" \"tests/*.ts\")\" ] && exit 0; pnpm test:types >&2 || exit 2",
+            "timeout": 60,
+            "statusMessage": "Type checking"
+          }
+        ]
+      }
+    ]
+  }
+}
