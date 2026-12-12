@@ -1,0 +1,117 @@
+# Contributing to emotion-variants
+
+Thanks for your interest in contributing! Bug reports, docs fixes, and pull requests are all welcome.
+
+For anything bigger than a small fix, please [open an issue](https://github.com/JeongHwan-dev/emotion-variants/issues) first so we can agree on the approach before you write code.
+
+## Getting started
+
+You need Node.js 22 or later and pnpm. The pnpm version is pinned in the `packageManager` field of `package.json`, so running `corepack enable` picks the right one.
+
+```bash
+git clone https://github.com/<your-username>/emotion-variants.git
+cd emotion-variants
+pnpm install
+```
+
+`pnpm install` also sets up the git hooks in `.vite-hooks/`, which format staged files and lint commit messages.
+
+## Project layout
+
+The published package lives at the repository root, inside a pnpm workspace.
+
+| Path                      | Contents                                                      |
+| ------------------------- | ------------------------------------------------------------- |
+| `src/ev.ts`               | The implementation                                            |
+| `src/types.ts`            | Every public type                                             |
+| `src/index.ts`            | The only entry point                                          |
+| `tests/`                  | `ev.test.ts` for runtime behavior, `types.test.ts` for types  |
+| `docs/`                   | The documentation site (Next.js + Fumadocs, four locales)     |
+| `examples/design-system/` | An example design system (Vite + Storybook)                   |
+
+The library has no runtime dependencies. The only peer dependency is `@emotion/react`.
+
+## Commands
+
+```bash
+pnpm build          # build ESM, CJS, and type definitions to dist/
+pnpm test           # run the tests (Vitest)
+pnpm test:types     # type-check src and tests
+pnpm check          # format and lint check (check:fix to write)
+pnpm knip           # find unused files, exports, and dependencies
+pnpm docs:dev       # build the library, then run the docs site
+pnpm changeset      # add a changeset for a published change
+```
+
+## Coding conventions
+
+- Never import `@emotion/css` in `src`. Users pass their own `css` function through `createClassName(css)`.
+- Use named exports only, and import types with `import type`.
+- Prefix thrown error messages with `[emotion-variants]`.
+- Change a public API in this order: `src/types.ts`, `src/ev.ts`, `src/index.ts`, `tests/`, `docs/`.
+- Cover runtime changes in `tests/ev.test.ts` and type inference changes in `tests/types.test.ts`.
+
+## Working on the docs
+
+```bash
+pnpm docs:dev     # start the Next.js dev server
+pnpm docs:build   # static export to docs/out, then a link check
+```
+
+Pages live in `docs/content/docs/<lang>/`: `en` (English), `ko` (Korean), `ja` (Japanese), and `zh` (Simplified Chinese).
+
+- `en` is the source. Edit the same page in all four locales in one change.
+- Adding, renaming, or removing a page also updates `meta.json` in each locale.
+- Code samples must match the current public API, and stay the same in every locale. Only prose and code comments are translated.
+- Run `pnpm docs:build` after adding or renaming a page or heading to catch broken links.
+
+If you can't translate a page, open the pull request anyway and say so. We'll help fill in the rest.
+
+## Commits and branches
+
+Commits follow [Conventional Commits](https://www.conventionalcommits.org/) and are checked by commitlint:
+
+```
+type(scope): subject
+```
+
+- The scope is required, for example `core`, `docs`, `ci`, or `deps`.
+- Write the subject in lowercase imperative English, such as `fix(core): handle boolean default variants`.
+
+Name branches `type/short-topic`, such as `feat/slots` or `fix/boolean-default-variant`.
+
+## Pull requests
+
+1. Branch from `main` and open the pull request against `main`.
+2. Fill in the pull request template. A short briefing a reviewer can read in a minute is enough.
+3. Make sure these pass locally. CI runs the same checks:
+
+   ```bash
+   pnpm test:types
+   pnpm check
+   pnpm test
+   pnpm knip
+   ```
+
+4. Add a changeset if your change affects the published package (see below).
+
+Pull requests are squash-merged, so the title becomes the commit on `main`. Use the same `type(scope): subject` format for it.
+
+## Changesets and releases
+
+This project uses [changesets](https://github.com/changesets/changesets) for versioning and the changelog.
+
+A change to what npm publishes (`src/`, `README.md`, or the published fields of `package.json`) needs a changeset in the same pull request. Changes to the docs site, examples, CI, and tooling don't.
+
+1. Run `pnpm changeset`, pick a bump type, and write a short summary.
+2. Commit the generated file in `.changeset/` along with your change.
+3. Once merged into `main`, a `release: version packages` pull request is opened automatically, carrying the version bump and the changelog entry.
+4. Merging that pull request publishes the new version to npm and creates the git tag and GitHub release.
+
+## Reporting security issues
+
+Please don't open a public issue for a vulnerability. Follow [SECURITY.md](./SECURITY.md) instead.
+
+## License
+
+By contributing, you agree that your contributions are licensed under the [MIT License](./LICENSE.md).
