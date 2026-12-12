@@ -215,6 +215,24 @@ export type EvVariants<
 export type VariantProps<T> = T extends (variants?: infer P) => unknown ? NonNullable<P> : never;
 
 /**
+ * The variant props of an `ev()` result with some of them made required.
+ *
+ * @typeParam T - The type of a function returned by `ev()`, e.g. `typeof button`
+ * @typeParam K - The variant keys to require. Every key when omitted
+ *
+ * @example
+ * ```typescript
+ * type ButtonVariants = RequiredVariantProps<typeof button, 'size'>;
+ * // { color?: 'primary' | 'secondary' } & { size: 'small' | 'large' }
+ * ```
+ */
+export type RequiredVariantProps<T, K extends keyof VariantProps<T> = keyof VariantProps<T>> = [
+  VariantProps<T>,
+] extends [never]
+  ? never
+  : Omit<VariantProps<T>, K> & Required<Pick<VariantProps<T>, K>>;
+
+/**
  * Class names generated for the base style and each variant value.
  *
  * Returned by the `classNameMap` helper from `createClassName`.

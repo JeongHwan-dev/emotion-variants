@@ -15,6 +15,7 @@ import type {
   EvFunction,
   EvSlotsFunction,
   EvVariants,
+  RequiredVariantProps,
   VariantConfig,
   VariantKeys,
   VariantProps,
@@ -133,6 +134,19 @@ type ButtonVariants = VariantProps<typeof button>;
 ```
 
 它解析出的类型与 `EvVariants<T, B>` 相同，但你不必写出 `T` 或 `B`。
+
+### `RequiredVariantProps<T, K>`
+
+把 `VariantProps<T>` 中 `K` 对应的键变为必填的类型。省略 `K` 时所有键都是必填。
+
+```typescript
+import type { RequiredVariantProps } from 'emotion-variants';
+
+type ButtonVariants = RequiredVariantProps<typeof button, 'size'>;
+// { color?: 'primary' | 'secondary' } & { size: 'small' | 'large' }
+```
+
+改变的只有类型。函数本身仍然把所有 variant 当作可选来接收。
 
 ### `EvClassNameMap<T>`
 
