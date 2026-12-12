@@ -135,7 +135,7 @@ type ButtonVariants = VariantProps<typeof button>;
 
 ### `RequiredVariantProps<T, K>`
 
-`VariantProps<T>`에서 `K`에 해당하는 key를 필수로 만든 타입이에요. `K`를 생략하면 모든 key가 필수예요.
+`VariantProps<T>`에서 `K`에 해당하는 키를 필수로 만든 타입이에요. `K`를 생략하면 모든 키가 필수예요.
 
 ```typescript
 import type { RequiredVariantProps } from 'emotion-variants';
@@ -144,7 +144,7 @@ type ButtonVariants = RequiredVariantProps<typeof button, 'size'>;
 // { color?: 'primary' | 'secondary' } & { size: 'small' | 'large' }
 ```
 
-타입만 바뀌어요. 함수 자체는 여전히 모든 variant를 optional로 받아요.
+타입만 바뀌어요. 함수 자체는 여전히 모든 variant를 선택으로 받아요.
 
 ### `EvClassNameMap<T>`
 

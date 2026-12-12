@@ -226,11 +226,11 @@ export type VariantProps<T> = T extends (variants?: infer P) => unknown ? NonNul
  * // { color?: 'primary' | 'secondary' } & { size: 'small' | 'large' }
  * ```
  */
-export type RequiredVariantProps<T, K extends keyof VariantProps<T> = keyof VariantProps<T>> = Omit<
+export type RequiredVariantProps<T, K extends keyof VariantProps<T> = keyof VariantProps<T>> = [
   VariantProps<T>,
-  K
-> &
-  Required<Pick<VariantProps<T>, K>>;
+] extends [never]
+  ? never
+  : Omit<VariantProps<T>, K> & Required<Pick<VariantProps<T>, K>>;
 
 /**
  * Class names generated for the base style and each variant value.

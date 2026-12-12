@@ -233,6 +233,60 @@ describe('ev - Type Tests', () => {
     }>();
     // @ts-expect-error - not a variant key
     expectTypeOf<RequiredVariantProps<typeof button, 'color'>>().not.toBeNever();
+    expectTypeOf<RequiredVariantProps<string>>().toBeNever();
+  });
+
+  it('RequiredVariantProps reads slot, extended and responsive functions', () => {
+    const { ev: responsiveEv } = createEv({
+      breakpoints: {
+        md: '@media (min-width: 768px)',
+      },
+    });
+    const card = responsiveEv({
+      slots: {
+        root: {
+          padding: 16,
+        },
+      },
+      variants: {
+        size: {
+          small: {
+            root: {
+              padding: 8,
+            },
+          },
+          large: {
+            root: {
+              padding: 24,
+            },
+          },
+        },
+      },
+    });
+    const elevatedCard = responsiveEv({
+      extend: card,
+      variants: {
+        elevated: {
+          true: {
+            root: {
+              boxShadow: '0 1px 2px black',
+            },
+          },
+          false: {
+            root: {
+              boxShadow: 'none',
+            },
+          },
+        },
+      },
+    });
+
+    type Size = 'small' | 'large';
+
+    expectTypeOf<RequiredVariantProps<typeof elevatedCard, 'size'>>().branded.toEqualTypeOf<{
+      size: Size | { initial?: Size; md?: Size };
+      elevated?: boolean | { initial?: boolean; md?: boolean };
+    }>();
   });
 
   it('compound variant conditions accept a value or an array of values', () => {
