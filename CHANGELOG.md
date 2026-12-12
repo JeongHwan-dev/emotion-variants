@@ -1,5 +1,13 @@
 # emotion-variants
 
+## 3.1.0
+
+### Minor Changes
+
+- [#79](https://github.com/JeongHwan-dev/emotion-variants/pull/79) [`2978523`](https://github.com/JeongHwan-dev/emotion-variants/commit/2978523188610ac0826570ed2aace1df67416106) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - Add the `RequiredVariantProps` type, which makes the named variant keys of an `ev()` result required. Every key is required when none is named.
+
+- [#78](https://github.com/JeongHwan-dev/emotion-variants/pull/78) [`3117ec0`](https://github.com/JeongHwan-dev/emotion-variants/commit/3117ec03a58bb4d0c3cd41ef37d51d3bb1ca396a) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - Add `splitVariantProps()` to every `ev()` result. It splits props into the variant props and the rest, so a component can pass one to the style function and spread the other onto the element.
+
 ## 3.0.0
 
 ### Major Changes
