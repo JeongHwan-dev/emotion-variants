@@ -172,6 +172,59 @@ describe('ev - Type Tests', () => {
     }>();
   });
 
+  it('splitVariantProps keeps inherited, boolean and responsive axes and each member of a union', () => {
+    const { ev: responsiveEv } = createEv({
+      breakpoints: {
+        md: '@media (min-width: 768px)',
+      },
+    });
+    const button = responsiveEv({
+      variants: {
+        color: {
+          primary: {
+            background: 'blue',
+          },
+          secondary: {
+            background: 'gray',
+          },
+        },
+      },
+    });
+    const iconButton = responsiveEv({
+      extend: button,
+      variants: {
+        round: {
+          true: {
+            borderRadius: '50%',
+          },
+          false: {
+            borderRadius: 0,
+          },
+        },
+      },
+    });
+
+    type Color = 'primary' | 'secondary';
+    type Variants = VariantProps<typeof iconButton>;
+
+    const [variantProps, rest] = iconButton.splitVariantProps({} as { title?: string } & Variants);
+
+    expectTypeOf(variantProps).branded.toEqualTypeOf<{
+      color?: Color | { initial?: Color; md?: Color };
+      round?: boolean | { initial?: boolean; md?: boolean };
+    }>();
+    expectTypeOf(rest).branded.toEqualTypeOf<{ title?: string }>();
+    expectTypeOf(iconButton).toBeCallableWith(variantProps);
+
+    const [, linkOrButton] = iconButton.splitVariantProps(
+      {} as ({ as: 'a'; href: string } | { as: 'button' }) & Variants,
+    );
+
+    expectTypeOf(linkOrButton).branded.toEqualTypeOf<
+      { as: 'a'; href: string } | { as: 'button' }
+    >();
+  });
+
   it('classNameMap and className types', () => {
     const button = ev({
       base: { padding: '10px' },

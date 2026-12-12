@@ -238,11 +238,12 @@ export type EvClassNameMap<T extends VariantConfig<Record<string, Record<string,
 type DeclaredKeys<T> = string extends keyof T ? never : keyof T;
 
 /**
- * Splits props into the variant props and everything else.
+ * Splits props into the variant props and everything else. Distributes over a union of
+ * props so each member keeps its own keys.
  */
 type SplitVariantProps<T> = <P extends object>(
   props: P,
-) => [Pick<P, keyof P & DeclaredKeys<T>>, Omit<P, DeclaredKeys<T>>];
+) => P extends unknown ? [Pick<P, keyof P & DeclaredKeys<T>>, Omit<P, DeclaredKeys<T>>] : never;
 
 /**
  * Function type returned by the ev function.
