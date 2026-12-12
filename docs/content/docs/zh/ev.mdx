@@ -227,6 +227,26 @@ button.variants(); // ['size', 'color']
 
 (`Array<VariantKeys<T>>`)：维度名称。每次调用都返回同一个数组实例，请把它当作只读。
 
+### `button.splitVariantProps(props)` [#splitvariantprops]
+
+把 props 对象拆分为 variant props 和其余部分。在组件中用它把 variant props 交给样式函数，把其余部分交给元素。
+
+```tsx
+type ButtonProps = ComponentPropsWithoutRef<'button'> & VariantProps<typeof button>;
+
+function Button(props: ButtonProps) {
+  const [variantProps, rest] = button.splitVariantProps(props);
+
+  return <button css={button(variantProps)} {...rest} />;
+}
+```
+
+通过 `extend` 继承的维度也算作 variant props。传入的对象不会被修改。
+
+#### 返回值
+
+(`[variantProps, rest]`)：两个新对象。`variantProps` 包含属于 variant 维度的 key，`rest` 包含其余的 key。
+
 ### Slots [#slots]
 
 当组件由多个元素组成时，用 `config.slots` 代替 `config.base`。此时 variant 值和 compound 的 `style` 都以 slot 名为键，调用会为每个 slot 返回一个样式函数。

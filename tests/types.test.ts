@@ -121,6 +121,57 @@ describe('ev - Type Tests', () => {
     expectTypeOf(button()).toEqualTypeOf<SerializedStyles[]>();
   });
 
+  it('splitVariantProps types the variant props and the rest', () => {
+    const button = ev({
+      variants: {
+        size: {
+          small: {
+            fontSize: '12px',
+          },
+          large: {
+            fontSize: '16px',
+          },
+        },
+      },
+    });
+    const card = ev({
+      slots: {
+        root: {
+          padding: 16,
+        },
+      },
+      variants: {
+        size: {
+          large: {
+            root: {
+              padding: 24,
+            },
+          },
+        },
+      },
+    });
+    const plain = ev({
+      base: {
+        padding: '10px',
+      },
+    });
+    const props: VariantProps<typeof button> & { id: string } = {
+      size: 'large',
+      id: 'save',
+    };
+
+    const [variantProps, rest] = button.splitVariantProps(props);
+
+    expectTypeOf(variantProps).toEqualTypeOf<{ size?: 'small' | 'large' }>();
+    expectTypeOf(rest).branded.toEqualTypeOf<{ id: string }>();
+    expectTypeOf(button).toBeCallableWith(variantProps);
+    expectTypeOf(card.splitVariantProps(props)[1]).branded.toEqualTypeOf<{ id: string }>();
+    expectTypeOf(plain.splitVariantProps(props)[1]).branded.toEqualTypeOf<{
+      size?: 'small' | 'large';
+      id: string;
+    }>();
+  });
+
   it('classNameMap and className types', () => {
     const button = ev({
       base: { padding: '10px' },

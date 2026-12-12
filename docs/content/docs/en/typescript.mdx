@@ -46,6 +46,18 @@ export function Button({ size, color, ...rest }: ButtonProps) {
 }
 ```
 
+## Splitting variant props
+
+Naming every variant in the destructuring pattern means editing the component each time an axis is added. [`splitVariantProps`](./ev.mdx#splitvariantprops) separates them for you:
+
+```tsx
+export function Button(props: ButtonProps) {
+  const [variantProps, rest] = button.splitVariantProps(props);
+
+  return <button css={button(variantProps)} {...rest} />;
+}
+```
+
 ## With sensible defaults
 
 Declare the defaults once, in `defaultVariants`, and forward the props unchanged. An omitted prop arrives as `undefined` and still resolves to the default, so a second set of defaults at the prop boundary would only be a place for the two to drift apart:

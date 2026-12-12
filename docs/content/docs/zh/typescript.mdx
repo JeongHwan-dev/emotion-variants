@@ -46,6 +46,18 @@ export function Button({ size, color, ...rest }: ButtonProps) {
 }
 ```
 
+## 拆分 variant props
+
+在解构中逐个写出 variant，意味着每增加一个维度都要修改组件。[`splitVariantProps`](./ev.mdx#splitvariantprops) 会替你拆分：
+
+```tsx
+export function Button(props: ButtonProps) {
+  const [variantProps, rest] = button.splitVariantProps(props);
+
+  return <button css={button(variantProps)} {...rest} />;
+}
+```
+
 ## 搭配合理的默认值
 
 默认值只在 `defaultVariants` 中声明一次，props 原样透传即可。省略的 prop 会以 `undefined` 传入，并仍然解析为默认值；如果在 prop 边界再设一套默认值，只会让两者有机会产生分歧：

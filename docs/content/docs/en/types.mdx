@@ -59,12 +59,13 @@ Every field is optional: `base`, `variants`, `compoundVariants`, `defaultVariant
 
 ### `EvFunction<T, B>`
 
-The type of the value [`ev()`](./ev.mdx) returns — callable, plus `variants()`.
+The type of the value [`ev()`](./ev.mdx) returns — callable, plus `variants()` and `splitVariantProps()`.
 
 ```typescript
 interface EvFunction<T, B extends string = never> {
   (variants?: EvVariants<T, B>): SerializedStyles[];
   variants: () => Array<VariantKeys<T>>;
+  splitVariantProps: <P extends object>(props: P) => [Pick<P, keyof P & keyof T>, Omit<P, keyof T>];
 }
 ```
 
@@ -78,6 +79,7 @@ The type [`ev()`](./ev.mdx#slots) returns when the configuration declares `slots
 interface EvSlotsFunction<N extends string, T, B extends string = never> {
   (variants?: EvVariants<T, B>): { [K in N]: (slotVariants?: EvVariants<T, B>) => SerializedStyles[] };
   variants: () => Array<VariantKeys<T>>;
+  splitVariantProps: <P extends object>(props: P) => [Pick<P, keyof P & keyof T>, Omit<P, keyof T>];
 }
 ```
 

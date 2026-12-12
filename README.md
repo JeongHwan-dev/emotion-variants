@@ -26,7 +26,7 @@
 
 ## ✨ Features
 
-- 🎯 **Type-safe variants** - Variant props are inferred from your config; extract them with [`VariantProps`](https://emotion-variants.org/docs/typescript/)
+- 🎯 **Type-safe variants** - Variant props are inferred from your config; extract them with [`VariantProps`](https://emotion-variants.org/docs/typescript/), split them from other props with `splitVariantProps`
 - 🚀 **No `css()` calls needed** - Write plain `CSSObject`s, get styles for the `css` prop
 - 🎨 **[Compound variants](https://emotion-variants.org/docs/compound-variants/)** - Style combinations of variants, matching one value or any of several
 - 📦 **[Default variants](https://emotion-variants.org/docs/default-variants/)** - Omitted or `undefined` props fall back to sensible defaults

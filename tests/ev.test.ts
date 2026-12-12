@@ -306,6 +306,124 @@ describe('ev - variants method', () => {
   });
 });
 
+describe('ev - splitVariantProps method', () => {
+  const button = ev({
+    variants: {
+      size: {
+        small: {
+          fontSize: '12px',
+        },
+        large: {
+          fontSize: '16px',
+        },
+      },
+      disabled: {
+        true: {
+          opacity: 0.5,
+        },
+      },
+    },
+  });
+
+  it('separates variant props from the rest without changing the input', () => {
+    const props = {
+      size: 'large',
+      disabled: false,
+      id: 'save',
+      onClick: undefined,
+    } as const;
+
+    expect(button.splitVariantProps(props)).toEqual([
+      {
+        size: 'large',
+        disabled: false,
+      },
+      {
+        id: 'save',
+        onClick: undefined,
+      },
+    ]);
+    expect(Object.keys(props)).toEqual(['size', 'disabled', 'id', 'onClick']);
+  });
+
+  it('puts every prop in the rest when there are no variants', () => {
+    const plain = ev({
+      base: {
+        padding: '10px',
+      },
+    });
+
+    expect(
+      plain.splitVariantProps({
+        id: 'save',
+      }),
+    ).toEqual([
+      {},
+      {
+        id: 'save',
+      },
+    ]);
+  });
+
+  it('includes inherited axes and works on a slot function', () => {
+    const iconButton = ev({
+      extend: button,
+      variants: {
+        round: {
+          true: {
+            borderRadius: '50%',
+          },
+        },
+      },
+    });
+    const card = ev({
+      slots: {
+        root: {
+          padding: 16,
+        },
+      },
+      variants: {
+        size: {
+          large: {
+            root: {
+              padding: 24,
+            },
+          },
+        },
+      },
+    });
+
+    expect(
+      iconButton.splitVariantProps({
+        size: 'small',
+        round: true,
+        title: 'Close',
+      }),
+    ).toEqual([
+      {
+        size: 'small',
+        round: true,
+      },
+      {
+        title: 'Close',
+      },
+    ]);
+    expect(
+      card.splitVariantProps({
+        size: 'large',
+        id: 'card',
+      }),
+    ).toEqual([
+      {
+        size: 'large',
+      },
+      {
+        id: 'card',
+      },
+    ]);
+  });
+});
+
 describe('ev - Edge Cases', () => {
   it('returns an empty array for an empty config', () => {
     const style = ev({});
