@@ -143,6 +143,9 @@ importers:
       '@commitlint/config-conventional':
         specifier: ^21.3.0
         version: 21.3.0
+      '@commitlint/types':
+        specifier: ^21.3.0
+        version: 21.3.0
       '@emotion/css':
         specifier: ^11.13.5
         version: 11.13.5(supports-color@7.2.0)
