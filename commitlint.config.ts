@@ -1,4 +1,6 @@
-export default {
+import type { UserConfig } from '@commitlint/types';
+
+const config: UserConfig = {
   extends: ['@commitlint/config-conventional'],
   rules: {
     'scope-empty': [2, 'never'],
@@ -7,3 +9,5 @@ export default {
     'footer-max-line-length': [0],
   },
 };
+
+export default config;

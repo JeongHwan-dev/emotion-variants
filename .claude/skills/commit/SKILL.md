@@ -14,7 +14,7 @@ allowed-tools: Bash, Read, Glob, Grep, AskUserQuestion
 
 Type and scope are lowercase English, and the description is English. **The scope is required.** Never drop it, as in `ci: ...`.
 
-`commitlint` checks the type and the scope in the `commit-msg` hook (`.vite-hooks/commit-msg`, `commitlint.config.mjs`).
+`commitlint` checks the type and the scope in the `commit-msg` hook (`.vite-hooks/commit-msg`, `commitlint.config.ts`).
 
 ## Type
 
@@ -32,7 +32,7 @@ Type and scope are lowercase English, and the description is English. **The scop
 | `test` | Adding or changing tests |
 | `revert` | Reverting an earlier commit |
 
-These are the default types of `@commitlint/config-conventional`. `commitlint.config.mjs` does not override them.
+These are the default types of `@commitlint/config-conventional`. `commitlint.config.ts` does not override them.
 
 ## Scope
 
