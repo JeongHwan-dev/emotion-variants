@@ -22,10 +22,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: Lint
-            script: lint
-          - name: Format
-            script: format
+          - name: Check
+            script: check
           - name: Type Check
             script: test:types
           - name: Test (Node 22)
