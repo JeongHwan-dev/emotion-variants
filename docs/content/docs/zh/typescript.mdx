@@ -92,6 +92,19 @@ type PublicButtonProps =
   Pick<ButtonVariants, 'size' | 'color'>;
 ```
 
+## 把 variant 设为必填
+
+`VariantProps` 会把所有 variant 变为可选。如果组件缺少某个 variant 就不应渲染，可以用 `RequiredVariantProps` 把指定的 key 变为必填：
+
+```ts
+import type { RequiredVariantProps } from 'emotion-variants';
+
+type ButtonVariants = RequiredVariantProps<typeof button, 'color'>;
+// { size?: 'small' | 'medium' | 'large' } & { color: 'primary' | 'danger' }
+```
+
+省略第二个参数时，所有 variant 都是必填。改变的只有 props 类型，`button()` 本身仍然接收不完整的对象。
+
 ## 从设计系统中重新导出
 
 如果你维护的设计系统包在内部使用 `emotion-variants`，请导出 props 类型，这样使用方就不必导入内部的样式文件：

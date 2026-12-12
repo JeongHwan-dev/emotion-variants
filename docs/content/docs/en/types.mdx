@@ -15,6 +15,7 @@ import type {
   EvFunction,
   EvSlotsFunction,
   EvVariants,
+  RequiredVariantProps,
   VariantConfig,
   VariantKeys,
   VariantProps,
@@ -131,6 +132,19 @@ type ButtonVariants = VariantProps<typeof button>;
 ```
 
 It resolves to the same type as `EvVariants<T, B>` without you having to name `T` or `B`.
+
+### `RequiredVariantProps<T, K>`
+
+`VariantProps<T>` with the keys `K` made required. `K` defaults to every key.
+
+```typescript
+import type { RequiredVariantProps } from 'emotion-variants';
+
+type ButtonVariants = RequiredVariantProps<typeof button, 'size'>;
+// { color?: 'primary' | 'secondary' } & { size: 'small' | 'large' }
+```
+
+Only the type changes. The function itself still accepts every variant as optional.
 
 ### `EvClassNameMap<T>`
 

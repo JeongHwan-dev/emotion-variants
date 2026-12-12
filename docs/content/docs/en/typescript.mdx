@@ -92,6 +92,19 @@ type PublicButtonProps =
   Pick<ButtonVariants, 'size' | 'color'>;
 ```
 
+## Requiring a variant
+
+`VariantProps` makes every variant optional. When a component should not render without one, `RequiredVariantProps` makes the keys you name required:
+
+```ts
+import type { RequiredVariantProps } from 'emotion-variants';
+
+type ButtonVariants = RequiredVariantProps<typeof button, 'color'>;
+// { size?: 'small' | 'medium' | 'large' } & { color: 'primary' | 'danger' }
+```
+
+Leave out the second argument to require every variant. This only changes the prop types: `button()` itself still accepts a partial object.
+
 ## Re-exporting from your design system
 
 If you maintain a design system package that uses `emotion-variants` internally, export the prop types so consumers don't have to import internal style files:

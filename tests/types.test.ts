@@ -3,7 +3,7 @@ import createEmotion from '@emotion/css/create-instance';
 import type { SerializedStyles } from '@emotion/react';
 import { describe, expect, expectTypeOf, it } from 'vite-plus/test';
 import { createClassName, createEv, ev } from '../src/ev';
-import type { EvFunction, VariantProps } from '../src/types';
+import type { EvFunction, RequiredVariantProps, VariantProps } from '../src/types';
 
 const { className, classNameMap } = createClassName(css);
 
@@ -202,6 +202,37 @@ describe('ev - Type Tests', () => {
       NonNullable<Parameters<typeof plain>[0]>
     >();
     expectTypeOf<VariantProps<string>>().toBeNever();
+  });
+
+  it('RequiredVariantProps requires the named keys, or every key when none is named', () => {
+    const button = ev({
+      variants: {
+        size: {
+          small: {
+            fontSize: '12px',
+          },
+          large: {
+            fontSize: '16px',
+          },
+        },
+        outlined: {
+          true: {
+            border: '1px solid',
+          },
+        },
+      },
+    });
+
+    expectTypeOf<RequiredVariantProps<typeof button, 'size'>>().branded.toEqualTypeOf<{
+      size: 'small' | 'large';
+      outlined?: true;
+    }>();
+    expectTypeOf<RequiredVariantProps<typeof button>>().branded.toEqualTypeOf<{
+      size: 'small' | 'large';
+      outlined: true;
+    }>();
+    // @ts-expect-error - not a variant key
+    expectTypeOf<RequiredVariantProps<typeof button, 'color'>>().not.toBeNever();
   });
 
   it('compound variant conditions accept a value or an array of values', () => {

@@ -92,6 +92,19 @@ type PublicButtonProps =
   Pick<ButtonVariants, 'size' | 'color'>;
 ```
 
+## variant를 필수로 만들기
+
+`VariantProps`는 모든 variant를 optional로 만들어요. 특정 variant 없이는 렌더링하면 안 되는 컴포넌트라면 `RequiredVariantProps`로 원하는 key를 필수로 만들어요.
+
+```ts
+import type { RequiredVariantProps } from 'emotion-variants';
+
+type ButtonVariants = RequiredVariantProps<typeof button, 'color'>;
+// { size?: 'small' | 'medium' | 'large' } & { color: 'primary' | 'danger' }
+```
+
+두 번째 인자를 생략하면 모든 variant가 필수예요. 바뀌는 건 prop 타입뿐이고, `button()` 자체는 여전히 일부만 담긴 객체를 받아요.
+
 ## 디자인 시스템에서 re-export
 
 `emotion-variants`를 내부에서 쓰는 디자인 시스템 패키지를 만든다면, props 타입을 함께 export해서 사용자가 내부 스타일 파일을 직접 import하지 않아도 되게 해 주세요.

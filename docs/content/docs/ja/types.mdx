@@ -15,6 +15,7 @@ import type {
   EvFunction,
   EvSlotsFunction,
   EvVariants,
+  RequiredVariantProps,
   VariantConfig,
   VariantKeys,
   VariantProps,
@@ -131,6 +132,19 @@ type ButtonVariants = VariantProps<typeof button>;
 ```
 
 `T` や `B` を明示しなくても、`EvVariants<T, B>` と同じ型に解決されます。
+
+### `RequiredVariantProps<T, K>`
+
+`VariantProps<T>` のうち、`K` の key を必須にした型です。`K` を省略するとすべての key が必須になります。
+
+```typescript
+import type { RequiredVariantProps } from 'emotion-variants';
+
+type ButtonVariants = RequiredVariantProps<typeof button, 'size'>;
+// { color?: 'primary' | 'secondary' } & { size: 'small' | 'large' }
+```
+
+変わるのは型だけです。関数自体は引き続きすべての variant を省略可能として受け付けます。
 
 ### `EvClassNameMap<T>`
 

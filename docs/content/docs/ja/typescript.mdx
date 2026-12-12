@@ -92,6 +92,19 @@ type PublicButtonProps =
   Pick<ButtonVariants, 'size' | 'color'>;
 ```
 
+## variant を必須にする
+
+`VariantProps` はすべての variant を省略可能にします。特定の variant なしでは描画すべきでないコンポーネントでは、`RequiredVariantProps` で指定した key を必須にします。
+
+```ts
+import type { RequiredVariantProps } from 'emotion-variants';
+
+type ButtonVariants = RequiredVariantProps<typeof button, 'color'>;
+// { size?: 'small' | 'medium' | 'large' } & { color: 'primary' | 'danger' }
+```
+
+第 2 引数を省略すると、すべての variant が必須になります。変わるのは props の型だけで、`button()` 自体は引き続き一部だけのオブジェクトを受け付けます。
+
 ## デザインシステムから再 export する
 
 内部で `emotion-variants` を使うデザインシステムのパッケージを管理している場合は、props 型を export しておきましょう。利用者が内部のスタイルファイルを import する必要がなくなります。
