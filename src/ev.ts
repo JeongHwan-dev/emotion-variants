@@ -211,6 +211,15 @@ function define(
     return result;
   };
 
+  const splitVariantProps = ((props: object) => {
+    const entries = Object.entries(props);
+
+    return [
+      Object.fromEntries(entries.filter(([key]) => variantKeys.includes(key))),
+      Object.fromEntries(entries.filter(([key]) => !variantKeys.includes(key))),
+    ];
+  }) as EvFunction<Plain>['splitVariantProps'];
+
   if (slotNames) {
     return register(
       Object.assign(
@@ -220,6 +229,7 @@ function define(
           ),
         {
           variants: () => variantKeys,
+          splitVariantProps,
         },
       ),
     );
@@ -228,6 +238,7 @@ function define(
   return register(
     Object.assign((props: Props = {}) => resolve(ROOT, props), {
       variants: () => variantKeys,
+      splitVariantProps,
     }),
   );
 }

@@ -121,6 +121,110 @@ describe('ev - Type Tests', () => {
     expectTypeOf(button()).toEqualTypeOf<SerializedStyles[]>();
   });
 
+  it('splitVariantProps types the variant props and the rest', () => {
+    const button = ev({
+      variants: {
+        size: {
+          small: {
+            fontSize: '12px',
+          },
+          large: {
+            fontSize: '16px',
+          },
+        },
+      },
+    });
+    const card = ev({
+      slots: {
+        root: {
+          padding: 16,
+        },
+      },
+      variants: {
+        size: {
+          large: {
+            root: {
+              padding: 24,
+            },
+          },
+        },
+      },
+    });
+    const plain = ev({
+      base: {
+        padding: '10px',
+      },
+    });
+    const props: VariantProps<typeof button> & { id: string } = {
+      size: 'large',
+      id: 'save',
+    };
+
+    const [variantProps, rest] = button.splitVariantProps(props);
+
+    expectTypeOf(variantProps).toEqualTypeOf<{ size?: 'small' | 'large' }>();
+    expectTypeOf(rest).branded.toEqualTypeOf<{ id: string }>();
+    expectTypeOf(button).toBeCallableWith(variantProps);
+    expectTypeOf(card.splitVariantProps(props)[1]).branded.toEqualTypeOf<{ id: string }>();
+    expectTypeOf(plain.splitVariantProps(props)[1]).branded.toEqualTypeOf<{
+      size?: 'small' | 'large';
+      id: string;
+    }>();
+  });
+
+  it('splitVariantProps keeps inherited, boolean and responsive axes and each member of a union', () => {
+    const { ev: responsiveEv } = createEv({
+      breakpoints: {
+        md: '@media (min-width: 768px)',
+      },
+    });
+    const button = responsiveEv({
+      variants: {
+        color: {
+          primary: {
+            background: 'blue',
+          },
+          secondary: {
+            background: 'gray',
+          },
+        },
+      },
+    });
+    const iconButton = responsiveEv({
+      extend: button,
+      variants: {
+        round: {
+          true: {
+            borderRadius: '50%',
+          },
+          false: {
+            borderRadius: 0,
+          },
+        },
+      },
+    });
+
+    type Color = 'primary' | 'secondary';
+    type Variants = VariantProps<typeof iconButton>;
+
+    const [variantProps, rest] = iconButton.splitVariantProps({} as { title?: string } & Variants);
+
+    expectTypeOf(variantProps).branded.toEqualTypeOf<{
+      color?: Color | { initial?: Color; md?: Color };
+      round?: boolean | { initial?: boolean; md?: boolean };
+    }>();
+    expectTypeOf(rest).branded.toEqualTypeOf<{ title?: string }>();
+    expectTypeOf(iconButton).toBeCallableWith(variantProps);
+
+    const [, linkOrButton] = iconButton.splitVariantProps(
+      {} as ({ as: 'a'; href: string } | { as: 'button' }) & Variants,
+    );
+
+    expectTypeOf(linkOrButton).branded.toEqualTypeOf<
+      { as: 'a'; href: string } | { as: 'button' }
+    >();
+  });
+
   it('classNameMap and className types', () => {
     const button = ev({
       base: { padding: '10px' },

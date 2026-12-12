@@ -227,6 +227,26 @@ A config without `variants` returns `[]`.
 
 (`Array<VariantKeys<T>>`): The axis names. The same array instance is returned on every call, so treat it as read-only.
 
+### `button.splitVariantProps(props)` [#splitvariantprops]
+
+Splits a props object into the variant props and everything else. Use it in a component so the variant props reach the style function and the rest reach the element.
+
+```tsx
+type ButtonProps = ComponentPropsWithoutRef<'button'> & VariantProps<typeof button>;
+
+function Button(props: ButtonProps) {
+  const [variantProps, rest] = button.splitVariantProps(props);
+
+  return <button css={button(variantProps)} {...rest} />;
+}
+```
+
+Axes inherited through `extend` count as variant props. The input object is not changed.
+
+#### Returns
+
+(`[variantProps, rest]`): Two new objects. `variantProps` holds the keys that are variant axes, and `rest` holds the others.
+
 ### Slots [#slots]
 
 Declare `config.slots` instead of `config.base` when a component is made of several elements. Variant values and compound `style` are then keyed by slot name, and the call returns one style function per slot.

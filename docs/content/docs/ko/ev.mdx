@@ -227,6 +227,26 @@ button.variants(); // ['size', 'color']
 
 (`Array<VariantKeys<T>>`): 축 이름이에요. 호출할 때마다 같은 배열 instance를 돌려주니 읽기 전용으로 다뤄 주세요.
 
+### `button.splitVariantProps(props)` [#splitvariantprops]
+
+props 객체를 variant props와 나머지로 나눠요. 컴포넌트에서 variant props는 스타일 함수로, 나머지는 요소로 넘길 때 써요.
+
+```tsx
+type ButtonProps = ComponentPropsWithoutRef<'button'> & VariantProps<typeof button>;
+
+function Button(props: ButtonProps) {
+  const [variantProps, rest] = button.splitVariantProps(props);
+
+  return <button css={button(variantProps)} {...rest} />;
+}
+```
+
+`extend`로 상속한 축도 variant props로 분류해요. 입력 객체는 바뀌지 않아요.
+
+#### 반환 값
+
+(`[variantProps, rest]`): 새 객체 두 개예요. `variantProps`에는 variant 축에 해당하는 키가, `rest`에는 나머지가 담겨요.
+
 ### Slots [#slots]
 
 컴포넌트가 여러 요소로 이루어져 있다면 `config.base` 대신 `config.slots`를 선언하세요. variant 값과 compound의 `style`을 slot 이름으로 나눠 적게 되고, 호출하면 slot마다 스타일 함수를 하나씩 돌려줘요.

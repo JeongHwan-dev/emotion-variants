@@ -233,6 +233,19 @@ export type EvClassNameMap<T extends VariantConfig<Record<string, Record<string,
 };
 
 /**
+ * The declared variant keys, or `never` for a config without variants.
+ */
+type DeclaredKeys<T> = string extends keyof T ? never : keyof T;
+
+/**
+ * Splits props into the variant props and everything else. Distributes over a union of
+ * props so each member keeps its own keys.
+ */
+type SplitVariantProps<T> = <P extends object>(
+  props: P,
+) => P extends unknown ? [Pick<P, keyof P & DeclaredKeys<T>>, Omit<P, DeclaredKeys<T>>] : never;
+
+/**
  * Function type returned by the ev function.
  *
  * This is a callable object that also exposes the available variant keys.
@@ -258,6 +271,14 @@ export interface EvFunction<
    * @returns Array of variant key names
    */
   variants: () => Array<VariantKeys<T>>;
+
+  /**
+   * Splits props into the variant props and the rest, without changing the input.
+   *
+   * @param props - Props that mix variant values with other props
+   * @returns A tuple of the variant props and the remaining props
+   */
+  splitVariantProps: SplitVariantProps<T>;
 }
 
 /**
@@ -291,6 +312,14 @@ export interface EvSlotsFunction<
    * @returns Array of variant key names
    */
   variants: () => Array<VariantKeys<T>>;
+
+  /**
+   * Splits props into the variant props and the rest, without changing the input.
+   *
+   * @param props - Props that mix variant values with other props
+   * @returns A tuple of the variant props and the remaining props
+   */
+  splitVariantProps: SplitVariantProps<T>;
 }
 
 /**

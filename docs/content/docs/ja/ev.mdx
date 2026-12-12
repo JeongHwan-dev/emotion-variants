@@ -227,6 +227,26 @@ button.variants(); // ['size', 'color']
 
 (`Array<VariantKeys<T>>`): 軸の名前です。毎回同じ配列のインスタンスが返されるので、読み取り専用として扱ってください。
 
+### `button.splitVariantProps(props)` [#splitvariantprops]
+
+props オブジェクトを variant props とそれ以外に分けます。コンポーネントで variant props をスタイル関数に、残りを要素に渡すときに使います。
+
+```tsx
+type ButtonProps = ComponentPropsWithoutRef<'button'> & VariantProps<typeof button>;
+
+function Button(props: ButtonProps) {
+  const [variantProps, rest] = button.splitVariantProps(props);
+
+  return <button css={button(variantProps)} {...rest} />;
+}
+```
+
+`extend` で継承した軸も variant props として扱われます。入力オブジェクトは変更されません。
+
+#### 戻り値
+
+(`[variantProps, rest]`): 新しいオブジェクトが 2 つ返されます。`variantProps` には variant の軸にあたるキーが、`rest` にはそれ以外が入ります。
+
 ### Slots [#slots]
 
 コンポーネントが複数の要素で構成される場合は、`config.base` の代わりに `config.slots` を宣言します。すると variant の値と compound の `style` は slot 名ごとに書くようになり、呼び出しは slot ごとにスタイル関数をひとつずつ返します。

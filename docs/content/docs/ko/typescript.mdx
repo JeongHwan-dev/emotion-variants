@@ -46,6 +46,18 @@ export function Button({ size, color, ...rest }: ButtonProps) {
 }
 ```
 
+## variant props 분리하기
+
+구조 분해에 variant를 하나씩 적으면 축을 추가할 때마다 컴포넌트를 고쳐야 해요. [`splitVariantProps`](./ev.mdx#splitvariantprops)가 대신 나눠 줘요.
+
+```tsx
+export function Button(props: ButtonProps) {
+  const [variantProps, rest] = button.splitVariantProps(props);
+
+  return <button css={button(variantProps)} {...rest} />;
+}
+```
+
 ## 기본값과 함께 쓰기
 
 기본값은 `defaultVariants` 한 곳에만 선언하고, props는 그대로 넘기세요. 생략된 prop은 `undefined`로 도착해도 기본값으로 해석되기 때문에, prop 경계에 기본값을 한 번 더 두면 두 값이 어긋날 자리만 생겨요.
