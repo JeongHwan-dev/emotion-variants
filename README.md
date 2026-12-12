@@ -209,25 +209,7 @@ Using an AI assistant? Point it at [`llms.txt`](https://emotion-variants.org/llm
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-### Working on the docs
-
-```bash
-pnpm docs:dev     # start the Next.js dev server
-pnpm docs:build   # static export to docs/out, then a link check
-```
-
-The site is built with [Fumadocs](https://fumadocs.dev). Pages live in `docs/content/docs/<lang>/`: `en` (English), `ko` (Korean), `ja` (Japanese), and `zh` (Simplified Chinese). Keep all of them in sync.
-
-### Releasing
-
-This project uses [changesets](https://github.com/changesets/changesets).
-
-1. After making a change, run `pnpm changeset`, pick a bump type, and write a short summary.
-2. Commit the generated file in `.changeset/` along with your change.
-3. Once merged into `main`, a `release: version packages` PR is opened automatically, carrying the version bump and the changelog entry.
-4. Merging that PR publishes the new version to npm and creates the git tag and GitHub release.
+Contributions are welcome! Read the [contributing guide](https://github.com/JeongHwan-dev/emotion-variants/blob/main/CONTRIBUTING.md) for setup, conventions, and the pull request workflow.
 
 ## 📄 License
 
