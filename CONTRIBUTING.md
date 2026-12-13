@@ -101,7 +101,7 @@ Pull requests are squash-merged, so the title becomes the commit on `main`. Use 
 
 This project uses [changesets](https://github.com/changesets/changesets) for versioning and the changelog.
 
-A change to what npm publishes (`src/`, `README.md`, or the published fields of `package.json`) needs a changeset in the same pull request. Changes to the docs site, examples, CI, and tooling don't.
+A change to `src/` or the published fields of `package.json` needs a changeset in the same pull request. Changes to `README.md`, the docs site, examples, CI, and tooling don't. A `README.md` change reaches npm with the next release.
 
 1. Run `pnpm changeset`, pick a bump type, and write a short summary.
 2. Commit the generated file in `.changeset/` along with your change.
