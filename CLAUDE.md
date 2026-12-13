@@ -33,7 +33,7 @@ A change is done when `pnpm test:types`, `pnpm check`, `pnpm test`, and `pnpm kn
 - Named exports only. Import types with `import type`.
 - Change a public API in this order: `src/types.ts`, `src/ev.ts`, `src/index.ts`, `tests/`, `docs/`.
 - Prefix thrown error messages with `[emotion-variants]`.
-- A change to what npm publishes (`src/`, `README.md`, or the published fields of `package.json`) needs a changeset file (`pnpm changeset`) in the same PR. Changes to the docs site, examples, CI, and tooling do not.
+- A change to `src/` or the published fields of `package.json` needs a changeset file (`pnpm changeset`) in the same PR. Changes to `README.md`, the docs site, examples, CI, and tooling do not. A `README.md` change reaches npm with the next release.
 - Commits follow `type(scope): subject` with a required scope and a lowercase imperative English subject. Branches are named `type/short-topic` and PRs target `main`.
 
 Path-scoped rules in `.claude/rules/` add detail for `src/`, `tests/`, and `docs/content/`.
