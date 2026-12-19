@@ -74,6 +74,43 @@ describe('ev - Type Tests', () => {
     expectTypeOf(_test3).not.toBeNever();
   });
 
+  it('accepts both boolean values on an axis that declares only one', () => {
+    const button = ev({
+      variants: {
+        disabled: {
+          true: {
+            opacity: 0.5,
+          },
+        },
+      },
+      compoundVariants: [
+        {
+          variants: {
+            disabled: false,
+          },
+          style: {
+            cursor: 'pointer',
+          },
+        },
+      ],
+      defaultVariants: {
+        disabled: false,
+      },
+    });
+    const props: { disabled?: boolean } = {};
+
+    button({ disabled: props.disabled });
+
+    expectTypeOf<VariantProps<typeof button>>().toEqualTypeOf<{
+      disabled?: boolean | undefined;
+    }>();
+    expectTypeOf(classNameMap(button).variants.disabled).toEqualTypeOf<{
+      true: string;
+    }>();
+    // @ts-expect-error - only boolean values are added
+    button({ disabled: 'yes' });
+  });
+
   it('number variant types', () => {
     const box = ev({
       variants: {
@@ -379,11 +416,11 @@ describe('ev - Type Tests', () => {
 
     expectTypeOf<RequiredVariantProps<typeof button, 'size'>>().branded.toEqualTypeOf<{
       size: 'small' | 'large';
-      outlined?: true | undefined;
+      outlined?: boolean | undefined;
     }>();
     expectTypeOf<RequiredVariantProps<typeof button>>().branded.toEqualTypeOf<{
       size: 'small' | 'large';
-      outlined: true;
+      outlined: boolean;
     }>();
     // @ts-expect-error - not a variant key
     expectTypeOf<RequiredVariantProps<typeof button, 'color'>>().not.toBeNever();
@@ -725,7 +762,7 @@ describe('ev - Type Tests', () => {
     expectTypeOf<VariantProps<typeof iconButton>>().toEqualTypeOf<{
       size?: 'small' | 'large' | 'huge';
       tone?: 'neutral' | 'danger';
-      round?: true;
+      round?: boolean;
     }>();
     expectTypeOf(iconButton()).toEqualTypeOf<SerializedStyles[]>();
     expectTypeOf(iconButton.variants()).toEqualTypeOf<Array<'size' | 'tone' | 'round'>>();
