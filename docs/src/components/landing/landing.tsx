@@ -138,13 +138,7 @@ export async function Landing({ lang }: { lang: Lang }) {
 
       <section className="mx-auto w-full max-w-6xl px-4 py-16">
         <p className={label}>{t.featuresLabel}</p>
-        <h2 className="mt-2 text-3xl font-semibold tracking-tight">
-          {t.featuresTitle.map((line) => (
-            <span key={line} className="block">
-              {line}
-            </span>
-          ))}
-        </h2>
+        <h2 className="mt-2 text-3xl font-semibold tracking-tight">{t.featuresTitle}</h2>
         <p className="mt-2 mb-8 text-fd-muted-foreground">{t.featuresLead}</p>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {t.features.map(([title, body], i) => (

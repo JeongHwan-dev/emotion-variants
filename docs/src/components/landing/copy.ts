@@ -222,7 +222,7 @@ export const copy = {
     copy: 'Copy',
     copied: 'Copied',
     featuresLabel: 'Features',
-    featuresTitle: ['Types from your config.', 'Styles through Emotion.'],
+    featuresTitle: 'Types from your config, styles through Emotion',
     featuresLead:
       'Compound and default variants, styles serialized once, and class names you can read. No bundler config, no providers.',
     features: [
@@ -299,7 +299,7 @@ export const copy = {
     copy: '복사',
     copied: '복사했어요',
     featuresLabel: '주요 기능',
-    featuresTitle: ['타입은 스타일 정의에서.', '스타일은 Emotion 그대로.'],
+    featuresTitle: '타입은 스타일 정의에서, 스타일은 Emotion 그대로',
     featuresLead:
       '복합·기본 variants, 한 번만 직렬화되는 스타일, 코드에서 읽을 수 있는 클래스 이름까지 담았어요. 번들러 설정도 Provider도 필요 없어요.',
     features: [
@@ -378,7 +378,7 @@ export const copy = {
     copy: 'コピー',
     copied: 'コピーしました',
     featuresLabel: '主な機能',
-    featuresTitle: ['型は設定から。', 'スタイルは Emotion のまま。'],
+    featuresTitle: '型は設定から、スタイルは Emotion のまま',
     featuresLead:
       'Compound variants と Default variants、一度だけシリアライズされるスタイル、コードから読めるクラス名まで。バンドラーの設定も Provider も不要です。',
     features: [
@@ -457,7 +457,7 @@ export const copy = {
     copy: '复制',
     copied: '已复制',
     featuresLabel: '主要特性',
-    featuresTitle: ['类型来自配置。', '样式交给 Emotion。'],
+    featuresTitle: '类型来自配置，样式交给 Emotion',
     featuresLead:
       'Compound variants 与 Default variants、只序列化一次的样式，以及可在代码中读取的类名。无需打包工具配置，也无需 Provider。',
     features: [
