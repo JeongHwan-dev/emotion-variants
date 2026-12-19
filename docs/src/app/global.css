@@ -110,7 +110,7 @@ button[aria-live] > svg:is(.lucide-check, .lucide-copy-check) {
     scale 150ms;
 }
 
-:is(.press, .press-area button):hover {
+.press:hover {
   filter: brightness(1.08);
 }
 
@@ -118,8 +118,32 @@ button[aria-live] > svg:is(.lucide-check, .lucide-copy-check) {
   scale: 0.96;
 }
 
+.press-area button {
+  position: relative;
+  isolation: isolate;
+}
+
+.press-area button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: currentColor;
+  opacity: 0;
+  transition: opacity 150ms;
+}
+
+.press-area button:hover::before {
+  opacity: 0.08;
+}
+
+.press-area button:active::before {
+  opacity: 0.16;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  :is(.press, .press-area button) {
+  :is(.press, .press-area button, .press-area button::before) {
     transition: none;
   }
 }

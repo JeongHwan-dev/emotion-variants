@@ -20,7 +20,7 @@ const variantsButton = ev({
         color: 'white',
       },
       outlined: {
-        background: 'transparent',
+        background: 'white',
         borderColor: 'var(--button-color)',
         color: 'var(--button-color)',
       },
@@ -69,7 +69,7 @@ const defaultsButton = ev({
         color: 'white',
       },
       outlined: {
-        background: 'transparent',
+        background: 'white',
         borderColor: 'var(--button-color)',
         color: 'var(--button-color)',
       },
@@ -119,17 +119,13 @@ const compoundButton = ev({
   variants: {
     variant: {
       filled: {
-        background: 'var(--button-color)',
+        background: '#d36ac2',
         color: 'white',
       },
       outlined: {
-        background: 'transparent',
-        borderColor: 'var(--button-color)',
-        color: 'var(--button-color)',
-      },
-      text: {
-        background: 'transparent',
-        color: 'var(--button-color)',
+        background: 'white',
+        borderColor: '#d36ac2',
+        color: '#d36ac2',
       },
     },
     size: {
@@ -137,21 +133,9 @@ const compoundButton = ev({
         padding: '8px 16px',
         fontSize: 12,
       },
-      medium: {
-        padding: '10px 20px',
-        fontSize: 14,
-      },
       large: {
         padding: '12px 24px',
         fontSize: 16,
-      },
-    },
-    color: {
-      primary: {
-        '--button-color': '#d36ac2',
-      },
-      secondary: {
-        '--button-color': '#475569',
       },
     },
   },
@@ -160,18 +144,21 @@ const compoundButton = ev({
       variants: {
         variant: 'filled',
         size: 'large',
-        color: 'primary',
       },
       style: {
         boxShadow: '0 4px 12px rgba(211, 106, 194, 0.4)',
       },
     },
+    {
+      variants: {
+        variant: 'outlined',
+        size: 'large',
+      },
+      style: {
+        boxShadow: '0 2px 6px rgba(211, 106, 194, 0.2)',
+      },
+    },
   ],
-  defaultVariants: {
-    variant: 'filled',
-    size: 'medium',
-    color: 'primary',
-  },
 });
 
 const card = ev({
@@ -263,7 +250,7 @@ const responsiveButton = responsive.ev({
         color: 'white',
       },
       outlined: {
-        background: 'transparent',
+        background: 'white',
         borderColor: 'var(--button-color)',
         color: 'var(--button-color)',
       },
@@ -365,20 +352,29 @@ export const DEMOS = {
       <button
         type="button"
         css={compoundButton({
-          size: 'large',
-          color: 'primary',
+          variant: 'filled',
+          size: 'small',
         })}
       >
-        Large primary
+        Filled small
       </button>
       <button
         type="button"
         css={compoundButton({
+          variant: 'filled',
           size: 'large',
-          color: 'secondary',
         })}
       >
-        Large secondary
+        Filled large
+      </button>
+      <button
+        type="button"
+        css={compoundButton({
+          variant: 'outlined',
+          size: 'large',
+        })}
+      >
+        Outlined large
       </button>
     </>
   ),

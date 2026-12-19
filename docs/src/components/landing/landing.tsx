@@ -79,7 +79,7 @@ const FEATURE_ART = [
         <Chip>primary</Chip>
       </>
     }
-    right={<Mini className={`border-primary text-primary ${glow}`} />}
+    right={<Mini className={`border-primary bg-white text-primary ${glow}`} />}
   />,
   <Row
     left={<Chip className={`border-dashed ${muted}`}>{'{ }'}</Chip>}
