@@ -586,6 +586,32 @@ describe('ev - Edge Cases', () => {
     expect(stylesOf(button({ outlined: false }))).toEqual(['border:none;']);
   });
 
+  it('applies nothing for the boolean value an axis does not declare', () => {
+    const button = ev({
+      variants: {
+        disabled: {
+          true: {
+            opacity: 0.5,
+          },
+        },
+      },
+      compoundVariants: [
+        {
+          variants: {
+            disabled: false,
+          },
+          style: {
+            cursor: 'pointer',
+          },
+        },
+      ],
+    });
+
+    expect(stylesOf(button({ disabled: true }))).toEqual(['opacity:0.5;']);
+    expect(stylesOf(button({ disabled: false }))).toEqual(['cursor:pointer;']);
+    expect(button()).toEqual([]);
+  });
+
   it('supports number variant values', () => {
     const box = ev({
       variants: {

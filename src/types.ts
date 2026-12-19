@@ -26,17 +26,16 @@ export type VariantKeys<T extends VariantConfig<Record<string, Record<string, CS
 
 /**
  * Helper type to convert string keys to their corresponding value types.
- * Handles boolean string keys ("true"/"false") to actual boolean values.
+ * Either boolean string key ("true"/"false") becomes `boolean`, so an axis that declares
+ * only one of them still accepts both values.
  */
-type KeyToValue<K> = K extends 'true'
-  ? true
-  : K extends 'false'
-    ? false
-    : K extends string
+type KeyToValue<K> = K extends 'true' | 'false'
+  ? boolean
+  : K extends string
+    ? K
+    : K extends number
       ? K
-      : K extends number
-        ? K
-        : never;
+      : never;
 
 /**
  * Type representing valid values for a specific variant key.
@@ -247,7 +246,7 @@ export type EvClassNameMap<T extends VariantConfig<Record<string, Record<string,
   /** Class names for each variant value, keyed by variant name and the value's string form */
   variants: {
     [K in VariantKeys<T>]: {
-      [V in VariantValueFor<T, K> as `${V}`]: string;
+      [V in keyof T[K] & (string | number) as `${V}`]: string;
     };
   };
 };
