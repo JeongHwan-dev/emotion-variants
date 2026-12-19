@@ -15,6 +15,7 @@ import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import defaultMdxComponents, { createRelativeLink } from 'fumadocs-ui/mdx';
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import type { Metadata } from 'next';
+import { Geist, Geist_Mono } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { i18n } from '@/lib/i18n';
@@ -133,6 +134,16 @@ const i18nUI = defineI18nUI(i18n, {
   },
 });
 
+const geist = Geist({
+  subsets: ['latin'],
+  variable: '--font-geist',
+});
+
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  variable: '--font-geist-mono',
+});
+
 const OG_LOCALE = {
   en: 'en_US',
   ko: 'ko_KR',
@@ -183,7 +194,11 @@ export const viewport = {
 
 export function RootLayout({ lang, children }: { lang: Lang; children: ReactNode }) {
   return (
-    <html lang={lang} suppressHydrationWarning>
+    <html
+      lang={lang}
+      className={`${geist.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
       {/* `keep-all` would leave Japanese and Chinese, written without spaces, no break points. */}
       <body className={`flex min-h-screen flex-col ${lang === 'ko' ? 'break-keep' : ''}`}>
         <RootProvider
