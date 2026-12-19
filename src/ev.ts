@@ -125,7 +125,7 @@ function define(
     {
       base: serialize(slots ?? (base ? bySlot(base) : {})),
       variants: mapTable(variants, (values) =>
-        mapTable(values ?? {}, (style) => serialize(bySlot(style))),
+        mapTable(values, (style) => serialize(bySlot(style))),
       ),
     },
   ];
