@@ -52,6 +52,8 @@ export function CodeMorph({ code, duration = 400 }: { code: string; duration?: n
   );
 }
 
+export const codeText = 'text-[0.8125rem] leading-[1.4286]';
+
 const subscribe = () => () => {};
 
 export function useMounted() {
@@ -295,7 +297,7 @@ export function HeroDemo() {
         <Segmented label="size" options={SIZES} value={size} onChange={setSize} />
         <Segmented label="color" options={COLORS} value={color} onChange={setColor} />
       </div>
-      <div className="h-[7.875rem] overflow-x-auto border-t px-4 py-3 text-sm">
+      <div className={`h-[7.375rem] overflow-x-auto border-t px-4 py-3 ${codeText}`}>
         {mounted && (
           <CodeMorph
             code={`button({\n  variant: '${variant}',\n  size: '${size}',\n  color: '${color}',\n});`}
@@ -362,7 +364,7 @@ export function Concepts({ items, readDocs }: { items: Concept[]; readDocs: stri
             {readDocs} →
           </Link>
         </div>
-        <div className="overflow-x-auto p-4 text-sm leading-normal">
+        <div className={`overflow-x-auto p-4 ${codeText}`}>
           {mounted && <CodeMorph code={current.code} />}
         </div>
       </div>

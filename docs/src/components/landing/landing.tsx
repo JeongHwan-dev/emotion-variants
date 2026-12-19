@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { highlight } from 'fumadocs-core/highlight';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { highlighter } from '@/lib/highlighter';
 import type { Lang } from '@/lib/i18n';
 import { BookIcon, GithubIcon } from '../icons';
 import { Concepts, CopyButton, DemoButton, HeroDemo } from './client';
@@ -95,6 +96,7 @@ export async function Landing({ lang }: { lang: Lang }) {
   const install = await highlight(INSTALL, {
     lang: 'bash',
     structure: 'inline',
+    highlighter,
   });
 
   return (
@@ -121,7 +123,7 @@ export async function Landing({ lang }: { lang: Lang }) {
                 {t.github}
               </a>
             </div>
-            <div className="mt-8 flex max-w-full items-center gap-3 rounded-xl border bg-fd-card py-2 pr-2 pl-4 font-mono text-sm">
+            <div className="mt-8 flex max-w-full items-center gap-3 rounded-xl border bg-fd-card py-2 pr-2 pl-4 font-mono text-[0.8125rem]">
               <span aria-hidden className="select-none text-fd-muted-foreground">
                 $
               </span>

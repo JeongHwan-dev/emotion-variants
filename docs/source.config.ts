@@ -1,4 +1,6 @@
+import { rehypeCodeFromHighlighter } from 'fumadocs-core/mdx-plugins/rehype-code.core';
 import { defineConfig } from 'fumadocs-mdx/config';
+import { highlighter } from './src/lib/highlighter';
 
 type Node = {
   type: string;
@@ -23,5 +25,15 @@ function remarkDropH1() {
 export default defineConfig({
   mdxOptions: {
     remarkPlugins: (plugins) => [remarkDropH1, ...plugins],
+    rehypeCodeOptions: false,
+    rehypePlugins: (plugins) => [
+      () =>
+        rehypeCodeFromHighlighter(({ transformers }) =>
+          highlighter.override({
+            transformers,
+          }),
+        ),
+      ...plugins,
+    ],
   },
 });
