@@ -70,7 +70,9 @@ const mapTable = <T, V>(source: Record<string, T>, transform: (value: T) => V): 
 
 const toCondition = (condition: Condition = {}): Record<string, string[]> =>
   Object.fromEntries(
-    Object.entries(condition).map(([key, value]) => [key, [value].flat().map(String)]),
+    Object.entries(condition)
+      .filter(([, value]) => value !== undefined)
+      .map(([key, value]) => [key, [value].flat().map(String)]),
   );
 
 function define(
@@ -228,7 +230,7 @@ function define(
             slotNames.map((slot) => [slot, (slotProps?: Props) => resolve(slot, props, slotProps)]),
           ),
         {
-          variants: () => variantKeys,
+          variants: () => [...variantKeys],
           splitVariantProps,
         },
       ),
@@ -237,7 +239,7 @@ function define(
 
   return register(
     Object.assign((props: Props = {}) => resolve(ROOT, props), {
-      variants: () => variantKeys,
+      variants: () => [...variantKeys],
       splitVariantProps,
     }),
   );
@@ -297,9 +299,9 @@ export function createClassName(css: (...styles: SerializedStyles[]) => string):
     const result = fn(props);
 
     return Array.isArray(result)
-      ? css(...result)
+      ? classNameOf(result)
       : Object.fromEntries(
-          Object.entries(result).map(([slot, styles]) => [slot, css(...styles())]),
+          Object.entries(result).map(([slot, styles]) => [slot, classNameOf(styles())]),
         );
   };
 
