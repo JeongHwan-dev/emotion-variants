@@ -4,7 +4,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import type { Lang } from '@/lib/i18n';
 import { BookIcon, GithubIcon } from '../icons';
-import { Concepts, CopyButton, HeroDemo } from './client';
+import { Concepts, CopyButton, DemoButton, HeroDemo } from './client';
 import { BeforeAfter } from './compare';
 import { CONCEPTS, copy, INSTALL } from './copy';
 
@@ -14,6 +14,56 @@ const primaryButton =
   'inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-medium text-white hover:opacity-90';
 const secondaryButton =
   'inline-flex items-center gap-2 rounded-xl border bg-fd-background px-5 py-2.5 text-sm font-medium hover:bg-fd-accent';
+
+function Chip({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return (
+    <span className={`rounded-md border bg-fd-card px-2 py-1 font-mono text-xs ${className}`}>
+      {children}
+    </span>
+  );
+}
+
+const sign = 'font-mono text-xs text-fd-muted-foreground';
+
+const FEATURE_ART = [
+  <>
+    <span className={sign}>size</span>
+    <Chip>small</Chip>
+    <Chip>large</Chip>
+    <Chip className="text-fd-muted-foreground underline decoration-red-500 decoration-wavy underline-offset-4">
+      huge
+    </Chip>
+  </>,
+  <>
+    <Chip>large</Chip>
+    <span className={sign}>+</span>
+    <Chip>primary</Chip>
+    <span className={sign}>→</span>
+    <DemoButton size="large" color="primary" />
+  </>,
+  <>
+    <Chip className="border-dashed text-fd-muted-foreground">{'{ }'}</Chip>
+    <span className={sign}>→</span>
+    <DemoButton />
+  </>,
+  <>
+    <Chip>ev()</Chip>
+    <span className={sign}>×1</span>
+    <span className={sign}>→</span>
+    <Chip>button()</Chip>
+    <span className={sign}>×∞</span>
+  </>,
+  <>
+    <Chip>@emotion/react</Chip>
+    <span className={sign}>+</span>
+    <Chip className="border-fd-primary/30 bg-fd-primary/10 text-fd-primary">emotion-variants</Chip>
+  </>,
+  <>
+    <Chip>small</Chip>
+    <span className={sign}>→</span>
+    <Chip className="text-fd-muted-foreground">.css-1x9k2f</Chip>
+  </>,
+];
 
 /** Renders `backticked` parts of a copy string as inline code. */
 function inlineCode(text: string): ReactNode[] {
@@ -84,10 +134,18 @@ export async function Landing({ lang }: { lang: Lang }) {
       </section>
 
       <section className="mx-auto grid w-full max-w-6xl gap-4 px-4 py-16 sm:grid-cols-2 lg:grid-cols-3">
-        {t.features.map(([title, body]) => (
-          <div key={title} className="rounded-2xl border bg-fd-card p-5">
-            <h2 className="font-medium">{title}</h2>
-            <p className="mt-2 text-sm text-fd-muted-foreground">{inlineCode(body)}</p>
+        {t.features.map(([title, body], i) => (
+          <div key={title} className="overflow-hidden rounded-2xl border bg-fd-card">
+            <div
+              aria-hidden
+              className="flex h-28 flex-wrap items-center justify-center gap-2 border-b bg-fd-background px-4"
+            >
+              {FEATURE_ART[i]}
+            </div>
+            <div className="p-5">
+              <h2 className="font-medium">{title}</h2>
+              <p className="mt-2 text-sm text-fd-muted-foreground">{inlineCode(body)}</p>
+            </div>
           </div>
         ))}
       </section>
