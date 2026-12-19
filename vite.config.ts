@@ -95,8 +95,8 @@ export default defineConfig({
     environment: 'happy-dom',
     coverage: {
       provider: 'v8',
-      reporter: ['text', 'json', 'html'],
-      exclude: ['node_modules/', 'dist/', 'tests/', 'examples/'],
+      include: ['src/**'],
+      reporter: ['text', 'lcov'],
     },
   },
 });
