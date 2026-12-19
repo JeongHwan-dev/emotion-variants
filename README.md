@@ -25,18 +25,19 @@
   <a href="https://emotion-variants.org/zh/">简体中文</a>
 </p>
 
-## ✨ Features
+## Features
 
-- 🎯 **Type-safe variants** - Variant props are inferred from your config; extract them with [`VariantProps`](https://emotion-variants.org/docs/typescript/), split them from other props with `splitVariantProps`
-- 🚀 **No `css()` calls needed** - Write plain `CSSObject`s, get styles for the `css` prop
-- 🎨 **[Compound variants](https://emotion-variants.org/docs/compound-variants/)** - Style combinations of variants, matching one value or any of several
-- 📦 **[Default variants](https://emotion-variants.org/docs/default-variants/)** - Omitted or `undefined` props fall back to sensible defaults
-- 🧩 **[Slots](https://emotion-variants.org/docs/slots/)** - Style every part of a multi-part component from one config
-- 🧬 **[Extend](https://emotion-variants.org/docs/extending/)** - Build one variant function on top of another
-- 📱 **[Responsive variants](https://emotion-variants.org/docs/responsive/)** - Give a variant prop one value per breakpoint with `createEv`
-- 🔍 **[Class names](https://emotion-variants.org/docs/ev/)** - Get real class names for `className` props or non-React code
+- **Type-safe variants** - Variant props are inferred from your config; extract them with [`VariantProps`](https://emotion-variants.org/docs/typescript/), require them with [`RequiredVariantProps`](https://emotion-variants.org/docs/typescript/#requiring-a-variant), split them from other props with [`splitVariantProps`](https://emotion-variants.org/docs/ev/#splitvariantprops)
+- **No `css()` calls needed** - Write plain `CSSObject`s, get styles for the `css` prop
+- **[Boolean variants](https://emotion-variants.org/docs/variants/)** - Pass a `boolean` prop straight through, even when the axis declares only `true`
+- **[Compound variants](https://emotion-variants.org/docs/compound-variants/)** - Style combinations of variants, matching one value or any of several
+- **[Default variants](https://emotion-variants.org/docs/default-variants/)** - Omitted or `undefined` props fall back to sensible defaults
+- **[Slots](https://emotion-variants.org/docs/slots/)** - Style every part of a multi-part component from one config
+- **[Extend](https://emotion-variants.org/docs/extending/)** - Build one variant function on top of another
+- **[Responsive variants](https://emotion-variants.org/docs/responsive/)** - Give a variant prop one value per breakpoint with `createEv`
+- **[Class names](https://emotion-variants.org/docs/ev/#createclassname)** - Get real class names for `className` props or non-React code with `createClassName`
 
-## 📦 Installation
+## Installation
 
 ```bash
 # npm
@@ -54,7 +55,7 @@ bun add emotion-variants @emotion/react
 
 `@emotion/react` is the only peer dependency. Add `@emotion/css` if you use the [class-name helpers](https://emotion-variants.org/docs/ev/#createclassname). See [Installation](https://emotion-variants.org/docs/installation/) for setting up the `css` prop.
 
-## 🚀 Quick Start
+## Quick Start
 
 ```tsx
 import type { ComponentPropsWithoutRef } from 'react';
@@ -115,7 +116,7 @@ function Button({ size, color, ...rest }: ButtonProps) {
 
 Omitted props fall back to `defaultVariants`, so `<Button>` renders as `small` + `primary`.
 
-## 🧰 Beyond the basics
+## Beyond the basics
 
 ### Slots
 
@@ -175,9 +176,9 @@ iconButton({
 
 ### Responsive variants
 
-Declare breakpoints once with `createEv`, and every variant prop accepts one value per breakpoint.
+Declare breakpoints once with `createEv` and export the `ev` it returns.
 
-```tsx
+```ts
 import { createEv } from 'emotion-variants';
 
 export const { ev } = createEv({
@@ -186,7 +187,11 @@ export const { ev } = createEv({
     lg: '@media (min-width: 1024px)',
   },
 });
+```
 
+Build your components with this `ev` instead of the one from `emotion-variants`, and every variant prop accepts one value per breakpoint.
+
+```tsx
 <button
   css={button({
     size: {
@@ -197,7 +202,7 @@ export const { ev } = createEv({
 />;
 ```
 
-## 📖 Documentation
+## Documentation
 
 Full docs live at **[emotion-variants.org](https://emotion-variants.org/)**.
 
@@ -208,17 +213,10 @@ Full docs live at **[emotion-variants.org](https://emotion-variants.org/)**.
 
 Using an AI assistant? Point it at [`llms.txt`](https://emotion-variants.org/llms.txt) or [`llms-full.txt`](https://emotion-variants.org/llms-full.txt).
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Read the [contributing guide](https://github.com/JeongHwan-dev/emotion-variants/blob/main/CONTRIBUTING.md) for setup, conventions, and the pull request workflow.
 
-## 📄 License
+## License
 
 MIT © [Jeonghwan Park](https://github.com/JeongHwan-dev/emotion-variants/blob/main/LICENSE.md)
-
-## 🔗 Links
-
-- [Documentation](https://emotion-variants.org/)
-- [Changelog](https://emotion-variants.org/docs/changelog/)
-- [GitHub Repository](https://github.com/JeongHwan-dev/emotion-variants)
-- [npm](https://www.npmjs.com/package/emotion-variants)
