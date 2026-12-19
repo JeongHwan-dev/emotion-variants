@@ -320,8 +320,8 @@ export const copy = {
         'base 스타일은 정의 시점에 한 번만 직렬화돼요. 호출할 때는 일치하는 스타일을 골라 `css` prop에 넘기기만 해요.',
       ],
       [
-        'Emotion과 그대로',
-        '`@emotion/react`의 `css` prop과 바로 연결돼요. 번들러 설정도, Provider도 필요 없어요.',
+        'Emotion에 바로 연결',
+        '`@emotion/react`의 `css` prop에 그대로 넘기면 돼요. 번들러 설정도, Provider도 필요 없어요.',
       ],
       [
         'classNameMap 직접 접근',
