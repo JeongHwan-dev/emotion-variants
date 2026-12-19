@@ -241,6 +241,11 @@ export const viewport = {
   themeColor: '#d36ac2',
 };
 
+const WORD_BREAK: Partial<Record<Lang, string>> = {
+  ko: 'break-keep',
+  ja: '[word-break:auto-phrase]',
+};
+
 export function RootLayout({ lang, children }: { lang: Lang; children: ReactNode }) {
   return (
     <html
@@ -249,7 +254,7 @@ export function RootLayout({ lang, children }: { lang: Lang; children: ReactNode
       suppressHydrationWarning
     >
       {/* `keep-all` would leave Japanese and Chinese, written without spaces, no break points. */}
-      <body className={`flex min-h-screen flex-col ${lang === 'ko' ? 'break-keep' : ''}`}>
+      <body className={`flex min-h-screen flex-col ${WORD_BREAK[lang] ?? ''}`}>
         <RootProvider
           i18n={i18nUI.provider(lang)}
           search={{

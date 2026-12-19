@@ -111,7 +111,15 @@ export async function Landing({ lang }: { lang: Lang }) {
           <div className="min-w-0">
             <p className="font-mono text-sm text-fd-primary">Emotion Variants</p>
             <h1 className="mt-3 text-4xl leading-tight font-semibold tracking-tight text-balance md:text-5xl">
-              {t.title}
+              {t.title.split(/(\S+-\S+)/).map((part, i) =>
+                i % 2 ? (
+                  <span key={part} className="whitespace-nowrap">
+                    {part}
+                  </span>
+                ) : (
+                  part
+                ),
+              )}
             </h1>
             <p className="mt-4 max-w-xl text-lg text-fd-muted-foreground">{t.tagline}</p>
             <div className="mt-8 flex flex-wrap gap-3">
