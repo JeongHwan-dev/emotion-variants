@@ -103,10 +103,26 @@ This project uses [changesets](https://github.com/changesets/changesets) for ver
 
 A change to `src/` or the published fields of `package.json` needs a changeset in the same pull request. Changes to `README.md`, the docs site, examples, CI, and tooling don't. A `README.md` change reaches npm with the next release.
 
-1. Run `pnpm changeset`, pick a bump type, and write a short summary.
-2. Commit the generated file in `.changeset/` along with your change.
-3. Once merged into `main`, a `release: version packages` pull request is opened automatically, carrying the version bump and the changelog entry.
-4. Merging that pull request publishes the new version to npm and creates the git tag and GitHub release.
+1. Run `pnpm changeset` and pick a bump type.
+2. Write the summary in the format below.
+3. Commit the generated file in `.changeset/` along with your change.
+4. Once merged into `main`, a `release: version packages` pull request is opened automatically, carrying the version bump and the changelog entry.
+5. Merging that pull request publishes the new version to npm and creates the git tag and GitHub release.
+
+### Changeset format
+
+The first line is the commit header of the change, which is also the pull request title. Anything more goes below it as a description, after a blank line: details, a list of changes, or a code snippet. Leave the description out when the first line says everything.
+
+```md
+---
+'emotion-variants': patch
+---
+
+fix(core): handle three edge cases found in review
+
+- A compound condition whose value is `undefined` is ignored instead of never matching.
+- `variants()` returns a copy, so changing it no longer affects the function.
+```
 
 ## Reporting security issues
 

@@ -14,7 +14,7 @@ allowed-tools: Bash, Read, Glob, Grep, AskUserQuestion
 | No uncommitted changes | `git status --porcelain` | Ask whether to commit them first. |
 | Branch has commits | `git log main..HEAD --oneline` | Stop. There is nothing to open. |
 | GitHub CLI is signed in | `gh auth status` | Stop and report it. |
-| Changeset present | `git diff main...HEAD --name-only -- .changeset` | If the branch changes `src/` or the published fields of `package.json`, ask whether to add one with `pnpm changeset`. |
+| Changeset present | `git diff main...HEAD --name-only -- .changeset` | If the branch changes `src/` or the published fields of `package.json`, ask whether to add one with `pnpm changeset`. Its first line is the PR title, and details go below it as a description (see `CLAUDE.md`). |
 | No PR yet | `gh pr view --json url` | If a PR exists, push only and report its URL. |
 
 ## Title
