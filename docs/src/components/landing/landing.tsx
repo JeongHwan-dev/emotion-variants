@@ -25,6 +25,7 @@ function Chip({ children, className = '' }: { children: ReactNode; className?: s
 }
 
 const sign = 'font-mono text-xs text-fd-muted-foreground';
+const label = 'text-sm font-medium text-fd-primary';
 
 const FEATURE_ART = [
   <>
@@ -136,7 +137,14 @@ export async function Landing({ lang }: { lang: Lang }) {
       </section>
 
       <section className="mx-auto w-full max-w-6xl px-4 py-16">
-        <h2 className="text-3xl font-semibold tracking-tight">{t.featuresTitle}</h2>
+        <p className={label}>{t.featuresLabel}</p>
+        <h2 className="mt-2 text-3xl font-semibold tracking-tight">
+          {t.featuresTitle.map((line) => (
+            <span key={line} className="block">
+              {line}
+            </span>
+          ))}
+        </h2>
         <p className="mt-2 mb-8 text-fd-muted-foreground">{t.featuresLead}</p>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {t.features.map(([title, body], i) => (
@@ -159,7 +167,8 @@ export async function Landing({ lang }: { lang: Lang }) {
       {/* No `overflow-hidden` here: it would stop the code panel from sticking. */}
       <section className="border-t">
         <div className="mx-auto w-full max-w-6xl px-4 py-16">
-          <h2 className="text-3xl font-semibold tracking-tight">{t.compareTitle}</h2>
+          <p className={label}>{t.compareLabel}</p>
+          <h2 className="mt-2 text-3xl font-semibold tracking-tight">{t.compareTitle}</h2>
           <p className="mt-2 mb-8 text-fd-muted-foreground">{inlineCode(t.compareLead)}</p>
           <BeforeAfter
             steps={compare.map((code, i) => ({
@@ -173,7 +182,8 @@ export async function Landing({ lang }: { lang: Lang }) {
 
       <section className="border-y bg-fd-muted/30">
         <div className="mx-auto w-full max-w-6xl px-4 py-16">
-          <h2 className="text-3xl font-semibold tracking-tight">{t.conceptsTitle}</h2>
+          <p className={label}>{t.conceptsLabel}</p>
+          <h2 className="mt-2 text-3xl font-semibold tracking-tight">{t.conceptsTitle}</h2>
           <p className="mt-2 mb-8 text-fd-muted-foreground">{t.conceptsLead}</p>
           <Concepts
             readDocs={t.readDocs}
