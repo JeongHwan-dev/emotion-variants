@@ -275,6 +275,37 @@ describe('ev - Compound Variants', () => {
       expect(stylesOf(box())).toEqual(['margin:0;']);
     });
   });
+
+  it('ignores an undefined condition value', () => {
+    const box = ev({
+      variants: {
+        size: {
+          small: {
+            fontSize: '12px',
+          },
+        },
+        tone: {
+          danger: {
+            color: 'red',
+          },
+        },
+      },
+      compoundVariants: [
+        {
+          variants: {
+            size: 'small',
+            tone: undefined,
+          },
+          style: {
+            fontWeight: 'bold',
+          },
+        },
+      ],
+    });
+
+    expect(stylesOf(box({ size: 'small' }))).toContain('font-weight:bold;');
+    expect(stylesOf(box())).not.toContain('font-weight:bold;');
+  });
 });
 
 describe('ev - variants method', () => {
@@ -303,6 +334,31 @@ describe('ev - variants method', () => {
     });
 
     expect(button.variants()).toEqual([]);
+  });
+
+  it('returns a copy that is safe to change', () => {
+    const button = ev({
+      variants: {
+        size: {
+          small: {
+            fontSize: '12px',
+          },
+        },
+        color: {
+          primary: {
+            background: 'blue',
+          },
+        },
+      },
+    });
+
+    button.variants().reverse();
+
+    expect(button.variants()).toEqual(['size', 'color']);
+    expect(stylesOf(button({ size: 'small', color: 'primary' }))).toEqual([
+      'font-size:12px;',
+      'background:blue;',
+    ]);
   });
 });
 
@@ -681,6 +737,22 @@ describe('ev - className', () => {
 
     expect(cache.registered[name]).toContain('font-size:12px;');
     expect(cache.registered[name]).not.toContain('font-weight:bold;');
+  });
+
+  it('returns an empty class name when no style applies', () => {
+    const text = ev({
+      variants: {
+        tone: {
+          danger: {
+            color: 'red',
+          },
+        },
+      },
+    });
+
+    expect(className(ev({}))).toBe('');
+    expect(className(text)).toBe('');
+    expect(className(text, { tone: 'danger' })).toMatch(/^css-/);
   });
 });
 
