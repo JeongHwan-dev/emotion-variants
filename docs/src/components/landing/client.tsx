@@ -256,7 +256,7 @@ export function HeroDemo() {
 
   return (
     <div className="overflow-hidden rounded-2xl border bg-fd-card shadow-lg">
-      <div className="flex h-44 items-center justify-center border-b bg-fd-background">
+      <div className="press-area flex h-44 items-center justify-center border-b bg-fd-background">
         {mounted && (
           <button
             type="button"

@@ -12,9 +12,9 @@ import { CONCEPTS, copy, INSTALL } from './copy';
 const GITHUB = 'https://github.com/JeongHwan-dev/emotion-variants';
 
 const primaryButton =
-  'inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-medium text-white hover:opacity-90';
+  'press inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-medium text-white hover:opacity-90';
 const secondaryButton =
-  'inline-flex items-center gap-2 rounded-xl border bg-fd-background px-5 py-2.5 text-sm font-medium hover:bg-fd-accent';
+  'press inline-flex items-center gap-2 rounded-xl border bg-fd-background px-5 py-2.5 text-sm font-medium hover:bg-fd-accent';
 
 function Chip({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
