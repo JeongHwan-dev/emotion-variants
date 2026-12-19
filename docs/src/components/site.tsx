@@ -213,9 +213,6 @@ function baseOptions(lang: Lang): BaseLayoutProps {
         <>
           <img src="/logo.svg" alt="" width={24} height={24} />
           <span className="whitespace-nowrap">Emotion Variants</span>
-          <span className="shrink-0 rounded-full border bg-fd-muted px-1.5 py-px font-mono text-[11px] font-medium text-fd-muted-foreground">
-            v{version}
-          </span>
         </>
       ),
     },
