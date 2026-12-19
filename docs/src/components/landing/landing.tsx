@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 import { highlighter } from '@/lib/highlighter';
 import type { Lang } from '@/lib/i18n';
 import { BookIcon, GithubIcon } from '../icons';
-import { Concepts, CopyButton, DemoButton, HeroDemo } from './client';
+import { Concepts, CopyButton, HeroDemo } from './client';
 import { BeforeAfter } from './compare';
 import { CONCEPTS, copy, INSTALL } from './copy';
 
@@ -18,52 +18,105 @@ const secondaryButton =
 
 function Chip({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <span className={`rounded-md border bg-fd-card px-2 py-1 font-mono text-xs ${className}`}>
+    <span
+      className={`inline-flex h-7 items-center rounded-md border bg-fd-card px-1.5 font-mono text-xs ${className}`}
+    >
       {children}
+    </span>
+  );
+}
+
+function Mini({ className }: { className: string }) {
+  return (
+    <span
+      className={`inline-flex h-7 items-center rounded-md border px-3 text-xs font-semibold ${className}`}
+    >
+      Button
     </span>
   );
 }
 
 const sign = 'font-mono text-xs text-fd-muted-foreground';
 const label = 'text-sm font-medium text-fd-primary';
+const muted = 'text-fd-muted-foreground';
+const dropped = 'text-fd-muted-foreground line-through';
+const filled = 'border-transparent bg-primary text-white';
+const outlined = 'border-primary text-primary';
+const glow = `${filled} shadow-[0_4px_12px_color-mix(in_srgb,var(--color-primary)_45%,transparent)]`;
+
+function Row({ left, right, mid = '→' }: { left: ReactNode; right: ReactNode; mid?: string }) {
+  return (
+    <>
+      <span className="flex items-center justify-end gap-1">{left}</span>
+      <span className={sign}>{mid}</span>
+      <span className="flex items-center gap-1">{right}</span>
+    </>
+  );
+}
 
 const FEATURE_ART = [
   <>
-    <span className={sign}>size</span>
-    <Chip>small</Chip>
-    <Chip>large</Chip>
-    <Chip className="text-fd-muted-foreground underline decoration-red-500 decoration-wavy underline-offset-4">
-      huge
-    </Chip>
+    <Row left={<Chip>small</Chip>} right={<span className="text-sm text-emerald-500">✓</span>} />
+    <Row
+      left={
+        <Chip className="underline decoration-red-500 decoration-wavy underline-offset-4">
+          huge
+        </Chip>
+      }
+      right={<span className="text-sm text-red-500">✕</span>}
+    />
   </>,
   <>
-    <Chip>large</Chip>
-    <span className={sign}>+</span>
-    <Chip>primary</Chip>
-    <span className={sign}>→</span>
-    <DemoButton size="large" color="primary" />
+    <Row left={<Chip>large</Chip>} right={<Mini className={filled} />} />
+    <Row
+      left={
+        <>
+          <Chip>large</Chip>
+          <span className={sign}>+</span>
+          <Chip>primary</Chip>
+        </>
+      }
+      right={<Mini className={glow} />}
+    />
   </>,
   <>
-    <Chip className="border-dashed text-fd-muted-foreground">{'{ }'}</Chip>
-    <span className={sign}>→</span>
-    <DemoButton />
+    <Row
+      left={<Chip className={`border-dashed ${muted}`}>{'{ }'}</Chip>}
+      right={<Mini className={filled} />}
+    />
+    <Row left={<Chip>outlined</Chip>} right={<Mini className={outlined} />} />
   </>,
   <>
-    <Chip>ev()</Chip>
-    <span className={sign}>×1</span>
-    <span className={sign}>→</span>
-    <Chip>button()</Chip>
-    <span className={sign}>×∞</span>
+    <Row
+      left={<Chip>ev()</Chip>}
+      right={
+        <>
+          <Chip className={muted}>serialize</Chip>
+          <span className={sign}>×1</span>
+        </>
+      }
+    />
+    <Row
+      left={<Chip>button()</Chip>}
+      right={
+        <>
+          <Chip className={muted}>select</Chip>
+          <span className={sign}>×∞</span>
+        </>
+      }
+    />
   </>,
   <>
-    <Chip>@emotion/react</Chip>
-    <span className={sign}>+</span>
-    <Chip className="border-fd-primary/30 bg-fd-primary/10 text-fd-primary">emotion-variants</Chip>
+    <Row left={<Chip>@emotion/react</Chip>} right={<Mini className={filled} />} />
+    <Row
+      mid="·"
+      left={<Chip className={dropped}>bundler config</Chip>}
+      right={<Chip className={dropped}>Provider</Chip>}
+    />
   </>,
   <>
-    <Chip>small</Chip>
-    <span className={sign}>→</span>
-    <Chip className="text-fd-muted-foreground">.css-1x9k2f</Chip>
+    <Row left={<Chip>small</Chip>} right={<Chip className={muted}>.css-1x9k2f</Chip>} />
+    <Row left={<Chip>large</Chip>} right={<Chip className={muted}>.css-8f3kq1</Chip>} />
   </>,
 ];
 
@@ -153,7 +206,7 @@ export async function Landing({ lang }: { lang: Lang }) {
             <div key={title} className="overflow-hidden rounded-2xl border bg-fd-card">
               <div
                 aria-hidden
-                className="flex h-28 flex-wrap items-center justify-center gap-2 border-b bg-fd-background px-4"
+                className="grid h-28 grid-cols-[1fr_auto_1fr] content-center items-center gap-2 border-b bg-fd-background px-4"
               >
                 {FEATURE_ART[i]}
               </div>

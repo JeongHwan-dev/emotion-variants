@@ -3,7 +3,6 @@
 
 import { ShikiMagicMove } from '@shikijs/magic-move/react';
 import { ev } from 'emotion-variants';
-import type { VariantProps } from 'emotion-variants';
 import { buttonVariants } from 'fumadocs-ui/components/ui/button';
 import { useTheme } from 'fumadocs-ui/provider/base';
 import { useCopyButton } from 'fumadocs-ui/utils/use-copy-button';
@@ -171,27 +170,6 @@ const button = ev({
     color: 'primary',
   },
 });
-
-export function DemoButton(props: VariantProps<typeof button>) {
-  const mounted = useMounted();
-
-  return (
-    <span className="inline-flex h-11 w-24 items-center justify-center">
-      {mounted && (
-        <span
-          css={[
-            button(props),
-            {
-              cursor: 'default',
-            },
-          ]}
-        >
-          Button
-        </span>
-      )}
-    </span>
-  );
-}
 
 /** Measures the active button so a highlight behind it can slide to it. */
 function useIndicator<K extends PropertyKey>(active: K) {
