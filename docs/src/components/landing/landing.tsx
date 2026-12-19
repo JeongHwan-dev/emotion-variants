@@ -29,7 +29,7 @@ function Chip({ children, className = '' }: { children: ReactNode; className?: s
 function Mini({ className }: { className: string }) {
   return (
     <span
-      className={`inline-flex h-7 items-center rounded-md border px-3 text-xs font-semibold ${className}`}
+      className={`inline-flex h-7 items-center rounded-md border px-2.5 text-xs font-semibold ${className}`}
     >
       Button
     </span>
@@ -38,36 +38,48 @@ function Mini({ className }: { className: string }) {
 
 const sign = 'font-mono text-xs text-fd-muted-foreground';
 const label = 'text-sm font-medium text-fd-primary';
+const count = 'flex items-center text-sm font-medium';
 const muted = 'text-fd-muted-foreground';
 const filled = 'border-transparent bg-primary text-white';
-const glow = `${filled} shadow-[0_4px_12px_color-mix(in_srgb,var(--color-primary)_45%,transparent)]`;
+const glow = 'shadow-[0_4px_12px_color-mix(in_srgb,var(--color-primary)_45%,transparent)]';
 
 function Row({ left, right, mid = '→' }: { left: ReactNode; right: ReactNode; mid?: string }) {
   return (
     <>
-      <span className="flex items-center justify-end gap-1">{left}</span>
+      <span className="flex items-center gap-0.5">{left}</span>
       <span className={sign}>{mid}</span>
-      <span className="flex items-center gap-1">{right}</span>
+      <span className="flex items-center gap-0.5">{right}</span>
     </>
   );
 }
 
 const FEATURE_ART = [
-  <Row
-    left={
-      <Chip className="underline decoration-red-500 decoration-wavy underline-offset-4">huge</Chip>
-    }
-    right={<span className="text-sm text-red-500">✕</span>}
-  />,
+  <>
+    <span className={sign}>size</span>
+    <Chip className="gap-1">
+      small
+      <span className="text-emerald-500">✓</span>
+    </Chip>
+    <Chip className="gap-1">
+      large
+      <span className="text-emerald-500">✓</span>
+    </Chip>
+    <Chip className="gap-1 border-red-500/30 bg-red-500/10">
+      <span className="underline decoration-red-500 decoration-wavy underline-offset-4">huge</span>
+      <span className="text-red-500">✕</span>
+    </Chip>
+  </>,
   <Row
     left={
       <>
-        <Chip>large</Chip>
+        <Chip>outlined</Chip>
+        <span className={sign}>+</span>
+        <Chip>medium</Chip>
         <span className={sign}>+</span>
         <Chip>primary</Chip>
       </>
     }
-    right={<Mini className={glow} />}
+    right={<Mini className={`border-primary text-primary ${glow}`} />}
   />,
   <Row
     left={<Chip className={`border-dashed ${muted}`}>{'{ }'}</Chip>}
@@ -77,13 +89,15 @@ const FEATURE_ART = [
     left={
       <>
         <Chip>ev()</Chip>
-        <span className={sign}>×1</span>
+        <span className={count}>×1</span>
       </>
     }
     right={
       <>
         <Chip>button()</Chip>
-        <span className={sign}>×∞</span>
+        <span className={count}>
+          ×<span className="text-lg leading-none">∞</span>
+        </span>
       </>
     }
   />,
@@ -185,7 +199,7 @@ export async function Landing({ lang }: { lang: Lang }) {
             <div key={title} className="overflow-hidden rounded-2xl border bg-fd-card">
               <div
                 aria-hidden
-                className="grid h-24 grid-cols-[1fr_auto_1fr] content-center items-center gap-2 border-b bg-fd-background px-4"
+                className="flex h-24 flex-wrap content-center items-center justify-center gap-1.5 border-b bg-fd-background px-2"
               >
                 {FEATURE_ART[i]}
               </div>
