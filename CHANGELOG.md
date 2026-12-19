@@ -1,5 +1,49 @@
 # emotion-variants
 
+## 3.2.0
+
+### Minor Changes
+
+- [#91](https://github.com/JeongHwan-dev/emotion-variants/pull/91) [`fc08d5a`](https://github.com/JeongHwan-dev/emotion-variants/commit/fc08d5a3670d7782d2c4492e7d3befd651628ca0) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - feat(core): accept both Boolean values on an axis that declares one
+  
+  An axis that declares only `true` (or only `false`) now accepts both values, so a `boolean` prop can be passed straight through. The value without a style applies nothing.
+  
+  ```ts
+  const button = ev({
+    variants: {
+      disabled: {
+        true: {
+          opacity: 0.5,
+        },
+      },
+    },
+  });
+  
+  button({ disabled: props.disabled }); // was a type error for `false`
+  ```
+  
+  - `VariantValueFor`, `VariantProps`, compound conditions, and `defaultVariants` all widen to `boolean` for such an axis.
+  - `EvClassNameMap` still lists only the declared values.
+
+### Patch Changes
+
+- [#90](https://github.com/JeongHwan-dev/emotion-variants/pull/90) [`e451745`](https://github.com/JeongHwan-dev/emotion-variants/commit/e451745bc909458c3d90cca6739669f1d2d86b41) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - fix(core): accept undefined variant values under exactOptionalPropertyTypes
+  
+  With `exactOptionalPropertyTypes` on, forwarding an optional prop as `button({ size: props.size })` was a type error, although `undefined` falls back to the default at runtime.
+  
+  - Variant props, responsive values, compound conditions, and `defaultVariants` accept an explicit `undefined`.
+  - `RequiredVariantProps` still rejects `undefined` for the keys it makes required.
+
+- [#89](https://github.com/JeongHwan-dev/emotion-variants/pull/89) [`c416084`](https://github.com/JeongHwan-dev/emotion-variants/commit/c416084389b25f641a0928ed447e22e94d3331f3) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - fix(core): support an axis named like an Object.prototype member
+  
+  An axis such as `constructor` never applied, because the lookup found the inherited member before the value that was passed. Variant values and defaults are now read as own properties only.
+
+- [#86](https://github.com/JeongHwan-dev/emotion-variants/pull/86) [`84efcb5`](https://github.com/JeongHwan-dev/emotion-variants/commit/84efcb5ec560f0653a33f47890d079c0b5e17f13) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - fix(core): handle three edge cases found in review
+  
+  - A compound condition whose value is `undefined` is ignored instead of never matching.
+  - `variants()` returns a copy, so changing it no longer affects the function.
+  - `className()` returns an empty string instead of `css-0` when no style applies.
+
 ## 3.1.0
 
 ### Minor Changes
