@@ -12,7 +12,7 @@
 :root {
   --font-sans:
     var(--font-geist), 'Pretendard Variable', Pretendard, ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), D2Coding, ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: var(--font-jetbrains-mono), D2Coding, ui-monospace, SFMono-Regular, Menlo, monospace;
   --color-fd-primary: #c4399f;
   --color-fd-primary-foreground: #fff;
   --color-fd-ring: var(--color-primary);

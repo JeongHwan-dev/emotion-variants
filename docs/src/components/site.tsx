@@ -15,7 +15,7 @@ import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import defaultMdxComponents, { createRelativeLink } from 'fumadocs-ui/mdx';
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Geist, JetBrains_Mono } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { i18n } from '@/lib/i18n';
@@ -139,9 +139,9 @@ const geist = Geist({
   variable: '--font-geist',
 });
 
-const geistMono = Geist_Mono({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  variable: '--font-geist-mono',
+  variable: '--font-jetbrains-mono',
 });
 
 const OG_LOCALE = {
@@ -196,7 +196,7 @@ export function RootLayout({ lang, children }: { lang: Lang; children: ReactNode
   return (
     <html
       lang={lang}
-      className={`${geist.variable} ${geistMono.variable}`}
+      className={`${geist.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       {/* `keep-all` would leave Japanese and Chinese, written without spaces, no break points. */}
