@@ -1,5 +1,13 @@
 # emotion-variants
 
+## 3.2.1
+
+### Patch Changes
+
+- [#106](https://github.com/JeongHwan-dev/emotion-variants/pull/106) [`32421f2`](https://github.com/JeongHwan-dev/emotion-variants/commit/32421f2db4c0e530b02ec1d08aa93f38f72be3ab) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - refactor(core): drop the fallback for an undefined variant axis
+  
+  `EvConfig` already rejects a variant axis set to `undefined`, so `ev()` no longer guards against it at runtime. Untyped callers that pass `variants: { size: undefined }` now get a `TypeError` instead of an axis with no styles.
+
 ## 3.2.0
 
 ### Minor Changes
