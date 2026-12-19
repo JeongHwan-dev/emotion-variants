@@ -60,6 +60,9 @@ const registry = new WeakMap<object, Internals>();
 
 const isDefined = <T>(value: T | undefined): value is T => value !== undefined;
 
+const own = <V>(source: Record<string, V>, key: string): V | undefined =>
+  Object.prototype.hasOwnProperty.call(source, key) ? source[key] : undefined;
+
 const unique = <T>(values: T[]): T[] => [...new Set(values)];
 
 const table = <V>(entries: Array<readonly [string, V]>): Record<string, V> =>
@@ -169,7 +172,7 @@ function define(
       return cellsOf(key, String(value), slot);
     }
 
-    const initial = value.initial ?? defaultVariants[key];
+    const initial = value.initial ?? own(defaultVariants, key);
 
     return [
       ...(initial === undefined ? [] : cellsOf(key, String(initial), slot)),
@@ -182,7 +185,10 @@ function define(
 
   const resolve = (slot: string, props: Props, slotProps: Props = {}): SerializedStyles[] => {
     const values = variantKeys
-      .map((key) => [key, slotProps[key] ?? props[key] ?? defaultVariants[key]] as const)
+      .map(
+        (key) =>
+          [key, own(slotProps, key) ?? own(props, key) ?? own(defaultVariants, key)] as const,
+      )
       .filter((entry): entry is [string, VariantValue | Values] => entry[1] !== undefined);
     const resolved: Record<string, string> = Object.fromEntries(
       values
