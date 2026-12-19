@@ -61,7 +61,7 @@ export type VariantValueFor<
 export type CompoundVariant<T extends VariantConfig<Record<string, Record<string, CSSObject>>>> = {
   /** Variant values that must match for this compound variant to apply */
   variants: Partial<{
-    [K in VariantKeys<T>]: VariantValueFor<T, K> | ReadonlyArray<VariantValueFor<T, K>>;
+    [K in VariantKeys<T>]: VariantValueFor<T, K> | ReadonlyArray<VariantValueFor<T, K>> | undefined;
   }>;
   /** CSS styles to apply when the variant conditions are met */
   style: CSSObject;
@@ -184,7 +184,9 @@ export interface EvConfig<
  * A variant value, or one value per breakpoint when breakpoints are declared.
  * `initial` is the value below every breakpoint.
  */
-type Responsive<V, B extends string> = [B] extends [never] ? V : V | { [K in 'initial' | B]?: V };
+type Responsive<V, B extends string> = [B] extends [never]
+  ? V
+  : V | { [K in 'initial' | B]?: V | undefined };
 
 /**
  * Type for variant values passed to the ev function.
@@ -198,7 +200,7 @@ export type EvVariants<
   T extends VariantConfig<Record<string, Record<string, CSSObject>>>,
   B extends string = never,
 > = Partial<{
-  [K in VariantKeys<T>]: Responsive<VariantValueFor<T, K>, B>;
+  [K in VariantKeys<T>]: Responsive<VariantValueFor<T, K>, B> | undefined;
 }>;
 
 /**
@@ -230,7 +232,7 @@ export type RequiredVariantProps<T, K extends keyof VariantProps<T> = keyof Vari
   VariantProps<T>,
 ] extends [never]
   ? never
-  : Omit<VariantProps<T>, K> & Required<Pick<VariantProps<T>, K>>;
+  : Omit<VariantProps<T>, K> & { [P in K]-?: Exclude<VariantProps<T>[P], undefined> };
 
 /**
  * Class names generated for the base style and each variant value.

@@ -34,7 +34,7 @@ interface Config {
 }
 
 interface Internals {
-  slotNames?: string[];
+  slotNames?: string[] | undefined;
   variantKeys: string[];
   layers: Array<{
     base: SlotStyles;
