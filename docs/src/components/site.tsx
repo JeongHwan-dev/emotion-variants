@@ -6,7 +6,9 @@ import {
   DocsPage,
   DocsTitle,
   EditOnGitHub,
+  MarkdownCopyButton,
   PageLastUpdate,
+  ViewOptionsPopover,
 } from 'fumadocs-ui/layouts/notebook/page';
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import defaultMdxComponents, { createRelativeLink } from 'fumadocs-ui/mdx';
@@ -16,6 +18,7 @@ import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { i18n } from '@/lib/i18n';
 import type { Lang } from '@/lib/i18n';
+import { markdownUrl } from '@/lib/markdown';
 import { alternateLanguages, GITHUB, home, SITE } from '@/lib/site';
 import { source } from '@/lib/source';
 import { version } from '../../../package.json';
@@ -54,6 +57,17 @@ const i18nUI = defineI18nUI(i18n, {
     'Toggle Theme(theme switcher)(aria-label)': '테마',
     'Copy Text(code block)(aria-label)': copy.ko.copy,
     'Copied Text(code block)(aria-label)': copy.ko.copied,
+    'Copy Markdown(page actions)': 'Markdown 복사',
+    'Copied Markdown(page actions)': '복사했어요',
+    'View as Markdown(page actions)': 'Markdown으로 보기',
+    'Open(page actions)': '열기',
+    'Open in GitHub(page actions)': 'GitHub에서 열기',
+    'Open in ChatGPT(page actions)': 'ChatGPT에서 열기',
+    'Open in Claude(page actions)': 'Claude에서 열기',
+    'Open in Cursor(page actions)': 'Cursor에서 열기',
+    'Open in Scira AI(page actions)': 'Scira AI에서 열기',
+    'Read {url}, I want to ask questions about it.(page actions)':
+      '{url} 문서를 읽고 질문에 답해 주세요.',
   },
   ja: {
     displayName: '日本語',
@@ -74,6 +88,17 @@ const i18nUI = defineI18nUI(i18n, {
     'Toggle Theme(theme switcher)(aria-label)': 'テーマ',
     'Copy Text(code block)(aria-label)': copy.ja.copy,
     'Copied Text(code block)(aria-label)': copy.ja.copied,
+    'Copy Markdown(page actions)': 'Markdown をコピー',
+    'Copied Markdown(page actions)': 'コピーしました',
+    'View as Markdown(page actions)': 'Markdown で表示',
+    'Open(page actions)': '開く',
+    'Open in GitHub(page actions)': 'GitHub で開く',
+    'Open in ChatGPT(page actions)': 'ChatGPT で開く',
+    'Open in Claude(page actions)': 'Claude で開く',
+    'Open in Cursor(page actions)': 'Cursor で開く',
+    'Open in Scira AI(page actions)': 'Scira AI で開く',
+    'Read {url}, I want to ask questions about it.(page actions)':
+      '{url} を読んで、質問に答えてください。',
   },
   zh: {
     displayName: '简体中文',
@@ -94,6 +119,16 @@ const i18nUI = defineI18nUI(i18n, {
     'Toggle Theme(theme switcher)(aria-label)': '主题',
     'Copy Text(code block)(aria-label)': copy.zh.copy,
     'Copied Text(code block)(aria-label)': copy.zh.copied,
+    'Copy Markdown(page actions)': '复制 Markdown',
+    'Copied Markdown(page actions)': '已复制',
+    'View as Markdown(page actions)': '以 Markdown 查看',
+    'Open(page actions)': '打开',
+    'Open in GitHub(page actions)': '在 GitHub 中打开',
+    'Open in ChatGPT(page actions)': '在 ChatGPT 中打开',
+    'Open in Claude(page actions)': '在 Claude 中打开',
+    'Open in Cursor(page actions)': '在 Cursor 中打开',
+    'Open in Scira AI(page actions)': '在 Scira AI 中打开',
+    'Read {url}, I want to ask questions about it.(page actions)': '阅读 {url}，我想就此提问。',
   },
 });
 
@@ -321,6 +356,14 @@ export function DocsPageView({ lang, slug }: { lang: Lang; slug: string[] }) {
         }}
       />
       <DocsTitle>{page.data.title}</DocsTitle>
+      <div className="flex flex-row items-center gap-2 border-b pb-6">
+        <MarkdownCopyButton markdownUrl={markdownUrl(page)} />
+        <ViewOptionsPopover
+          markdownUrl={markdownUrl(page)}
+          githubUrl={`${GITHUB}/blob/main/docs/content/docs/${page.path}`}
+          pageUrl={`${SITE}${page.url}/`}
+        />
+      </div>
       <DocsBody>
         <MDX
           components={{

@@ -1,5 +1,6 @@
 import { copy } from '@/components/landing/copy';
 import { i18n } from '@/lib/i18n';
+import { markdownUrl } from '@/lib/markdown';
 import { home, SITE } from '@/lib/site';
 import { source } from '@/lib/source';
 
@@ -18,7 +19,7 @@ export function GET() {
     if (!page) continue;
 
     const description = page.data.description ? `: ${page.data.description}` : '';
-    lines.push(`- [${page.data.title}](${SITE}${page.url}/)${description}`);
+    lines.push(`- [${page.data.title}](${SITE}${markdownUrl(page)})${description}`);
   }
 
   lines.push(

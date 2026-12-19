@@ -1,4 +1,4 @@
-import { SITE } from '@/lib/site';
+import { pageMarkdown } from '@/lib/markdown';
 import { source } from '@/lib/source';
 
 export const dynamic = 'force-static';
@@ -10,12 +10,7 @@ export async function GET() {
     .children.flatMap((node) => (node.type === 'page' ? [source.getNodePage(node, 'en')] : []))
     .filter((page) => page !== undefined);
 
-  const sections = await Promise.all(
-    pages.map(
-      async (page) =>
-        `# ${page.data.title}\n\nURL: ${SITE}${page.url}/\n\n${await page.data.getText('processed')}`,
-    ),
-  );
+  const sections = await Promise.all(pages.map(pageMarkdown));
 
   return new Response(`${sections.join('\n\n')}\n`, {
     headers: {
