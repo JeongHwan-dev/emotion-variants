@@ -20,7 +20,7 @@ const variantsButton = ev({
         color: 'white',
       },
       outlined: {
-        background: 'transparent',
+        background: 'white',
         borderColor: 'var(--button-color)',
         color: 'var(--button-color)',
       },
@@ -69,7 +69,7 @@ const defaultsButton = ev({
         color: 'white',
       },
       outlined: {
-        background: 'transparent',
+        background: 'white',
         borderColor: 'var(--button-color)',
         color: 'var(--button-color)',
       },
@@ -263,7 +263,7 @@ const responsiveButton = responsive.ev({
         color: 'white',
       },
       outlined: {
-        background: 'transparent',
+        background: 'white',
         borderColor: 'var(--button-color)',
         color: 'var(--button-color)',
       },
