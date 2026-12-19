@@ -221,7 +221,9 @@ function Segmented<T extends string>({
 
   return (
     <div className="flex items-center gap-3">
-      <span className="w-14 shrink-0 font-mono text-xs text-fd-muted-foreground">{label}</span>
+      <span className="w-14 shrink-0 font-mono text-[0.8125rem] text-fd-muted-foreground">
+        {label}
+      </span>
       <div className="relative inline-flex flex-wrap gap-0.5 rounded-lg border bg-fd-secondary p-0.5">
         {indicator.style && (
           <span
@@ -237,7 +239,7 @@ function Segmented<T extends string>({
             type="button"
             aria-pressed={option === value}
             onClick={() => onChange(option)}
-            className="relative cursor-pointer rounded-md px-2 py-1 font-mono text-xs text-fd-muted-foreground transition-colors duration-300 hover:text-fd-foreground aria-pressed:text-fd-foreground"
+            className="relative cursor-pointer rounded-md px-1.5 py-1 font-mono text-[0.8125rem] text-fd-muted-foreground transition-colors duration-300 hover:text-fd-foreground aria-pressed:text-fd-foreground"
           >
             {option}
           </button>

@@ -155,7 +155,7 @@ export async function Landing({ lang }: { lang: Lang }) {
         />
         <div className="relative mx-auto grid w-full max-w-6xl gap-12 px-4 py-16 md:py-24 lg:grid-cols-[1.1fr_1fr] lg:items-center">
           <div className="min-w-0">
-            <p className="font-mono text-sm text-fd-primary">Emotion Variants</p>
+            <p className={label}>Emotion Variants</p>
             <h1 className="mt-3 text-4xl leading-tight font-semibold tracking-tight text-balance md:text-5xl">
               {t.title.split(/(\S+-\S+)/).map((part, i) =>
                 i % 2 ? (
