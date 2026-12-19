@@ -9,7 +9,6 @@ import {
   EditOnGitHub,
   MarkdownCopyButton,
   PageLastUpdate,
-  ViewOptionsPopover,
 } from 'fumadocs-ui/layouts/spacious/page';
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import defaultMdxComponents, { createRelativeLink } from 'fumadocs-ui/mdx';
@@ -27,6 +26,7 @@ import { version } from '../../../package.json';
 import { GithubIcon, NpmIcon } from './icons';
 import { copy } from './landing/copy';
 import { Landing } from './landing/landing';
+import { OpenMenu } from './open-menu';
 import { Preview } from './preview';
 import { EvPlayground } from './sandpack';
 import { StaticSearchDialog } from './search';
@@ -419,7 +419,8 @@ export function DocsPageView({ lang, slug }: { lang: Lang; slug: string[] }) {
       <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
       <div className="flex flex-row items-center gap-2 border-b pb-6">
         <MarkdownCopyButton markdownUrl={markdownUrl(page)} />
-        <ViewOptionsPopover
+        <OpenMenu
+          label={(key) => i18nUI.provider(lang).translations?.[`${key}(page actions)`] ?? key}
           markdownUrl={markdownUrl(page)}
           githubUrl={`${GITHUB}/blob/main/docs/content/docs/${page.path}`}
           pageUrl={`${SITE}${page.url}/`}
