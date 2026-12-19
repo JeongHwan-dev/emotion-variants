@@ -12,7 +12,7 @@ export function Preview({ name, children }: { name: keyof typeof DEMOS; children
 
   return (
     <div className="not-prose my-6 overflow-hidden rounded-xl border">
-      <div className="press-area flex min-h-40 flex-wrap items-center justify-center gap-3 border-b bg-fd-background p-6 leading-normal">
+      <div className="press-area flex min-h-40 flex-wrap items-center justify-center gap-3 border-b bg-fd-background bg-[radial-gradient(color-mix(in_srgb,var(--color-fd-foreground)_14%,transparent)_1px,transparent_1px)] bg-size-[14px_14px] bg-center p-6 leading-normal">
         {mounted && <Demo />}
       </div>
       <div className="[&_figure]:my-0 [&_figure]:rounded-none [&_figure]:border-0">{children}</div>
