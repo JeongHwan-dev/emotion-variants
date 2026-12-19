@@ -1,15 +1,16 @@
 import { defineI18nUI } from 'fumadocs-ui/i18n';
 import { HomeLayout } from 'fumadocs-ui/layouts/home';
-import { DocsLayout } from 'fumadocs-ui/layouts/notebook';
+import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 import {
   DocsBody,
+  DocsDescription,
   DocsPage,
   DocsTitle,
   EditOnGitHub,
   MarkdownCopyButton,
   PageLastUpdate,
   ViewOptionsPopover,
-} from 'fumadocs-ui/layouts/notebook/page';
+} from 'fumadocs-ui/layouts/docs/page';
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import defaultMdxComponents, { createRelativeLink } from 'fumadocs-ui/mdx';
 import { RootProvider } from 'fumadocs-ui/provider/next';
@@ -272,15 +273,12 @@ export function HomePage({ lang }: { lang: Lang }) {
 }
 
 export function DocsShell({ lang, children }: { lang: Lang; children: ReactNode }) {
-  const { nav, ...options } = baseOptions(lang);
+  const options = baseOptions(lang);
 
   return (
     <DocsLayout
       {...options}
-      nav={{
-        ...nav,
-        mode: 'top',
-      }}
+      links={options.links?.filter((link) => link.type === 'icon')}
       tree={source.getPageTree(lang)}
     >
       {children}
@@ -356,6 +354,7 @@ export function DocsPageView({ lang, slug }: { lang: Lang; slug: string[] }) {
         }}
       />
       <DocsTitle>{page.data.title}</DocsTitle>
+      <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
       <div className="flex flex-row items-center gap-2 border-b pb-6">
         <MarkdownCopyButton markdownUrl={markdownUrl(page)} />
         <ViewOptionsPopover
