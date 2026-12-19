@@ -9,7 +9,7 @@ const button = ev(config);
 
 ## 사용법
 
-### `ev(config)` [#ev-config]
+### variant 정의하기 [#ev-config]
 
 컴포넌트에 시각적인 축이 둘 이상 있고(size, color, 채움 방식, 상태 같은 것들), 그걸 한곳에 모아 선언하고 싶을 때 `ev`를 사용하세요. variant 값을 넣어 호출하는 함수를 돌려주고, 그 결과는 Emotion의 `css` prop에 그대로 넘기면 돼요.
 
@@ -65,7 +65,7 @@ const button = ev({
 
 (`EvFunction<T>`): 호출 가능한 객체예요. 호출하면 스타일을 돌려주고, [`variants()`](#variants)를 꺼내 쓸 수도 있어요. class name이 필요하면 [`createClassName`](#createclassname)이 돌려주는 helper에 넘기세요. `config.slots`가 있으면 대신 `EvSlotsFunction<N, T>`를 반환해요. [Slots](#slots)에서 설명해요.
 
-### `button(variants)` [#call]
+### variant 함수 호출하기 [#call]
 
 variant 함수를 호출하면 그 조합의 스타일을 받아요. 결과는 `css` prop이나 Emotion의 `css()`에 넘기세요.
 
@@ -103,7 +103,7 @@ prop도 기본값도 없는 축은 아예 건너뛰어요.
 
 (`SerializedStyles[]`): 일치하는 스타일이 하나뿐일 때도 항상 배열이에요. 순서는 `base` → 일치하는 `variants` 항목(축을 선언한 순서) → 일치하는 `compoundVariants`(배열 순서)예요. CSS가 충돌하면 뒤에 오는 게 이기고, 넘기는 키의 순서는 결과에 영향을 주지 않아요.
 
-### `createClassName(css)` [#createclassname]
+### class name helper 만들기 [#createclassname]
 
 아래의 class name helper는 `createClassName`에서 나와요. 스타일을 주입할 Emotion `css` 함수를 받으니까, 한 번만 만들어서 helper를 export해 두세요.
 
@@ -116,7 +116,7 @@ export const { className, classNameMap } = createClassName(css);
 
 `emotion-variants`는 `@emotion/css`를 직접 import하지 않아요. 이 helper를 쓸 때만 설치하면 되고, 어떤 `css`를 넘길지는 [cache와 서버 렌더링](#caches)에서 확인하세요.
 
-### `className(button, variants)` [#classname]
+### class name 하나 얻기 [#classname]
 
 `css` prop이 아니라 평범한 class 문자열이 필요할 때 `className()`을 사용하세요. React가 아닌 환경, `className`만 받는 외부 컴포넌트, 테스트의 assertion 같은 경우예요. `base`와 일치하는 variants, 그리고 **복합 variant까지** 하나의 class로 합쳐 줘요.
 
@@ -136,7 +136,7 @@ className(button);
 
 (`string`): 조합 전체를 담은 class name 하나를 반환해요.
 
-### `classNameMap(button)` [#classnamemap]
+### class name 찾아보기 [#classnamemap]
 
 개별 class name을 모아 둔 객체예요. `base` 하나와 variant 값마다 하나씩 들어 있어요. class 목록을 직접 조립하는 코드와 함께 쓰거나, 무엇이 생성됐는지 들여다볼 때 편해요.
 
@@ -198,7 +198,7 @@ classNameMap(button) === classNameMap(button); // true
 
 (`EvClassNameMap<T>`): `{ base, variants }` 형태예요. `variants[axis][value]`가 class name이에요.
 
-### `button.variants()` [#variants]
+### variant 축 나열하기 [#variants]
 
 축 이름을 선언한 순서대로 반환해요. Storybook argTypes나 props 표를 만들 때 쓸 만해요.
 
@@ -225,7 +225,7 @@ button.variants(); // ['size', 'color']
 
 (`Array<VariantKeys<T>>`): 축 이름이에요. 호출할 때마다 같은 배열 instance를 돌려주니 읽기 전용으로 다뤄 주세요.
 
-### `button.splitVariantProps(props)` [#splitvariantprops]
+### variant props 분리하기 [#splitvariantprops]
 
 props 객체를 variant props와 나머지로 나눠요. 컴포넌트에서 variant props는 스타일 함수로, 나머지는 요소로 넘길 때 써요.
 
@@ -424,7 +424,7 @@ import { CacheProvider } from '@emotion/react';
 </CacheProvider>;
 ```
 
-### `nonce`, `container`, 직접 정한 `key` 쓰기 [#custom-instance]
+### nonce, container, 직접 정한 key 쓰기 [#custom-instance]
 
 [`@emotion/css/create-instance`](https://emotion.sh/docs/@emotion/css#custom-instances)로 인스턴스를 만들고 그 `css`를 넘기세요. 같은 `cache`를 `CacheProvider`에도 넘길 수 있어요.
 

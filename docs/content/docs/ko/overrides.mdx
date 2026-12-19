@@ -7,7 +7,7 @@ description: '어떤 축에도 속하지 않는 스타일이 한 군데서만 �
 
 ## 사용법
 
-### `css` prop에 스타일을 덧붙이기
+### css prop에 스타일을 덧붙이기
 
 variant 함수는 `SerializedStyles[]`를 반환하고, Emotion의 `css` prop은 배열을 받아요. 추가 스타일을 variant 결과 **뒤에** 두면 그게 이겨요.
 
@@ -77,7 +77,7 @@ function Button({ size, color, styleOverride, ...rest }: ButtonProps) {
 
 </Callout>
 
-### `className`을 쓰는 곳에서 덮어쓰기
+### className을 쓰는 곳에서 덮어쓰기
 
 [`className()`](./ev.mdx#classname)은 class 하나를 반환해요. 그래서 다른 class를 덧붙이는 방식은 **안정적으로 이기지 못해요.** 두 class의 specificity가 같아서, Emotion이 나중에 주입한 쪽이 이기거든요.
 

@@ -32,7 +32,7 @@ type ButtonVariants = VariantProps<typeof button>;
 
 ## 사용법
 
-### `EvConfig<T, N, E>`
+### EvConfig
 
 [`ev()`](./ev.mdx)에 넘기는 객체의 모양이에요. 스타일 정의를 별도 변수나 factory로 분리할 때 쓸 만해요.
 
@@ -56,7 +56,7 @@ const config: EvConfig<{ size: { small: { fontSize: number } } }> = {
 
 `E`는 `extend`에 넘긴 `ev()` 결과의 타입이에요. 기본값은 `undefined`이고, 아무것도 extend하지 않는 스타일 정의를 뜻해요.
 
-### `EvFunction<T, B>`
+### EvFunction
 
 [`ev()`](./ev.mdx)가 반환하는 값의 타입이에요. 호출 가능하고, 여기에 `variants()`와 `splitVariantProps()`가 붙어 있어요.
 
@@ -70,7 +70,7 @@ interface EvFunction<T, B extends string = never> {
 
 `B`는 [`createEv`](./create-ev.mdx)로 선언한 breakpoint 이름의 union이에요. 기본값은 `never`이고, 일반 값만 받는 함수를 뜻해요. `EvSlotsFunction`과 `EvVariants`도 같은 매개변수를 받아요.
 
-### `EvSlotsFunction<N, T, B>`
+### EvSlotsFunction
 
 스타일 정의에 `slots`를 선언했을 때 [`ev()`](./ev.mdx#slots)가 반환하는 타입이에요. `N`은 slot 이름의 union이에요.
 
@@ -82,7 +82,7 @@ interface EvSlotsFunction<N extends string, T, B extends string = never> {
 }
 ```
 
-### `Ev<B>`
+### Ev
 
 `ev` 함수 자체의 타입이에요. [`createEv`](./create-ev.mdx)는 `Ev<B>`를 반환하고, 그 결과는 breakpoint `B`에 대한 반응형 값을 받아요. 패키지에서 export하는 `ev`는 `Ev<never>`예요.
 
@@ -98,7 +98,7 @@ const { ev }: { ev: Ev<'md' | 'lg'> } = createEv({
 });
 ```
 
-### `EvVariants<T, B>`
+### EvVariants
 
 variant 함수의 인자 타입이에요. 모든 축이 선택이고, 선언한 값으로 좁혀져 있어요. 컴포넌트 props를 직접 작성할 때 쓰면 좋아요.
 
@@ -120,7 +120,7 @@ type ResponsiveVariants = EvVariants<
 // { size?: 'small' | 'large' | { initial?: 'small' | 'large'; md?: 'small' | 'large'; lg?: 'small' | 'large' } }
 ```
 
-### `VariantProps<T>`
+### VariantProps
 
 `ev()` 결과가 받는 variant props예요. 스타일 정의가 아니라 함수의 타입을 넘겨요.
 
@@ -133,7 +133,7 @@ type ButtonVariants = VariantProps<typeof button>;
 
 `EvVariants<T, B>`와 같은 타입으로 풀리지만, `T`와 `B`를 직접 적지 않아도 돼요.
 
-### `RequiredVariantProps<T, K>`
+### RequiredVariantProps
 
 `VariantProps<T>`에서 `K`에 해당하는 키를 필수로 만든 타입이에요. `K`를 생략하면 모든 키가 필수예요.
 
@@ -146,7 +146,7 @@ type ButtonVariants = RequiredVariantProps<typeof button, 'size'>;
 
 타입만 바뀌어요. 함수 자체는 여전히 모든 variant를 선택으로 받아요.
 
-### `EvClassNameMap<T>`
+### EvClassNameMap
 
 [`classNameMap()`](./ev.mdx#classnamemap)의 반환 타입이에요. `base` 하나와 variant 값마다 class name이 하나씩 있어요. 키는 각 값을 문자열로 바꾼 형태예요.
 
@@ -157,7 +157,7 @@ type ClassNameMap = EvClassNameMap<{
 // { base: string; variants: { outlined: { true: string; false: string } } }
 ```
 
-### `ClassNameHelpers`
+### ClassNameHelpers
 
 [`createClassName`](./ev.mdx#createclassname)이 반환하는 타입이에요. `className`과 `classNameMap` helper가 들어 있어요. helper를 다른 곳에 넘기거나 감쌀 때 꺼내 쓰세요.
 
@@ -168,7 +168,7 @@ import { type ClassNameHelpers, createClassName } from 'emotion-variants';
 const helpers: ClassNameHelpers = createClassName(css);
 ```
 
-### `CompoundVariant<T>`
+### CompoundVariant
 
 `compoundVariants` 배열의 한 항목이에요. 복합 규칙을 별도 배열로 만들어 둘 때 꺼내 쓰세요. 각 조건에는 값 하나 또는 [값의 배열](./compound-variants.mdx#matching-several-values)을 쓸 수 있어요.
 
@@ -199,7 +199,7 @@ const compounds: Array<CompoundVariant<typeof variants>> = [
 ];
 ```
 
-### `VariantValue`
+### VariantValue
 
 variant 축이 받을 수 있는 값의 타입이에요.
 
@@ -207,11 +207,11 @@ variant 축이 받을 수 있는 값의 타입이에요.
 type VariantValue = string | number | boolean;
 ```
 
-### `VariantConfig<T>`
+### VariantConfig
 
 `variants` 필드에 걸리는 제약이에요. 직접 쓸 일은 거의 없고, `ev()`의 시그니처와 다른 generic 타입들 안에 등장해요.
 
-### `VariantKeys<T>`
+### VariantKeys
 
 variant 정의에 있는 축 이름들의 union이에요.
 
@@ -219,7 +219,7 @@ variant 정의에 있는 축 이름들의 union이에요.
 type Keys = VariantKeys<{ size: {}; color: {} }>; // 'size' | 'color'
 ```
 
-### `VariantValueFor<T, K>`
+### VariantValueFor
 
 한 축이 받을 수 있는 값이에요. 스타일 객체의 키에서 거꾸로 추론해요. 문자열 키는 문자열로 남고, `'true'`와 `'false'`는 `boolean`이 되고, 숫자 키는 숫자 literal이 돼요.
 

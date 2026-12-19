@@ -7,7 +7,7 @@ description: 'どの軸にも属さないスタイルが、ひとつのインス
 
 ## 使い方
 
-### `css` prop にスタイルを追加する
+### css prop にスタイルを追加する
 
 variant 関数は `SerializedStyles[]` を返し、Emotion の `css` prop は配列を受け付けます。追加のスタイルを variant の結果の**後ろに**置けば、そちらが優先されます。
 
@@ -77,7 +77,7 @@ function Button({ size, color, styleOverride, ...rest }: ButtonProps) {
 
 </Callout>
 
-### `className` を使う場面での上書き
+### className を使う場面での上書き
 
 [`className()`](./ev.mdx#classname) はひとつの class を返すので、別の class を後ろに追加しても確実に優先されるとは**限りません**。どちらの class も詳細度が同じで、Emotion が後から挿入したほうが優先されるからです。
 

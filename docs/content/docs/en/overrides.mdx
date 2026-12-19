@@ -7,7 +7,7 @@ description: 'Sometimes one instance needs a style that doesn''t belong on any a
 
 ## Usage
 
-### Append styles to the `css` prop
+### Append styles to the css prop
 
 The variant function returns `SerializedStyles[]`, and Emotion's `css` prop accepts arrays. Put your extra styles **after** the variant result and they win.
 
@@ -77,7 +77,7 @@ Do not name that prop `css`. Emotion's JSX runtime consumes `css` at the call si
 
 </Callout>
 
-### Overriding on `className` surfaces
+### Overriding on className surfaces
 
 [`className()`](./ev.mdx#classname) returns a single class, so appending another class does **not** reliably win — both classes have the same specificity and the winner is whichever Emotion inserted later.
 

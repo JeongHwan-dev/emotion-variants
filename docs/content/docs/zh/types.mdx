@@ -32,7 +32,7 @@ type ButtonVariants = VariantProps<typeof button>;
 
 ## 用法
 
-### `EvConfig<T, N, E>`
+### EvConfig
 
 传给 [`ev()`](./ev.mdx) 的对象的结构。适合把配置提取为单独的变量或工厂函数。
 
@@ -56,7 +56,7 @@ const config: EvConfig<{ size: { small: { fontSize: number } } }> = {
 
 `E` 是作为 `extend` 传入的 `ev()` 结果的类型。默认为 `undefined`，即不扩展任何函数的配置。
 
-### `EvFunction<T, B>`
+### EvFunction
 
 [`ev()`](./ev.mdx) 返回值的类型：可调用，并带有 `variants()` 和 `splitVariantProps()`。
 
@@ -70,7 +70,7 @@ interface EvFunction<T, B extends string = never> {
 
 `B` 是用 [`createEv`](./create-ev.mdx) 声明的 breakpoint 名的联合类型。默认为 `never`，即只接收普通值的函数。`EvSlotsFunction` 和 `EvVariants` 也接收同样的参数。
 
-### `EvSlotsFunction<N, T, B>`
+### EvSlotsFunction
 
 配置中声明了 `slots` 时，[`ev()`](./ev.mdx#slots) 返回的类型。`N` 是 slot 名的联合类型。
 
@@ -82,7 +82,7 @@ interface EvSlotsFunction<N extends string, T, B extends string = never> {
 }
 ```
 
-### `Ev<B>`
+### Ev
 
 `ev` 函数本身的类型。[`createEv`](./create-ev.mdx) 返回一个 `Ev<B>`，其结果可以为 breakpoint `B` 接收响应式值；包导出的 `ev` 则是 `Ev<never>`。
 
@@ -98,7 +98,7 @@ const { ev }: { ev: Ev<'md' | 'lg'> } = createEv({
 });
 ```
 
-### `EvVariants<T, B>`
+### EvVariants
 
 variant 函数的参数类型：每个维度都是可选的，并收窄为声明的值。手写组件 props 时就需要它。
 
@@ -120,7 +120,7 @@ type ResponsiveVariants = EvVariants<
 // { size?: 'small' | 'large' | { initial?: 'small' | 'large'; md?: 'small' | 'large'; lg?: 'small' | 'large' } }
 ```
 
-### `VariantProps<T>`
+### VariantProps
 
 `ev()` 结果所接收的 variant props。传入的是函数的类型，而不是配置的类型。
 
@@ -133,7 +133,7 @@ type ButtonVariants = VariantProps<typeof button>;
 
 它解析出的类型与 `EvVariants<T, B>` 相同，但你不必写出 `T` 或 `B`。
 
-### `RequiredVariantProps<T, K>`
+### RequiredVariantProps
 
 把 `VariantProps<T>` 中 `K` 对应的键变为必填的类型。省略 `K` 时所有键都是必填。
 
@@ -146,7 +146,7 @@ type ButtonVariants = RequiredVariantProps<typeof button, 'size'>;
 
 改变的只有类型。函数本身仍然把所有 variant 当作可选来接收。
 
-### `EvClassNameMap<T>`
+### EvClassNameMap
 
 [`classNameMap()`](./ev.mdx#classnamemap) 的返回类型：`base` 加上每个 variant 值对应的 class name。键是每个值的字符串形式。
 
@@ -157,7 +157,7 @@ type ClassNameMap = EvClassNameMap<{
 // { base: string; variants: { outlined: { true: string; false: string } } }
 ```
 
-### `ClassNameHelpers`
+### ClassNameHelpers
 
 [`createClassName`](./ev.mdx#createclassname) 返回值的类型，即 `className` 和 `classNameMap` 这两个辅助函数。需要传递或封装这些辅助函数时会用到它。
 
@@ -168,7 +168,7 @@ import { type ClassNameHelpers, createClassName } from 'emotion-variants';
 const helpers: ClassNameHelpers = createClassName(css);
 ```
 
-### `CompoundVariant<T>`
+### CompoundVariant
 
 `compoundVariants` 中的一个条目。在单独的数组中构建 compound 规则时会用到它。每个条件可以是单个值，也可以是[值数组](./compound-variants.mdx#matching-several-values)。
 
@@ -199,7 +199,7 @@ const compounds: Array<CompoundVariant<typeof variants>> = [
 ];
 ```
 
-### `VariantValue`
+### VariantValue
 
 variant 维度可接收的值类型。
 
@@ -207,11 +207,11 @@ variant 维度可接收的值类型。
 type VariantValue = string | number | boolean;
 ```
 
-### `VariantConfig<T>`
+### VariantConfig
 
 应用于 `variants` 字段的约束。你很少需要亲自书写它，它出现在 `ev()` 的签名和其他泛型类型中。
 
-### `VariantKeys<T>`
+### VariantKeys
 
 variant 配置中维度名称的联合类型。
 
@@ -219,7 +219,7 @@ variant 配置中维度名称的联合类型。
 type Keys = VariantKeys<{ size: {}; color: {} }>; // 'size' | 'color'
 ```
 
-### `VariantValueFor<T, K>`
+### VariantValueFor
 
 某个维度的合法值，由其样式对象的键映射而来。字符串键仍为字符串，`'true'` 和 `'false'` 变为 `boolean`，数字键变为数字字面量。
 

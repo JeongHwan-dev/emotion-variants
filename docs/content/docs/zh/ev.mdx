@@ -9,7 +9,7 @@ const button = ev(config);
 
 ## 用法
 
-### `ev(config)` [#ev-config]
+### 定义 variant [#ev-config]
 
 当组件有多个视觉维度（尺寸、颜色、填充、状态），并且你希望把它们都声明在一处时，使用 `ev`。它返回一个函数，传入 variant 值调用后，结果可以直接交给 Emotion 的 `css` prop。
 
@@ -65,7 +65,7 @@ const button = ev({
 
 (`EvFunction<T>`)：一个可调用对象。调用它可以得到样式，也可以从中读取 [`variants()`](#variants)。需要 class name 时，把它传给 [`createClassName`](#createclassname) 返回的辅助函数。如果提供了 `config.slots`，返回的则是 `EvSlotsFunction<N, T>`，详见 [Slots](#slots)。
 
-### `button(variants)` [#call]
+### 调用 variant 函数 [#call]
 
 调用 variant 函数，得到某个组合的样式。把结果传给 `css` prop 或 Emotion 的 `css()`。
 
@@ -103,7 +103,7 @@ button({ size: undefined }); // 与 button() 相同
 
 (`SerializedStyles[]`)：始终是数组，即使只匹配一个样式。样式的顺序是：`base`，然后是按维度声明顺序排列的匹配 `variants` 条目，最后是按数组顺序排列的匹配 `compoundVariants`。发生 CSS 冲突时后者生效，传入键的顺序没有影响。
 
-### `createClassName(css)` [#createclassname]
+### 创建 class name 辅助函数 [#createclassname]
 
 下面的 class name 辅助函数来自 `createClassName`。它接收用来注入样式的 Emotion `css` 函数，所以只需设置一次并导出这些辅助函数：
 
@@ -116,7 +116,7 @@ export const { className, classNameMap } = createClassName(css);
 
 `emotion-variants` 自身从不导入 `@emotion/css`。只有用到这些辅助函数时才需要安装它，至于该传入哪个 `css`，请参阅 [Cache 与服务端渲染](#caches)。
 
-### `className(button, variants)` [#classname]
+### 获取单个 class name [#classname]
 
 当你需要普通的 class 字符串而不是 `css` prop 时，使用 `className()`，例如非 React 环境、只接受 `className` 的第三方组件，或测试断言。它会把 `base`、匹配的 variants **以及**匹配的 compound variants 合并成一个 class。
 
@@ -136,7 +136,7 @@ className(button);
 
 (`string`)：对应整个组合的一个 class name。
 
-### `classNameMap(button)` [#classnamemap]
+### 查找 class name [#classnamemap]
 
 各个 class name 的查找表：`base` 一个，每个 variant 值各一个。适合与自行构建 class 列表的代码组合使用，或用来查看生成了什么。
 
@@ -198,7 +198,7 @@ classNameMap(button) === classNameMap(button); // true
 
 (`EvClassNameMap<T>`)：`{ base, variants }`，其中 `variants[axis][value]` 是一个 class name。
 
-### `button.variants()` [#variants]
+### 列出 variant 维度 [#variants]
 
 按声明顺序返回维度名称。用来生成 Storybook 的 argTypes 或 props 表格很方便。
 
@@ -225,7 +225,7 @@ button.variants(); // ['size', 'color']
 
 (`Array<VariantKeys<T>>`)：维度名称。每次调用都返回同一个数组实例，请把它当作只读。
 
-### `button.splitVariantProps(props)` [#splitvariantprops]
+### 拆分 variant props [#splitvariantprops]
 
 把 props 对象拆分为 variant props 和其余部分。在组件中用它把 variant props 交给样式函数，把其余部分交给元素。
 
@@ -424,7 +424,7 @@ import { CacheProvider } from '@emotion/react';
 </CacheProvider>;
 ```
 
-### 使用 `nonce`、`container` 或自定义 `key` [#custom-instance]
+### 使用 nonce、container 或自定义 key [#custom-instance]
 
 用 [`@emotion/css/create-instance`](https://emotion.sh/docs/@emotion/css#custom-instances) 创建一个实例，并传入它的 `css`。同一个 `cache` 也可以交给 `CacheProvider`。
 

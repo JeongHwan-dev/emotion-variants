@@ -7,7 +7,7 @@ description: 'What to change when upgrading emotion-variants to v3 or v2.'
 
 v3.0.0 stops importing `@emotion/css`. The class-name helpers move off the `ev()` result and take the Emotion `css` function from you. Code that only uses the `css` prop needs no change beyond the install step.
 
-### `@emotion/css` is no longer a peer dependency
+### @emotion/css is no longer a peer dependency
 
 If you never call `className()` or `classNames`, uninstall it.
 
@@ -16,7 +16,7 @@ If you never call `className()` or `classNames`, uninstall it.
 + pnpm add emotion-variants @emotion/react
 ```
 
-### `className()` and `classNames` come from `createClassName`
+### Class-name helpers come from createClassName
 
 Create the helpers once with the `css` function that should inject the styles, then pass the `ev()` result as the first argument.
 
@@ -41,11 +41,11 @@ export const { className, classNameMap } = createClassName(css);
 
 Passing `css` from `@emotion/css` keeps the v2 behavior, with one exception: `classNameMap()` now injects `base` before the variants, where v2 injected it after them. If you concatenate the `base` class with a variant class that sets the same property, the variant now wins where `base` used to. To use `nonce`, `container`, or a shared cache, see [Caches and server rendering](./ev.mdx#caches).
 
-### `EvFunction` and `EvSlotsFunction` lose their class-name members
+### Function types lose their class-name members
 
 `className` and `classNames` are gone from both types. The helpers are typed by the new [`ClassNameHelpers`](./types.mdx#classnamehelpers).
 
-### `classNames` is now `classNameMap`
+### classNames is now classNameMap
 
 The lookup table is renamed so that it no longer differs from `className()` by one letter. Its type is renamed with it.
 
@@ -67,7 +67,7 @@ In v2, `@emotion/css` is required. It backs `className()` and `classNames`, and 
 + pnpm add emotion-variants @emotion/react @emotion/css
 ```
 
-### `undefined` now falls back to `defaultVariants`
+### undefined now falls back to the default
 
 In v1 the config and props were merged with object spread, so an explicit `undefined` erased the default. v2 resolves each key with `??`.
 
@@ -125,7 +125,7 @@ The `css` prop accepts both, so `css={button(...)}` needs no change. Code that i
 + const list = button({ size: 'large' });
 ```
 
-### `classNames` returns real class names
+### classNames returns real class names
 
 In v1 every entry was the string `"[object Object]"` — `String()` applied to a `SerializedStyles`. v2 injects each style through `@emotion/css` and returns the generated class.
 
@@ -139,7 +139,7 @@ Nothing is injected until you first read `classNames`, and the result is memoize
 
 If you worked around the old behavior by building class names yourself, delete that code. Note that `classNames` still covers `base` and single variant values only — for compound variants use `className()`.
 
-### New: `className(variants)`
+### New: the className method
 
 v2 adds a method returning one class for the whole combination, including compound variants. Useful for `className` props and non-React code.
 
@@ -147,6 +147,6 @@ v2 adds a method returning one class for the whole combination, including compou
 <button className={button.className({ size: 'large', color: 'primary' })}>Click me</button>;
 ```
 
-### New: `EvClassNames` type
+### New: the EvClassNames type
 
 `EvClassNames<T>` is now exported. See [Types](./types.mdx).

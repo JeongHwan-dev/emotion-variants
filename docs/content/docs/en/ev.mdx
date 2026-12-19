@@ -9,7 +9,7 @@ const button = ev(config);
 
 ## Usage
 
-### `ev(config)` [#ev-config]
+### Defining variants [#ev-config]
 
 Use `ev` when a component has more than one visual axis — size, color, fill, state — and you want all of them declared in one place. It returns a function you call with variant values; the result goes straight to Emotion's `css` prop.
 
@@ -65,7 +65,7 @@ The configuration object is required. Pass `ev({})` if you have nothing to decla
 
 (`EvFunction<T>`): A callable object. Call it to get styles, or read [`variants()`](#variants) off it. For class names, pass it to the helpers from [`createClassName`](#createclassname). With `config.slots` it is an `EvSlotsFunction<N, T>` instead, described under [Slots](#slots).
 
-### `button(variants)` [#call]
+### Calling the variant function [#call]
 
 Call the variant function to get the styles for one combination. Pass the result to the `css` prop or to Emotion's `css()`.
 
@@ -103,7 +103,7 @@ An axis with neither a prop nor a default is skipped entirely.
 
 (`SerializedStyles[]`): Always an array, even when a single style matches. Styles are ordered `base`, then matching `variants` entries in the order the axes were declared, then matching `compoundVariants` in array order. Later entries win on CSS conflicts, and the order of keys you pass in makes no difference.
 
-### `createClassName(css)` [#createclassname]
+### Creating class-name helpers [#createclassname]
 
 The class-name helpers below come from `createClassName`. It takes the Emotion `css` function that should inject the styles, so set it up once and export the helpers:
 
@@ -116,7 +116,7 @@ export const { className, classNameMap } = createClassName(css);
 
 `emotion-variants` never imports `@emotion/css` itself. Install it only if you use these helpers, and see [Caches and server rendering](#caches) for which `css` to pass.
 
-### `className(button, variants)` [#classname]
+### Getting one class name [#classname]
 
 Use `className()` when you need a plain class string instead of the `css` prop — a non-React surface, a third-party component that only accepts `className`, or a test assertion. It merges `base`, the matching variants, **and** the matching compound variants into one class.
 
@@ -136,7 +136,7 @@ className(button);
 
 (`string`): One class name covering the whole combination.
 
-### `classNameMap(button)` [#classnamemap]
+### Looking up class names [#classnamemap]
 
 A lookup table of the individual class names — one for `base` and one per variant value. Useful for composing with code that builds its own class lists, or for inspecting what was generated.
 
@@ -198,7 +198,7 @@ Concatenating these classes is close to calling the function, but not the same. 
 
 (`EvClassNameMap<T>`): `{ base, variants }`, where `variants[axis][value]` is a class name.
 
-### `button.variants()` [#variants]
+### Listing variant axes [#variants]
 
 Returns the axis names, in the order they were declared. Handy for building Storybook argTypes or a props table.
 
@@ -225,7 +225,7 @@ A config without `variants` returns `[]`.
 
 (`Array<VariantKeys<T>>`): The axis names. The same array instance is returned on every call, so treat it as read-only.
 
-### `button.splitVariantProps(props)` [#splitvariantprops]
+### Splitting variant props [#splitvariantprops]
 
 Splits a props object into the variant props and everything else. Use it in a component so the variant props reach the style function and the rest reach the element.
 
@@ -424,7 +424,7 @@ import { CacheProvider } from '@emotion/react';
 </CacheProvider>;
 ```
 
-### Use `nonce`, `container`, or a custom `key` [#custom-instance]
+### Use a nonce, container, or custom key [#custom-instance]
 
 Create an instance with [`@emotion/css/create-instance`](https://emotion.sh/docs/@emotion/css#custom-instances) and pass its `css`. The same `cache` can go to `CacheProvider`.
 
