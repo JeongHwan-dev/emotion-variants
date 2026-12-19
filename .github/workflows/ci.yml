@@ -35,7 +35,7 @@ jobs:
           - name: Type Check
             script: test:types
           - name: Test (Node 22)
-            script: test
+            script: test:coverage
             node-version: 22.x
           - name: Test (Node 24)
             script: test
@@ -66,3 +66,10 @@ jobs:
 
       - name: Run ${{ matrix.script }}
         run: pnpm run ${{ matrix.script }}
+
+      - name: Upload coverage to Codecov
+        if: matrix.script == 'test:coverage'
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: ./coverage/lcov.info
