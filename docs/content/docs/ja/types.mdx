@@ -3,8 +3,6 @@ title: 型
 description: 'emotion-variants が export するすべての型と、それぞれの使いどころをまとめました。'
 ---
 
-`emotion-variants` が export するすべての型と、それぞれの使いどころをまとめました。
-
 ```typescript
 import type {
   ClassNameHelpers,
@@ -34,7 +32,7 @@ type ButtonVariants = VariantProps<typeof button>;
 
 ## 使い方
 
-### `EvConfig<T, N, E>`
+### EvConfig
 
 [`ev()`](./ev.mdx) に渡すオブジェクトの形です。設定を独立した変数やファクトリーに切り出すときに便利です。
 
@@ -58,7 +56,7 @@ const config: EvConfig<{ size: { small: { fontSize: number } } }> = {
 
 `E` は `extend` として渡す `ev()` の結果の型です。デフォルトは `undefined` で、これは何も extend しない設定です。
 
-### `EvFunction<T, B>`
+### EvFunction
 
 [`ev()`](./ev.mdx) が返す値の型です。呼び出し可能で、`variants()` と `splitVariantProps()` を持ちます。
 
@@ -72,7 +70,7 @@ interface EvFunction<T, B extends string = never> {
 
 `B` は [`createEv`](./create-ev.mdx) で宣言した breakpoint 名の union です。デフォルトは `never` で、これは通常の値しか受け付けない関数です。`EvSlotsFunction` と `EvVariants` も同じパラメーターを受け取ります。
 
-### `EvSlotsFunction<N, T, B>`
+### EvSlotsFunction
 
 設定で `slots` を宣言したときに [`ev()`](./ev.mdx#slots) が返す型です。`N` は slot 名の union です。
 
@@ -84,7 +82,7 @@ interface EvSlotsFunction<N extends string, T, B extends string = never> {
 }
 ```
 
-### `Ev<B>`
+### Ev
 
 `ev` 関数そのものの型です。[`createEv`](./create-ev.mdx) は、結果が breakpoint `B` のレスポンシブ値を受け付ける `Ev<B>` を返します。パッケージから export される `ev` は `Ev<never>` です。
 
@@ -100,7 +98,7 @@ const { ev }: { ev: Ev<'md' | 'lg'> } = createEv({
 });
 ```
 
-### `EvVariants<T, B>`
+### EvVariants
 
 variant 関数の引数の型です。すべての軸が省略可能で、宣言された値に絞り込まれます。コンポーネントの props を手書きするときに使う型です。
 
@@ -122,7 +120,7 @@ type ResponsiveVariants = EvVariants<
 // { size?: 'small' | 'large' | { initial?: 'small' | 'large'; md?: 'small' | 'large'; lg?: 'small' | 'large' } }
 ```
 
-### `VariantProps<T>`
+### VariantProps
 
 `ev()` の結果が受け付ける variant props です。設定ではなく、関数の型を渡します。
 
@@ -135,7 +133,7 @@ type ButtonVariants = VariantProps<typeof button>;
 
 `T` や `B` を明示しなくても、`EvVariants<T, B>` と同じ型に解決されます。
 
-### `RequiredVariantProps<T, K>`
+### RequiredVariantProps
 
 `VariantProps<T>` のうち、`K` のキーを必須にした型です。`K` を省略するとすべてのキーが必須になります。
 
@@ -148,7 +146,7 @@ type ButtonVariants = RequiredVariantProps<typeof button, 'size'>;
 
 変わるのは型だけです。関数自体は引き続きすべての variant を省略可能として受け付けます。
 
-### `EvClassNameMap<T>`
+### EvClassNameMap
 
 [`classNameMap()`](./ev.mdx#classnamemap) の戻り値の型です。`base` と、variant の値ごとの class name を持ちます。キーは各値を文字列にしたものです。
 
@@ -159,7 +157,7 @@ type ClassNameMap = EvClassNameMap<{
 // { base: string; variants: { outlined: { true: string; false: string } } }
 ```
 
-### `ClassNameHelpers`
+### ClassNameHelpers
 
 [`createClassName`](./ev.mdx#createclassname) が返す型で、`className` と `classNameMap` のヘルパーを持ちます。ヘルパーを別の場所に渡したり、ラップしたりするときに使います。
 
@@ -170,7 +168,7 @@ import { type ClassNameHelpers, createClassName } from 'emotion-variants';
 const helpers: ClassNameHelpers = createClassName(css);
 ```
 
-### `CompoundVariant<T>`
+### CompoundVariant
 
 `compoundVariants` のエントリひとつ分です。compound のルールを別の配列として組み立てるときに使います。各条件には、単一の値または[値の配列](./compound-variants.mdx#matching-several-values)を指定できます。
 
@@ -201,7 +199,7 @@ const compounds: Array<CompoundVariant<typeof variants>> = [
 ];
 ```
 
-### `VariantValue`
+### VariantValue
 
 variant の軸が受け付ける値の型です。
 
@@ -209,11 +207,11 @@ variant の軸が受け付ける値の型です。
 type VariantValue = string | number | boolean;
 ```
 
-### `VariantConfig<T>`
+### VariantConfig
 
 `variants` フィールドに適用される制約です。自分で書くことはほとんどなく、`ev()` のシグネチャや他のジェネリック型の中に登場します。
 
-### `VariantKeys<T>`
+### VariantKeys
 
 variant の設定に含まれる軸の名前の union です。
 
@@ -221,7 +219,7 @@ variant の設定に含まれる軸の名前の union です。
 type Keys = VariantKeys<{ size: {}; color: {} }>; // 'size' | 'color'
 ```
 
-### `VariantValueFor<T, K>`
+### VariantValueFor
 
 ひとつの軸で有効な値で、スタイルオブジェクトのキーから逆算されます。文字列のキーは文字列のまま、`'true'` と `'false'` は `boolean` に、数値のキーは数値リテラルになります。
 
@@ -236,7 +234,6 @@ type Outlined = VariantValueFor<{ outlined: { true: {}; false: {} } }, 'outlined
 ## Emotion の型
 
 `CSSObject` と `SerializedStyles` は `@emotion/react` の型で、再 export はされていません。必要な場合は Emotion から直接 import してください。
-
 
 ```typescript
 import type { CSSObject, SerializedStyles } from '@emotion/react';

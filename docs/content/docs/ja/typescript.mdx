@@ -1,11 +1,11 @@
 ---
 title: TypeScript
-description: 'emotion-variants は、設定から variant の型をあらかじめ推論します。'
+description: 'emotion-variants は、設定から variant の型をすでに推論しています。'
 ---
 
-`emotion-variants` は、設定から variant の型をあらかじめ推論します。このページでは、`ev()` の結果から **React コンポーネントの props を導出**し、コンポーネントの props 型とスタイルを同期させる方法を紹介します。
+このページでは、`ev()` の結果から **React コンポーネントの props を導出**し、コンポーネントの props 型とスタイルを同期させる方法を紹介します。
 
-## `VariantProps` 型
+## VariantProps 型
 
 `emotion-variants` は `VariantProps` を export しています。任意の `ev()` の結果の型を渡すと、その variants が得られます。
 
@@ -106,7 +106,7 @@ type PublicButtonProps =
 
 ## variant を必須にする
 
-`VariantProps` はすべての variant を省略可能にします。特定の variant なしでは描画すべきでないコンポーネントでは、`RequiredVariantProps` で指定したキーを必須にします。
+`VariantProps` はすべての variant を省略可能にします。特定の variant なしではレンダリングすべきでないコンポーネントでは、`RequiredVariantProps` で指定したキーを必須にします。
 
 ```ts
 import type { RequiredVariantProps } from 'emotion-variants';
@@ -131,6 +131,5 @@ export type { ButtonProps } from './button';
 
 ## 関連項目
 
-
-- [Types](./types.mdx)
+- [型](./types.mdx)
 - [Default Variants](./default-variants.mdx)

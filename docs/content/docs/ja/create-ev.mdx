@@ -3,15 +3,13 @@ title: createEv
 description: 'variant prop が breakpoint ごとに値を受け付ける ev 関数を作成します。'
 ---
 
-variant prop が breakpoint ごとに値を受け付ける `ev` 関数を作成します。
-
 ```typescript
 const { ev } = createEv(options);
 ```
 
 ## 使い方
 
-### `createEv(options)` [#create-ev-options]
+### breakpoint を宣言する [#create-ev-options]
 
 画面幅に応じて variant を変えたいときは `createEv` を使います。breakpoint を一度宣言し、返された `ev` を export して、アプリ全体でその `ev` を使いましょう。
 
@@ -28,7 +26,7 @@ export const { ev } = createEv({
 
 #### パラメーター
 
-- `options.breakpoints` (`Record<string, string>`, 省略可): breakpoint 名をキーとする media query で、幅の小さいものから大きいものの順に並べます。`initial` は名前に使えず、数値に見える名前も使えません。
+- `options.breakpoints` (`Record<string, string>`, 省略可): breakpoint 名をキーとする メディアクエリ で、幅の小さいものから大きいものの順に並べます。`initial` は名前に使えず、数値に見える名前も使えません。
 
 #### 戻り値
 
@@ -63,8 +61,8 @@ button({
 });
 ```
 
-- `initial`: どの media query の外側にも置かれる値です。省略すると、その軸の default variant が使われます。
-- breakpoint 名: その breakpoint の media query の中に置かれる値です。省略した breakpoint は何も追加しません。
+- `initial`: どの メディアクエリ の外側にも置かれる値です。省略すると、その軸の default variant が使われます。
+- breakpoint 名: その breakpoint の メディアクエリ の中に置かれる値です。省略した breakpoint は何も追加しません。
 
 スタイルは、通常の順序でその軸が位置する場所に追加されます。まず `initial` のスタイル、次に breakpoint が宣言された順に breakpoint ごとのスタイルがひとつずつ追加されます。breakpoint のスタイルは、その値が初めて使われたときにシリアライズされ、以降は再利用されます。
 
@@ -77,4 +75,3 @@ button({
 ## 型
 
 `Ev`、`EvFunction`、`EvVariants` については[型](./types.mdx)を参照してください。いずれも最後の型パラメーターとして breakpoint 名を受け取ります。
-

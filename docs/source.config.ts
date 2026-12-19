@@ -1,15 +1,6 @@
-import { defineConfig, defineDocs } from 'fumadocs-mdx/config';
-import lastModified from 'fumadocs-mdx/plugins/last-modified';
-
-export const docs = defineDocs({
-  dir: 'content/docs',
-  docs: {
-    postprocess: {
-      // Feeds `getText('processed')` for /llms-full.txt.
-      includeProcessedMarkdown: true,
-    },
-  },
-});
+import { rehypeCodeFromHighlighter } from 'fumadocs-core/mdx-plugins/rehype-code.core';
+import { defineConfig } from 'fumadocs-mdx/config';
+import { highlighter } from './src/lib/highlighter';
 
 type Node = {
   type: string;
@@ -32,8 +23,17 @@ function remarkDropH1() {
 }
 
 export default defineConfig({
-  plugins: [lastModified()],
   mdxOptions: {
     remarkPlugins: (plugins) => [remarkDropH1, ...plugins],
+    rehypeCodeOptions: false,
+    rehypePlugins: (plugins) => [
+      () =>
+        rehypeCodeFromHighlighter(({ transformers }) =>
+          highlighter.override({
+            transformers,
+          }),
+        ),
+      ...plugins,
+    ],
   },
 });

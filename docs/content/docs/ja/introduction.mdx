@@ -1,9 +1,7 @@
 ---
 title: はじめに
-description: 'emotion-variants は @emotion/react の上に載せる薄いレイヤーです。'
+description: 'emotion-variants は @emotion/react の上に載せる薄いレイヤーです。コンポーネントのあらゆる見た目の組み合わせ（base スタイル、variants、compound variants、デフォルト値）をひとつの設定オブジェクトにまとめて定義でき、TypeScript による型推論も完全に効きます。'
 ---
-
-`emotion-variants` は [`@emotion/react`](https://emotion.sh/) の上に載せる薄いレイヤーです。コンポーネントのあらゆる見た目の組み合わせ（base スタイル、variants、複合 variants、デフォルト値）を**ひとつの設定オブジェクト**にまとめて定義でき、TypeScript による型推論も完全に効きます。
 
 ## 解決したい問題
 
@@ -136,7 +134,7 @@ function Button({ size, color }: ButtonProps) {
 
 ## 比較
 
-| | emotion-variants なし | emotion-variants あり |
+| | `emotion-variants` なし | `emotion-variants` あり |
 |---|---|---|
 | スタイルの定義場所 | ルックアップテーブル、複数ファイルに散在 | 設定オブジェクトひとつ |
 | Variant props の型 | union を手書き | 設定から自動推論 |
@@ -155,4 +153,4 @@ function Button({ size, color }: ButtonProps) {
 
 - パッケージと peer dependency を[インストール](./installation.mdx)しましょう。
 - [クイックスタート](./quick-start.mdx)で最初のコンポーネントを作ってみましょう。
-- [Variants](./variants.mdx)で `base` と `variants` を詳しく学びましょう。
+- [Variants](./variants.mdx) で `base` と `variants` を詳しく学びましょう。

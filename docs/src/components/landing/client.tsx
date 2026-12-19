@@ -51,6 +51,8 @@ export function CodeMorph({ code, duration = 400 }: { code: string; duration?: n
   );
 }
 
+export const codeText = 'text-[0.8125rem] leading-[1.4286]';
+
 const subscribe = () => () => {};
 
 export function useMounted() {
@@ -219,7 +221,9 @@ function Segmented<T extends string>({
 
   return (
     <div className="flex items-center gap-3">
-      <span className="w-14 shrink-0 font-mono text-xs text-fd-muted-foreground">{label}</span>
+      <span className="w-14 shrink-0 font-mono text-[0.8125rem] text-fd-muted-foreground">
+        {label}
+      </span>
       <div className="relative inline-flex flex-wrap gap-0.5 rounded-lg border bg-fd-secondary p-0.5">
         {indicator.style && (
           <span
@@ -235,7 +239,7 @@ function Segmented<T extends string>({
             type="button"
             aria-pressed={option === value}
             onClick={() => onChange(option)}
-            className="relative cursor-pointer rounded-md px-2 py-1 font-mono text-xs text-fd-muted-foreground transition-colors duration-300 hover:text-fd-foreground aria-pressed:text-fd-foreground"
+            className="relative cursor-pointer rounded-md px-1.5 py-1 font-mono text-[0.8125rem] text-fd-muted-foreground transition-colors duration-300 hover:text-fd-foreground aria-pressed:text-fd-foreground"
           >
             {option}
           </button>
@@ -254,7 +258,7 @@ export function HeroDemo() {
 
   return (
     <div className="overflow-hidden rounded-2xl border bg-fd-card shadow-lg">
-      <div className="flex h-44 items-center justify-center border-b bg-fd-background">
+      <div className="press-area flex h-44 items-center justify-center border-b bg-fd-background">
         {mounted && (
           <button
             type="button"
@@ -273,7 +277,7 @@ export function HeroDemo() {
         <Segmented label="size" options={SIZES} value={size} onChange={setSize} />
         <Segmented label="color" options={COLORS} value={color} onChange={setColor} />
       </div>
-      <div className="h-[7.875rem] overflow-x-auto border-t px-4 py-3 text-sm">
+      <div className={`h-[7.375rem] overflow-x-auto border-t px-4 py-3 ${codeText}`}>
         {mounted && (
           <CodeMorph
             code={`button({\n  variant: '${variant}',\n  size: '${size}',\n  color: '${color}',\n});`}
@@ -340,7 +344,7 @@ export function Concepts({ items, readDocs }: { items: Concept[]; readDocs: stri
             {readDocs} →
           </Link>
         </div>
-        <div className="overflow-x-auto p-4 text-sm leading-normal">
+        <div className={`overflow-x-auto p-4 ${codeText}`}>
           {mounted && <CodeMorph code={current.code} />}
         </div>
       </div>

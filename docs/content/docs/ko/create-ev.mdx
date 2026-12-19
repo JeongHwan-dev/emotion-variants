@@ -3,15 +3,13 @@ title: createEv
 description: 'variant prop이 breakpoint마다 값을 하나씩 받는 ev 함수를 만들어요.'
 ---
 
-variant prop이 breakpoint마다 값을 하나씩 받는 `ev` 함수를 만들어요.
-
 ```typescript
 const { ev } = createEv(options);
 ```
 
 ## 사용법
 
-### `createEv(options)` [#create-ev-options]
+### breakpoint 선언하기 [#create-ev-options]
 
 variant가 화면 너비에 따라 바뀌어야 할 때 `createEv`를 쓰세요. breakpoint를 한 번 선언하고, 반환된 `ev`를 export해서 앱 전체에서 쓰면 돼요.
 
@@ -63,7 +61,7 @@ button({
 });
 ```
 
-- `initial`: media query 밖에 놓이는 값이에요. 생략하면 그 축의 기본 variant가 쓰여요.
+- `initial`: media query 밖에 놓이는 값이에요. 생략하면 그 축의 기본값이 쓰여요.
 - breakpoint 이름: 그 breakpoint의 media query 안에 놓이는 값이에요. 생략한 breakpoint는 아무것도 더하지 않아요.
 
 스타일은 평소 순서에서 그 축이 놓이는 자리에 들어가요. `initial`의 스타일이 먼저 오고, 그 뒤에 breakpoint를 선언한 순서대로 breakpoint마다 스타일이 하나씩 와요. breakpoint 스타일은 그 값이 처음 쓰일 때 직렬화하고, 그 뒤로는 다시 써요.

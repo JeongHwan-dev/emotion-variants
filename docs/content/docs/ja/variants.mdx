@@ -3,7 +3,7 @@ title: Variants
 description: 'ev() はひとつの設定オブジェクトを受け取ります。'
 ---
 
-`ev()` はひとつの設定オブジェクトを受け取ります。このページでは `base` と `variants` を扱います。[`defaultVariants`](./default-variants.mdx)、[`compoundVariants`](./compound-variants.mdx)、[`slots`](./slots.mdx) にはそれぞれ専用のページがあります。
+このページでは `base` と `variants` を扱います。[`defaultVariants`](./default-variants.mdx)、[`compoundVariants`](./compound-variants.mdx)、[`slots`](./slots.mdx) にはそれぞれ専用のページがあります。
 
 ```ts
 ev({
@@ -14,7 +14,7 @@ ev({
 });
 ```
 
-## `base`
+## base スタイル
 
 `base` のスタイルは、variant 関数を呼び出すたびに必ず適用されます。どの variant にも依存しないプロパティに使いましょう。
 
@@ -48,7 +48,7 @@ const button = ev({
 });
 ```
 
-## `variants`
+## variant の軸
 
 `variants` は軸（axis）のレコードです。各軸は値から `CSSObject` へのマッピングです。
 
@@ -135,7 +135,7 @@ const button = ev({
 
 </Preview>
 
-variant の値には **string**、**number**、**Boolean** を使えます。
+variant の値には**文字列**、**数値**、**Boolean** を使えます。
 
 ```ts
 const panel = ev({

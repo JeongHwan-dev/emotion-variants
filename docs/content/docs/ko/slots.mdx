@@ -3,7 +3,7 @@ title: Slots
 description: '컴포넌트가 요소 하나로 끝나는 경우는 드물어요.'
 ---
 
-컴포넌트가 요소 하나로 끝나는 경우는 드물어요. 카드에는 root, title, footer가 있고, `size` 같은 variant는 보통 그중 여러 개를 한꺼번에 바꿔요. `slots`를 쓰면 `ev()` 호출 하나로 모든 부분을 스타일링할 수 있어요. 부분들이 같은 variant를 공유하니 서로 어긋날 일이 없어요.
+카드에는 root, title, footer가 있고, `size` 같은 variant는 보통 그중 여러 개를 한꺼번에 바꿔요. `slots`를 쓰면 `ev()` 호출 하나로 모든 부분을 스타일링할 수 있어요. 부분들이 같은 variant를 공유하니 서로 어긋날 일이 없어요.
 
 ## 부분 선언하기
 
@@ -152,7 +152,7 @@ title({
 
 다른 곳과 마찬가지로 `undefined`는 다음 단계로 떨어져요. 그래서 선택 prop을 slot에 그대로 넘겨도 안전해요.
 
-## Compound variants
+## 복합 variant
 
 `compoundVariants`는 똑같이 동작하고, `style`만 slot 이름으로 나눠 적어요.
 

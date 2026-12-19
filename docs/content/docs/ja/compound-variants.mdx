@@ -3,9 +3,9 @@ title: Compound Variants
 description: 'Compound variants は、列挙した variant の値がすべて一致したときだけスタイルを適用します。'
 ---
 
-Compound variants は、列挙した variant の値がすべて一致したときだけスタイルを適用します。「`variant: 'outlined'` *かつ* `color: 'danger'` のときだけこのスタイルにしたい」という要件に応えるものです。軸をひとつだけ列挙することもでき、その場合は他のすべての variant の後に適用される variant スタイルのように振る舞います。
+「`variant: 'outlined'` *かつ* `color: 'danger'` のときだけこのスタイルにしたい」という要件に応えるものです。軸をひとつだけ列挙することもでき、その場合は他のすべての variant の後に適用される variant スタイルのように振る舞います。
 
-## `compoundVariants`
+## 使い方
 
 compound variant は、**複数の軸**が特定の値に一致したときだけスタイルを適用します。「X が Y でもあるときは見た目を変える」といったパターンに便利です。
 
@@ -258,7 +258,7 @@ const card = ev({
 
 `lg + compact` の組み合わせだけが、size 本来の padding を上書きします。
 
-## 複数の値にマッチさせる [#matching-several-values]
+## 複数の値に一致させる [#matching-several-values]
 
 条件には配列も使えます。variant が列挙した値の**いずれか**であれば一致するので、値ごとに複製していたエントリをひとつにまとめられます。
 
@@ -323,11 +323,10 @@ compoundVariants: [
 
 <Callout type="idea">
 
-**単一の**軸だけにマッチする compound variant を含めることもできます。動作は通常の variant と同じですが、「条件付き」のルールをすべて一か所にまとめておきたいときに便利です。
+**単一の**軸だけに一致する compound variant を含めることもできます。動作は通常の variant と同じですが、「条件付き」のルールをすべて一か所にまとめておきたいときに便利です。
 
 </Callout>
 
 ## 関連項目
-
 
 - [Default Variants](./default-variants.mdx)

@@ -1,9 +1,9 @@
 ---
 title: Responsive
-description: 'variant には、画面幅によって異なる値が必要になることがよくあります。'
+description: 'variant には、画面幅によって異なる値が必要になることがよくあります。スマートフォンでは小さなボタン、デスクトップでは大きなボタン、といった具合です。'
 ---
 
-variant には、画面幅によって異なる値が必要になることがよくあります。スマートフォンでは小さなボタン、デスクトップでは大きなボタン、といった具合です。`createEv` で breakpoint を一度宣言すれば、すべての variant prop が breakpoint ごとの値を受け付けるようになります。
+`createEv` で breakpoint を一度宣言すれば、すべての variant prop が breakpoint ごとの値を受け付けるようになります。
 
 ## breakpoint を宣言する
 
@@ -21,7 +21,7 @@ export const { ev } = createEv({
 });
 ```
 
-キーは自由に決められる名前で、値はその名前が表す media query です。幅の小さいものから大きいものの順に並べてください。
+キーは自由に決められる名前で、値はその名前が表す メディアクエリ です。幅の小さいものから大きいものの順に並べてください。
 
 設定はそのままです。コンポーネントのスタイルを変更する必要はありません。
 
@@ -104,7 +104,7 @@ variant prop には、これまでどおりの値か、`initial` と breakpoint 
 
 </Preview>
 
-`initial` はどの media query の外側にも置かれ、すべての幅で適用されます。`md` は `large` のスタイルを `md` の query の中に入れるので、768px からはそのスタイルが優先されます。結果は引き続き、`css` prop に渡すスタイルの配列です。
+`initial` はどの メディアクエリ の外側にも置かれ、すべての幅で適用されます。`md` は `large` のスタイルを `md` のメディアクエリの中に入れるので、768px からはそのスタイルが優先されます。結果は引き続き、`css` prop に渡すスタイルの配列です。
 
 - 省略した breakpoint は何も追加しないので、その前の breakpoint の値がそのまま続きます。
 - `initial` を省略すると、その軸の default variant が代わりに使われます。デフォルト値がない場合、最初に渡した breakpoint より狭い幅ではその軸のスタイルはありません。
@@ -145,19 +145,19 @@ function Button({ variant, size, color, ...rest }: ButtonProps) {
 
 ## 順序
 
-breakpoint のスタイルは、渡したキーの順序に関係なく、breakpoint が宣言された順に追加されます。小さいものから順に宣言するのはそのためです。2 つの query が一致した場合は、後のものが優先されます。
+breakpoint のスタイルは、渡したキーの順序に関係なく、breakpoint が宣言された順に追加されます。小さいものから順に宣言するのはそのためです。2 つのメディアクエリが一致した場合は、後のものが優先されます。
 
 <Callout type="warn">
 
-スタイルシートでは、media query 内のルールは通常のスタイルを持つルールの後に置かれます。そのため、breakpoint のスタイルはその breakpoint の範囲内で、同じプロパティに対するすべての通常のスタイルより優先されます。後に宣言された軸のスタイルや compound variant のスタイルも例外ではありません。
+スタイルシートでは、メディアクエリ 内のルールは通常のスタイルを持つルールの後に置かれます。そのため、breakpoint のスタイルはその breakpoint の範囲内で、同じプロパティに対するすべての通常のスタイルより優先されます。後に宣言された軸のスタイルや compound variant のスタイルも例外ではありません。
 
-2 つの軸がどちらも media query 内で同じプロパティを設定している場合、両方の query が一致する範囲では後に宣言された軸が優先されます。
+2 つの軸がどちらも メディアクエリ 内で同じプロパティを設定している場合、両方のメディアクエリが一致する範囲では後に宣言された軸が優先されます。
 
 </Callout>
 
 ## Compound variants
 
-compound variant は軸ごとにひとつの値を必要としますが、レスポンシブな値は複数の値を持ちます。そのため、レスポンシブな値を受け取った軸は、その呼び出しではどの compound variant とも一致しません。その軸に言及しない compound variants は引き続き適用されます。
+compound variant は軸ごとにひとつの値を必要としますが、レスポンシブ値は複数の値を持ちます。そのため、レスポンシブ値を受け取った軸は、その呼び出しではどの compound variant とも一致しません。その軸に言及しない compound variants は引き続き適用されます。
 
 ```ts
 button({
@@ -177,7 +177,7 @@ button({
 
 ## slots と組み合わせる
 
-[slots](./slots.mdx) を使う場合、呼び出しと各 slot 関数の両方がレスポンシブな値を受け付けます。slot の prop は、その軸に対する呼び出しの値を丸ごと置き換えます。breakpoint ごとにマージされることはありません。
+[slots](./slots.mdx) を使う場合、呼び出しと各 slot 関数の両方がレスポンシブ値を受け付けます。slot の prop は、その軸に対する呼び出しの値を丸ごと置き換えます。breakpoint ごとにマージされることはありません。
 
 ```ts
 const { root, title } = card({
@@ -195,7 +195,7 @@ title({
 
 ## Class name
 
-[`className()`](./ev.mdx#classname) もレスポンシブな値を受け付け、返される class には media ルールが含まれます。
+[`className()`](./ev.mdx#classname) もレスポンシブ値を受け付け、返される class には メディアクエリのルールが含まれます。
 
 ```ts
 className(button, {
@@ -221,4 +221,3 @@ className(button, {
 
 - [TypeScript](./typescript.mdx)
 - [API リファレンス → createEv](./create-ev.mdx)
-

@@ -3,9 +3,9 @@ title: Compound Variants
 description: '복합 variant는 나열한 variant 값이 모두 맞아떨어질 때만 스타일을 적용해요.'
 ---
 
-복합 variant는 나열한 variant 값이 모두 맞아떨어질 때만 스타일을 적용해요. "`variant: 'outlined'` *이면서* `color: 'danger'`일 때만" 같은 요구사항에 대한 답이에요. 축을 하나만 적어도 괜찮아요. 그럴 때는 다른 모든 variant 뒤에 적용되는 스타일처럼 동작해요.
+"`variant: 'outlined'` *이면서* `color: 'danger'`일 때만" 같은 요구사항에 대한 답이에요. 축을 하나만 적어도 괜찮아요. 그럴 때는 다른 모든 variant 뒤에 적용되는 스타일처럼 동작해요.
 
-## `compoundVariants`
+## 사용법
 
 복합 variant는 **여러 축**이 특정 값으로 동시에 맞아떨어질 때만 스타일을 적용해요. "X가 Y일 때만 이렇게 보여요" 같은 패턴에 잘 맞아요.
 
@@ -215,7 +215,7 @@ const button = ev({
 
 `color` variant가 `variants`에서 빈 객체인 이유는, 스타일이 `variant`와의 **조합에서만** 의미를 갖기 때문이에요. 실제 값은 복합 variant 쪽에 들어 있어요.
 
-## 패턴: size × density 오버라이드
+## 패턴: size × density 덮어쓰기
 
 복합 variant가 특정 교차점에서만 기본 속성을 살짝 조정하는 경우도 있어요.
 

@@ -7,7 +7,7 @@ description: '将 emotion-variants 升级到 v3 或 v2 时需要修改的内容�
 
 v3.0.0 不再导入 `@emotion/css`。class name 辅助函数从 `ev()` 的返回值上移出，改为由你传入 Emotion 的 `css` 函数。只用 `css` prop 的代码除了安装这一步之外无需任何修改。
 
-### `@emotion/css` 不再是 peer dependency
+### @emotion/css 不再是 peer dependency
 
 如果你从不调用 `className()` 或 `classNames`，请卸载它。
 
@@ -16,7 +16,7 @@ v3.0.0 不再导入 `@emotion/css`。class name 辅助函数从 `ev()` 的返回
 + pnpm add emotion-variants @emotion/react
 ```
 
-### `className()` 和 `classNames` 来自 `createClassName`
+### class name 辅助函数来自 createClassName
 
 用负责注入样式的 `css` 函数创建一次辅助函数，然后把 `ev()` 的结果作为第一个参数传入。
 
@@ -41,11 +41,11 @@ export const { className, classNameMap } = createClassName(css);
 
 传入 `@emotion/css` 的 `css` 可以保持 v2 的行为，但有一处不同：v2 在 variant 之后注入 `base`，而 `classNameMap()` 在 variant 之前注入 `base`。如果你把 `base` 的 class 与设置了同一属性的 variant class 拼接在一起，以前是 `base` 生效，现在是 variant 生效。要使用 `nonce`、`container` 或共享的 cache，请参阅 [Cache 与服务端渲染](./ev.mdx#caches)。
 
-### `EvFunction` 和 `EvSlotsFunction` 不再包含 class name 成员
+### 函数类型不再包含 class name 成员
 
 `className` 和 `classNames` 已从这两个类型中移除。辅助函数的类型由新增的 [`ClassNameHelpers`](./types.mdx#classnamehelpers) 提供。
 
-### `classNames` 改名为 `classNameMap`
+### classNames 改名为 classNameMap
 
 为了避免与 `className()` 只差一个字母而混淆，这个查找表改了名字。它的类型也随之改名。
 
@@ -67,7 +67,7 @@ v2.0.0 改变了三处行为，并新增了一个必需的 peer dependency。大
 + pnpm add emotion-variants @emotion/react @emotion/css
 ```
 
-### `undefined` 现在会回退到 `defaultVariants`
+### undefined 现在会回退到默认值
 
 在 v1 中，配置和 props 通过对象展开合并，所以显式传入的 `undefined` 会抹掉默认值。v2 对每个键使用 `??` 解析。
 
@@ -125,7 +125,7 @@ v1 返回 `Interpolation<unknown>`，当恰好只有一个样式匹配时，它�
 + const list = button({ size: 'large' });
 ```
 
-### `classNames` 返回真正的 class name
+### classNames 返回真正的 class name
 
 在 v1 中，每一项都是字符串 `"[object Object]"`，即对 `SerializedStyles` 调用 `String()` 的结果。v2 通过 `@emotion/css` 注入每个样式，并返回生成的 class。
 
@@ -137,9 +137,9 @@ button.classNames.variants.size.small;
 
 在你第一次读取 `classNames` 之前不会注入任何样式，并且结果会被缓存，所以只用 `css` prop 的代码没有任何开销。
 
-如果你曾为绕过旧行为而自己拼接 class name，请删除那些代码。注意，`classNames` 仍然只覆盖 `base` 和单个 variant 值；compound variants 请使用 `className()`。
+如果你曾为绕过旧行为而自己拼接 class name，请删除那些代码。注意，`classNames` 仍然只包含 `base` 和单个 variant 值；compound variants 请使用 `className()`。
 
-### 新增：`className(variants)`
+### 新增：className 方法
 
 v2 新增了一个方法，为整个组合（包括 compound variants）返回一个 class，适用于 `className` props 和非 React 代码。
 
@@ -147,6 +147,6 @@ v2 新增了一个方法，为整个组合（包括 compound variants）返回�
 <button className={button.className({ size: 'large', color: 'primary' })}>Click me</button>;
 ```
 
-### 新增：`EvClassNames` 类型
+### 新增：EvClassNames 类型
 
 现在导出了 `EvClassNames<T>`。请参阅[类型](./types.mdx)。

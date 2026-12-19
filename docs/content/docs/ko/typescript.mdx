@@ -3,9 +3,9 @@ title: TypeScript
 description: 'emotion-variants는 스타일 정의에서 variant 타입을 알아서 추론해요.'
 ---
 
-`emotion-variants`는 스타일 정의에서 variant 타입을 알아서 추론해요. 이 페이지에서는 `ev()` 결과에서 **React 컴포넌트 props**를 끌어내, 컴포넌트의 props 타입과 스타일이 항상 같이 움직이도록 만드는 방법을 다뤄요.
+이 페이지에서는 `ev()` 결과에서 **React 컴포넌트 props**를 끌어내, 컴포넌트의 props 타입과 스타일이 항상 같이 움직이도록 만드는 방법을 다뤄요.
 
-## `VariantProps` 타입
+## VariantProps 타입
 
 `emotion-variants`는 `VariantProps`를 export해요. `ev()` 결과의 타입을 넘기면 variant 타입을 끌어낼 수 있어요.
 
@@ -34,7 +34,7 @@ type ButtonVariants = VariantProps<typeof button>;
 
 ## HTML 요소 props와 결합
 
-button처럼 HTML 요소를 감싸는 컴포넌트라면 `ComponentPropsWithoutRef`와 교집합 타입으로 묶어 줘요.
+버튼처럼 HTML 요소를 감싸는 컴포넌트라면 `ComponentPropsWithoutRef`와 교차 타입으로 묶어 줘요.
 
 ```tsx
 import type { ComponentPropsWithoutRef } from 'react';

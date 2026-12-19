@@ -221,6 +221,10 @@ export const copy = {
     github: 'View on GitHub',
     copy: 'Copy',
     copied: 'Copied',
+    featuresLabel: 'Features',
+    featuresTitle: 'Types from your config, styles through Emotion',
+    featuresLead:
+      'Compound and default variants, styles serialized once, and class names you can read. No bundler config, no providers.',
     features: [
       [
         'Type-safe',
@@ -247,6 +251,7 @@ export const copy = {
         'Read generated class names directly when integrating with non-React contexts or testing.',
       ],
     ],
+    compareLabel: 'Before & After',
     compareTitle: 'See it in code',
     compareLead: 'Scroll to watch a plain Emotion button turn into one `ev()` config.',
     compare: [
@@ -263,6 +268,7 @@ export const copy = {
         '`VariantProps` builds the prop types from the config. Adding a variant needs no type edits. The component only passes its props to the style function.',
       ],
     ],
+    conceptsLabel: 'Concepts',
     conceptsTitle: 'One config, every permutation',
     conceptsLead: 'Pick a concept to see how the config changes.',
     concepts: [
@@ -292,6 +298,10 @@ export const copy = {
     github: 'GitHub에서 보기',
     copy: '복사',
     copied: '복사했어요',
+    featuresLabel: '주요 기능',
+    featuresTitle: '타입은 스타일 정의에서, 스타일은 Emotion 그대로',
+    featuresLead:
+      '복합·기본 variants, 한 번만 직렬화되는 스타일, 코드에서 읽을 수 있는 클래스 이름까지 담았어요. 번들러 설정도 Provider도 필요 없어요.',
     features: [
       [
         '완전한 타입 추론',
@@ -310,14 +320,15 @@ export const copy = {
         'base 스타일은 정의 시점에 한 번만 직렬화돼요. 호출할 때는 일치하는 스타일을 골라 `css` prop에 넘기기만 해요.',
       ],
       [
-        'Emotion과 그대로',
-        '`@emotion/react`의 `css` prop과 바로 연결돼요. 번들러 설정도, Provider도 필요 없어요.',
+        'Emotion에 바로 연결',
+        '`@emotion/react`의 `css` prop에 그대로 넘기면 돼요. 번들러 설정도, Provider도 필요 없어요.',
       ],
       [
         'classNameMap 직접 접근',
         '생성된 클래스 이름을 코드에서 바로 읽을 수 있어요. 테스트나 React 외부 환경에서 쓰기 좋아요.',
       ],
     ],
+    compareLabel: 'Before & After',
     compareTitle: '코드로 확인해 보세요',
     compareLead:
       '스크롤하면서 Emotion만으로 만든 버튼이 `ev()` 스타일 정의 하나로 바뀌는 과정을 살펴보세요.',
@@ -335,6 +346,7 @@ export const copy = {
         'props 타입은 `VariantProps`가 스타일 정의를 보고 만들어 줘요. variant를 추가해도 타입을 직접 고칠 필요가 없어요. 컴포넌트는 받은 props를 스타일 함수에 넘기기만 하면 돼요.',
       ],
     ],
+    conceptsLabel: '핵심 개념',
     conceptsTitle: '스타일 정의 하나로 모든 조합을',
     conceptsLead: '개념을 골라서 스타일 정의가 어떻게 달라지는지 확인해 보세요.',
     concepts: [
@@ -365,6 +377,10 @@ export const copy = {
     github: 'GitHub で見る',
     copy: 'コピー',
     copied: 'コピーしました',
+    featuresLabel: '主な機能',
+    featuresTitle: '型は設定から、スタイルは Emotion のまま',
+    featuresLead:
+      'Compound variants と Default variants、一度だけシリアライズされるスタイル、コードから読めるクラス名まで。バンドラーの設定も Provider も不要です。',
     features: [
       [
         '完全な型推論',
@@ -391,6 +407,7 @@ export const copy = {
         '生成されたクラス名をコードから直接読み取れます。テストや React 以外の環境で役立ちます。',
       ],
     ],
+    compareLabel: 'Before & After',
     compareTitle: 'コードで確認',
     compareLead:
       'スクロールして、素の Emotion のボタンが 1 つの `ev()` 設定に変わっていく様子を見てみましょう。',
@@ -404,10 +421,11 @@ export const copy = {
         '共通スタイルは `base` に、lookup table は `variants` に、条件付き spread は `compoundVariants` に、引数のデフォルト値は `defaultVariants` になります。新しい `size` は 1 か所に 1 項目追加するだけです。',
       ],
       [
-        '型は自動で、コンポーネントは1行で',
+        '型は自動で、コンポーネントは 1 行で',
         '`VariantProps` が設定から props の型を作ってくれます。variant を追加しても型を直す必要はありません。コンポーネントは受け取った props をスタイル関数に渡すだけです。',
       ],
     ],
+    conceptsLabel: 'コンセプト',
     conceptsTitle: '1 つの設定で、すべての組み合わせを',
     conceptsLead: 'コンセプトを選んで、設定がどう変わるか確認してみましょう。',
     concepts: [
@@ -438,10 +456,14 @@ export const copy = {
     github: '在 GitHub 上查看',
     copy: '复制',
     copied: '已复制',
+    featuresLabel: '主要特性',
+    featuresTitle: '类型来自配置，样式交给 Emotion',
+    featuresLead:
+      'Compound variants 与 Default variants、只序列化一次的样式，以及可在代码中读取的类名。无需打包工具配置，也无需 Provider。',
     features: [
       [
-        '完整的类型推导',
-        'TypeScript 会自动推导 variant 的键、值以及组合。无需类型断言，也无需 `any`。',
+        '完整的类型推断',
+        'TypeScript 会自动推断 variant 的键、值以及组合。无需类型断言，也无需 `any`。',
       ],
       [
         'Compound variants',
@@ -461,6 +483,7 @@ export const copy = {
         '可以直接在代码中读取生成的类名，适合测试或在 React 以外的环境中使用。',
       ],
     ],
+    compareLabel: 'Before & After',
     compareTitle: '用代码来看',
     compareLead: '向下滚动，看看原生 Emotion 按钮如何变成一份 `ev()` 配置。',
     compare: [
@@ -473,10 +496,11 @@ export const copy = {
         '公共样式变成 `base`，查找表变成 `variants`，条件展开变成 `compoundVariants`，参数默认值变成 `defaultVariants`。新增 `size` 只需在一处添加一项。',
       ],
       [
-        '类型自动推导，组件只需一行',
+        '类型自动推断，组件只需一行',
         '`VariantProps` 会根据配置生成 props 类型。新增 variant 时无需手动修改类型。组件只需把收到的 props 传给样式函数。',
       ],
     ],
+    conceptsLabel: '核心概念',
     conceptsTitle: '一份配置，覆盖所有组合',
     conceptsLead: '选择一个概念，看看配置如何变化。',
     concepts: [

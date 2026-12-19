@@ -1,9 +1,9 @@
 ---
 title: Responsive
-description: 'variant는 화면 너비에 따라 다른 값이 필요할 때가 많아요.'
+description: 'variant는 화면 너비에 따라 다른 값이 필요할 때가 많아요. 휴대폰에서는 작은 버튼, 데스크톱에서는 큰 버튼처럼요.'
 ---
 
-variant는 화면 너비에 따라 다른 값이 필요할 때가 많아요. 휴대폰에서는 작은 button, 데스크톱에서는 큰 button처럼요. `createEv`로 breakpoint를 한 번 선언하면, 모든 variant prop이 breakpoint마다 값을 하나씩 받을 수 있어요.
+`createEv`로 breakpoint를 한 번 선언하면, 모든 variant prop이 breakpoint마다 값을 하나씩 받을 수 있어요.
 
 ## breakpoint 선언하기
 
@@ -107,7 +107,7 @@ variant prop에는 지금까지처럼 값을 넘기거나, `initial`과 breakpoi
 `initial`은 media query 밖에 놓여서 모든 너비에 적용돼요. `md`는 `large`의 스타일을 `md` query 안에 넣어서, 768px부터 그 스타일이 이겨요. 결과는 여전히 `css` prop에 넘기는 스타일 배열이에요.
 
 - 생략한 breakpoint는 아무것도 더하지 않아요. 그래서 앞 breakpoint의 값이 이어져요.
-- `initial`을 생략하면 그 축의 기본 variant가 대신 쓰여요. 기본값도 없으면, 넘긴 첫 breakpoint 아래에서는 그 축의 스타일이 없어요.
+- `initial`을 생략하면 그 축의 기본값이 대신 쓰여요. 기본값도 없으면, 넘긴 첫 breakpoint 아래에서는 그 축의 스타일이 없어요.
 
 ```ts
 button({
@@ -155,7 +155,7 @@ stylesheet에서 media query 안의 규칙은 일반 스타일이 담긴 규칙�
 
 </Callout>
 
-## Compound variants
+## 복합 variant
 
 복합 variant는 축마다 값이 하나여야 일치 여부를 따질 수 있는데, 반응형 값은 여러 개예요. 그래서 반응형 값을 받은 축은 그 호출에서 어떤 복합 variant와도 일치하지 않아요. 그 축을 언급하지 않는 복합 variant는 그대로 적용돼요.
 

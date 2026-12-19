@@ -3,7 +3,7 @@ title: Slots
 description: 'コンポーネントがひとつの要素だけで完結することはまれです。'
 ---
 
-コンポーネントがひとつの要素だけで完結することはまれです。カードには root、title、footer があり、`size` のような variant はたいていそのうちの複数を同時に変更します。`slots` を使うと、ひとつの `ev()` 呼び出しですべてのパーツをスタイリングできます。パーツが同じ variants を共有するので、互いにずれることがありません。
+カードには root、title、footer があり、`size` のような variant はたいていそのうちの複数を同時に変更します。`slots` を使うと、ひとつの `ev()` 呼び出しですべてのパーツをスタイリングできます。パーツが同じ variants を共有するので、互いにずれることがありません。
 
 ## パーツを宣言する
 
@@ -258,4 +258,3 @@ type CardVariants = VariantProps<typeof card>;
 
 - [Compound Variants](./compound-variants.mdx)
 - [API リファレンス → slots](./ev.mdx#slots)
-

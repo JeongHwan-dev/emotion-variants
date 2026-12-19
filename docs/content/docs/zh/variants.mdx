@@ -3,7 +3,7 @@ title: Variants
 description: 'ev() 接收一个配置对象。'
 ---
 
-`ev()` 接收一个配置对象。本页介绍 `base` 和 `variants`。[`defaultVariants`](./default-variants.mdx)、[`compoundVariants`](./compound-variants.mdx) 和 [`slots`](./slots.mdx) 各有单独的页面。
+本页介绍 `base` 和 `variants`。[`defaultVariants`](./default-variants.mdx)、[`compoundVariants`](./compound-variants.mdx) 和 [`slots`](./slots.mdx) 各有单独的页面。
 
 ```ts
 ev({
@@ -14,7 +14,7 @@ ev({
 });
 ```
 
-## `base`
+## base 样式
 
 每次调用 variant 函数都会应用 `base` 样式。与任何 variant 都无关的属性放在这里。
 
@@ -48,7 +48,7 @@ const button = ev({
 });
 ```
 
-## `variants`
+## variant 维度
 
 `variants` 是一个由维度组成的记录。每个维度把值映射到一个 `CSSObject`。
 
@@ -181,5 +181,5 @@ Boolean variant 在配置中使用字符串字面量键 `'true'` 和 `'false'`�
 每次调用时，样式按以下顺序追加（发生 CSS 冲突时，后者生效）：
 
 1. `base`
-2. 每个匹配的普通 `variants` 项，按键在 `variants` 中出现的顺序
-3. 每个匹配的 `compoundVariants` 项，按数组顺序
+2. 每个匹配的普通 `variants` 条目，按键在 `variants` 中出现的顺序
+3. 每个匹配的 `compoundVariants` 条目，按数组顺序

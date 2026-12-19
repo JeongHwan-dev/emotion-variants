@@ -3,8 +3,6 @@ title: 简介
 description: 'emotion-variants 是构建在 @emotion/react 之上的一层轻量封装，让你在一个配置对象中定义组件的所有视觉组合（base 样式、variants、compound 组合和默认值），并获得完整的 TypeScript 类型推断。'
 ---
 
-`emotion-variants` 是构建在 [`@emotion/react`](https://emotion.sh/) 之上的一层轻量封装，让你在**一个配置对象**中定义组件的所有视觉组合（base 样式、variants、compound 组合和默认值），并获得完整的 TypeScript 类型推断。
-
 ## 要解决的问题
 
 真实项目中的按钮往往有多个视觉维度：尺寸、颜色、填充风格、状态。用原生 Emotion 写时，这些维度会把样式拆散到多个地方：这里一张查找表，那里一段条件展开，别处再手写一份 props 类型。
@@ -67,7 +65,7 @@ function Button({ size = 'medium', color = 'primary' }: ButtonProps) {
 }
 ```
 
-新增一个 `size` 值，就要同时修改查找表、prop 类型的联合类型，如果它参与 compound 规则，还得改组件本身。
+新增一个 `size` 值，就要同时修改查找表、props 类型的联合类型，如果它参与 compound 规则，还得改组件本身。
 
 ## 解决方案
 

@@ -1,9 +1,9 @@
 ---
 title: Extend
-description: '어떤 컴포넌트는 다른 컴포넌트에 조금만 더한 것이에요.'
+description: '어떤 컴포넌트는 다른 컴포넌트에 조금만 더한 것이에요. icon button은 너비가 고정된 버튼이고, danger card는 tone이 하나 더 있는 카드예요.'
 ---
 
-어떤 컴포넌트는 다른 컴포넌트에 조금만 더한 것이에요. icon button은 너비가 고정된 button이고, danger card는 tone이 하나 더 있는 card예요. `extend`를 쓰면 `ev()` 결과 위에 다른 `ev()` 결과를 쌓을 수 있어서, 공통 스타일과 variant를 한 번만 선언하면 돼요.
+`extend`를 쓰면 `ev()` 결과 위에 다른 `ev()` 결과를 쌓을 수 있어서, 공통 스타일과 variant를 한 번만 선언하면 돼요.
 
 ## 다른 함수 위에 쌓기
 
@@ -122,7 +122,7 @@ iconButton.variants(); // ['variant', 'size', 'color', 'round']
 
 물려받은 축은 제자리를 지키고, 새 축은 그 뒤에 와요.
 
-## 기본값과 compound variants
+## 기본값과 복합 variant
 
 `defaultVariants`는 축마다 합쳐지고, 자식의 값이 이겨요. 자식의 `compoundVariants`와 `defaultVariants`에는 물려받은 축과 값을 쓸 수 있어요.
 

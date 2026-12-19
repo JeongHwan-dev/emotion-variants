@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { CodeMorph, useMounted } from './client';
+import { CodeMorph, codeText, useMounted } from './client';
 
 type CompareStep = {
   title: string;
@@ -78,7 +78,9 @@ export function BeforeAfter({ steps }: { steps: CompareStep[] }) {
             <p className="mt-2 text-fd-muted-foreground">{step.body}</p>
             {/* A step that keeps the previous step's code does not repeat it. */}
             {step.code !== steps[i - 1]?.code && (
-              <div className="mt-4 overflow-x-auto rounded-xl border bg-fd-card p-4 text-xs leading-normal lg:hidden">
+              <div
+                className={`mt-4 overflow-x-auto rounded-xl border bg-fd-card p-4 lg:hidden ${codeText}`}
+              >
                 {mounted && <CodeMorph code={step.code} />}
               </div>
             )}
@@ -94,7 +96,7 @@ export function BeforeAfter({ steps }: { steps: CompareStep[] }) {
           {/* The panel keeps its height; code longer than it scrolls inside. */}
           <div
             ref={code}
-            className="flex-1 overflow-auto p-4 text-xs leading-normal motion-safe:scroll-smooth"
+            className={`flex-1 overflow-auto p-4 motion-safe:scroll-smooth ${codeText}`}
           >
             {mounted && <CodeMorph code={steps[index].code} duration={700} />}
           </div>

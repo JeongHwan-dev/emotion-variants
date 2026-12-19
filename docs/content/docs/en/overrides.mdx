@@ -3,11 +3,11 @@ title: Overrides
 description: 'Sometimes one instance needs a style that doesn''t belong on any axis — a button that stretches full width in a form, a card with a one-off margin.'
 ---
 
-Sometimes one instance needs a style that doesn't belong on any axis — a button that stretches full width in a form, a card with a one-off margin. `ev()` has no `class` or `css` escape hatch in its config, so overrides happen at the call site.
+`ev()` has no `class` or `css` escape hatch in its config, so overrides happen at the call site.
 
 ## Usage
 
-### Append styles to the `css` prop
+### Append styles to the css prop
 
 The variant function returns `SerializedStyles[]`, and Emotion's `css` prop accepts arrays. Put your extra styles **after** the variant result and they win.
 
@@ -77,7 +77,7 @@ Do not name that prop `css`. Emotion's JSX runtime consumes `css` at the call si
 
 </Callout>
 
-### Overriding on `className` surfaces
+### Overriding on className surfaces
 
 [`className()`](./ev.mdx#classname) returns a single class, so appending another class does **not** reliably win — both classes have the same specificity and the winner is whichever Emotion inserted later.
 

@@ -9,5 +9,7 @@ export function markdownUrl(page: Page) {
 }
 
 export async function pageMarkdown(page: Page) {
-  return `# ${page.data.title}\n\nURL: ${SITE}${page.url}/\n\n${await page.data.getText('processed')}`;
+  const description = page.data.description ? `> ${page.data.description}\n\n` : '';
+
+  return `# ${page.data.title}\n\n${description}URL: ${SITE}${page.url}/\n\n${await page.data.getText('processed')}`;
 }

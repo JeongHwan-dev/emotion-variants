@@ -3,8 +3,6 @@ title: Types
 description: 'Every type emotion-variants exports, and when you would reach for it.'
 ---
 
-Every type `emotion-variants` exports, and when you would reach for it.
-
 ```typescript
 import type {
   ClassNameHelpers,
@@ -34,7 +32,7 @@ See [TypeScript](./typescript.mdx) for that pattern in full.
 
 ## Usage
 
-### `EvConfig<T, N, E>`
+### EvConfig
 
 The shape of the object you pass to [`ev()`](./ev.mdx). Useful for extracting a configuration into its own variable or a factory.
 
@@ -58,7 +56,7 @@ Every field is optional: `base`, `variants`, `compoundVariants`, `defaultVariant
 
 `E` is the type of the `ev()` result passed as `extend`. It defaults to `undefined`, which is a config that extends nothing.
 
-### `EvFunction<T, B>`
+### EvFunction
 
 The type of the value [`ev()`](./ev.mdx) returns — callable, plus `variants()` and `splitVariantProps()`.
 
@@ -72,7 +70,7 @@ interface EvFunction<T, B extends string = never> {
 
 `B` is the union of breakpoint names declared with [`createEv`](./create-ev.mdx). It defaults to `never`, which is a function that accepts plain values only. `EvSlotsFunction` and `EvVariants` take the same parameter.
 
-### `EvSlotsFunction<N, T, B>`
+### EvSlotsFunction
 
 The type [`ev()`](./ev.mdx#slots) returns when the configuration declares `slots`. `N` is the union of slot names.
 
@@ -84,7 +82,7 @@ interface EvSlotsFunction<N extends string, T, B extends string = never> {
 }
 ```
 
-### `Ev<B>`
+### Ev
 
 The type of the `ev` function itself. [`createEv`](./create-ev.mdx) returns an `Ev<B>` whose results accept responsive values for the breakpoints `B`, and the `ev` exported from the package is an `Ev<never>`.
 
@@ -100,7 +98,7 @@ const { ev }: { ev: Ev<'md' | 'lg'> } = createEv({
 });
 ```
 
-### `EvVariants<T, B>`
+### EvVariants
 
 The argument type of the variant function: every axis, optional, narrowed to its declared values. This is what you want when writing a component's props by hand.
 
@@ -122,7 +120,7 @@ type ResponsiveVariants = EvVariants<
 // { size?: 'small' | 'large' | { initial?: 'small' | 'large'; md?: 'small' | 'large'; lg?: 'small' | 'large' } }
 ```
 
-### `VariantProps<T>`
+### VariantProps
 
 The variant props an `ev()` result accepts. Pass it the type of the function, not the configuration.
 
@@ -135,7 +133,7 @@ type ButtonVariants = VariantProps<typeof button>;
 
 It resolves to the same type as `EvVariants<T, B>` without you having to name `T` or `B`.
 
-### `RequiredVariantProps<T, K>`
+### RequiredVariantProps
 
 `VariantProps<T>` with the keys `K` made required. `K` defaults to every key.
 
@@ -148,7 +146,7 @@ type ButtonVariants = RequiredVariantProps<typeof button, 'size'>;
 
 Only the type changes. The function itself still accepts every variant as optional.
 
-### `EvClassNameMap<T>`
+### EvClassNameMap
 
 The return type of [`classNameMap()`](./ev.mdx#classnamemap) — `base` plus a class name per variant value. Keys are the string form of each value.
 
@@ -159,7 +157,7 @@ type ClassNameMap = EvClassNameMap<{
 // { base: string; variants: { outlined: { true: string; false: string } } }
 ```
 
-### `ClassNameHelpers`
+### ClassNameHelpers
 
 The type [`createClassName`](./ev.mdx#createclassname) returns — the `className` and `classNameMap` helpers. Reach for it when you pass the helpers around or wrap them.
 
@@ -170,7 +168,7 @@ import { type ClassNameHelpers, createClassName } from 'emotion-variants';
 const helpers: ClassNameHelpers = createClassName(css);
 ```
 
-### `CompoundVariant<T>`
+### CompoundVariant
 
 One entry of `compoundVariants`. Reach for it when you build compound rules in a separate array. Each condition is a single value or [an array of values](./compound-variants.mdx#matching-several-values).
 
@@ -201,7 +199,7 @@ const compounds: Array<CompoundVariant<typeof variants>> = [
 ];
 ```
 
-### `VariantValue`
+### VariantValue
 
 The value types a variant axis accepts.
 
@@ -209,11 +207,11 @@ The value types a variant axis accepts.
 type VariantValue = string | number | boolean;
 ```
 
-### `VariantConfig<T>`
+### VariantConfig
 
 The constraint applied to the `variants` field. You rarely write this yourself — it appears in the signature of `ev()` and in the other generic types.
 
-### `VariantKeys<T>`
+### VariantKeys
 
 The union of axis names in a variant configuration.
 
@@ -221,7 +219,7 @@ The union of axis names in a variant configuration.
 type Keys = VariantKeys<{ size: {}; color: {} }>; // 'size' | 'color'
 ```
 
-### `VariantValueFor<T, K>`
+### VariantValueFor
 
 The valid values for one axis, mapped back from its style-object keys. String keys stay strings, `'true'` and `'false'` become `boolean`, numeric keys become number literals.
 

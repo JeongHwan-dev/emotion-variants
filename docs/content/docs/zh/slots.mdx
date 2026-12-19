@@ -3,7 +3,7 @@ title: Slots
 description: '组件很少只由一个元素构成。'
 ---
 
-组件很少只由一个元素构成。一张卡片有 root、标题和 footer，而像 `size` 这样的 variant 通常会同时改变其中好几个部分的样式。`slots` 让一次 `ev()` 调用就能为每个部分设置样式，各部分共享同一组 variants，不会彼此脱节。
+一张卡片有 root、title 和 footer，而像 `size` 这样的 variant 通常会同时改变其中好几个部分的样式。`slots` 让一次 `ev()` 调用就能为每个部分设置样式，各部分共享同一组 variants，不会彼此脱节。
 
 ## 声明各部分
 
@@ -216,9 +216,9 @@ compoundSlots: [
 对每个 slot，样式按以下顺序追加，发生 CSS 冲突时后者生效：
 
 1. `slots` 中该 slot 的 base 样式
-2. 匹配的 `variants` 项，按维度声明的顺序
-3. 匹配的 `compoundVariants` 项，按数组顺序
-4. 匹配的 `compoundSlots` 项，按数组顺序
+2. 匹配的 `variants` 条目，按维度声明的顺序
+3. 匹配的 `compoundVariants` 条目，按数组顺序
+4. 匹配的 `compoundSlots` 条目，按数组顺序
 
 ## class name
 
