@@ -221,6 +221,9 @@ export const copy = {
     github: 'View on GitHub',
     copy: 'Copy',
     copied: 'Copied',
+    featuresTitle: 'Features',
+    featuresLead:
+      'Everything you need to define variants on Emotion, with types inferred from one config.',
     features: [
       [
         'Type-safe',
@@ -292,6 +295,8 @@ export const copy = {
     github: 'GitHub에서 보기',
     copy: '복사',
     copied: '복사했어요',
+    featuresTitle: '주요 기능',
+    featuresLead: 'Emotion에서 variant를 정의할 때 필요한 것을 스타일 정의 하나에 담았어요.',
     features: [
       [
         '완전한 타입 추론',
@@ -365,6 +370,8 @@ export const copy = {
     github: 'GitHub で見る',
     copy: 'コピー',
     copied: 'コピーしました',
+    featuresTitle: '主な機能',
+    featuresLead: 'Emotion で variant を定義するために必要なものを、1 つの設定にまとめました。',
     features: [
       [
         '完全な型推論',
@@ -438,6 +445,8 @@ export const copy = {
     github: '在 GitHub 上查看',
     copy: '复制',
     copied: '已复制',
+    featuresTitle: '主要特性',
+    featuresLead: '在 Emotion 中定义 variant 所需的一切，都在一份配置里。',
     features: [
       [
         '完整的类型推导',

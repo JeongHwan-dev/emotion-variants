@@ -135,21 +135,25 @@ export async function Landing({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section className="mx-auto grid w-full max-w-6xl gap-4 px-4 py-16 sm:grid-cols-2 lg:grid-cols-3">
-        {t.features.map(([title, body], i) => (
-          <div key={title} className="overflow-hidden rounded-2xl border bg-fd-card">
-            <div
-              aria-hidden
-              className="flex h-28 flex-wrap items-center justify-center gap-2 border-b bg-fd-background px-4"
-            >
-              {FEATURE_ART[i]}
+      <section className="mx-auto w-full max-w-6xl px-4 py-16">
+        <h2 className="text-3xl font-semibold tracking-tight">{t.featuresTitle}</h2>
+        <p className="mt-2 mb-8 text-fd-muted-foreground">{t.featuresLead}</p>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {t.features.map(([title, body], i) => (
+            <div key={title} className="overflow-hidden rounded-2xl border bg-fd-card">
+              <div
+                aria-hidden
+                className="flex h-28 flex-wrap items-center justify-center gap-2 border-b bg-fd-background px-4"
+              >
+                {FEATURE_ART[i]}
+              </div>
+              <div className="p-5">
+                <h3 className="font-medium">{title}</h3>
+                <p className="mt-2 text-sm text-fd-muted-foreground">{inlineCode(body)}</p>
+              </div>
             </div>
-            <div className="p-5">
-              <h2 className="font-medium">{title}</h2>
-              <p className="mt-2 text-sm text-fd-muted-foreground">{inlineCode(body)}</p>
-            </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </section>
 
       {/* No `overflow-hidden` here: it would stop the code panel from sticking. */}
