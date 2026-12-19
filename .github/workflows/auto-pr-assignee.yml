@@ -9,6 +9,7 @@ permissions:
 
 jobs:
   assign-author:
+    name: Assign Author
     # Fork PRs get a read-only token, so assigning would fail.
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest

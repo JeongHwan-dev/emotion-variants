@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   compressed-size:
+    name: Compressed Size
     runs-on: ubuntu-latest
 
     env:
