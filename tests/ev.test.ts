@@ -518,6 +518,47 @@ describe('ev - Edge Cases', () => {
     expect(button({ size: 'toString' })).toEqual([]);
   });
 
+  it('supports an axis named like an Object.prototype member', () => {
+    const box = ev({
+      variants: {
+        constructor: {
+          plain: {
+            color: 'red',
+          },
+          fancy: {
+            color: 'blue',
+          },
+        },
+        size: {
+          large: {
+            fontSize: '16px',
+          },
+        },
+      },
+      compoundVariants: [
+        {
+          variants: {
+            constructor: 'fancy',
+            size: 'large',
+          },
+          style: {
+            margin: 0,
+          },
+        },
+      ],
+      defaultVariants: {
+        constructor: 'plain',
+      },
+    });
+
+    expect(stylesOf(box())).toEqual(['color:red;']);
+    expect(stylesOf(box({ constructor: 'fancy', size: 'large' }))).toEqual([
+      'color:blue;',
+      'font-size:16px;',
+      'margin:0;',
+    ]);
+  });
+
   it('ignores undefined variant values without defaults', () => {
     const button = ev({
       variants: {
