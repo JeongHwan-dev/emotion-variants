@@ -308,6 +308,56 @@ describe('ev - Type Tests', () => {
     expectTypeOf<VariantProps<string>>().toBeNever();
   });
 
+  it('accepts an explicit undefined under exactOptionalPropertyTypes', () => {
+    const { ev: responsiveEv } = createEv({
+      breakpoints: {
+        md: '@media (min-width: 768px)',
+      },
+    });
+    const config = {
+      variants: {
+        size: {
+          small: {
+            fontSize: '12px',
+          },
+          large: {
+            fontSize: '16px',
+          },
+        },
+      },
+    };
+    const button = ev({
+      ...config,
+      compoundVariants: [
+        {
+          variants: {
+            size: undefined,
+          },
+          style: {
+            fontWeight: 'bold',
+          },
+        },
+      ],
+      defaultVariants: {
+        size: undefined,
+      },
+    });
+    const responsive = responsiveEv(config);
+    const props: { size?: 'small' | 'large' } = {};
+
+    button({ size: props.size });
+    responsive({
+      size: {
+        initial: props.size,
+        md: props.size,
+      },
+    });
+
+    expectTypeOf<RequiredVariantProps<typeof button>>().branded.toEqualTypeOf<{
+      size: 'small' | 'large';
+    }>();
+  });
+
   it('RequiredVariantProps requires the named keys, or every key when none is named', () => {
     const button = ev({
       variants: {
@@ -329,7 +379,7 @@ describe('ev - Type Tests', () => {
 
     expectTypeOf<RequiredVariantProps<typeof button, 'size'>>().branded.toEqualTypeOf<{
       size: 'small' | 'large';
-      outlined?: true;
+      outlined?: true | undefined;
     }>();
     expectTypeOf<RequiredVariantProps<typeof button>>().branded.toEqualTypeOf<{
       size: 'small' | 'large';
@@ -388,8 +438,8 @@ describe('ev - Type Tests', () => {
     type Size = 'small' | 'large';
 
     expectTypeOf<RequiredVariantProps<typeof elevatedCard, 'size'>>().branded.toEqualTypeOf<{
-      size: Size | { initial?: Size; md?: Size };
-      elevated?: boolean | { initial?: boolean; md?: boolean };
+      size: Size | { initial?: Size | undefined; md?: Size | undefined };
+      elevated?: boolean | { initial?: boolean | undefined; md?: boolean | undefined } | undefined;
     }>();
   });
 
