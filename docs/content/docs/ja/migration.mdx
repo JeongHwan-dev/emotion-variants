@@ -45,9 +45,9 @@ export const { className, classNameMap } = createClassName(css);
 
 どちらの型からも `className` と `classNames` がなくなりました。ヘルパーの型は、新しい [`ClassNameHelpers`](./types.mdx#classnamehelpers) です。
 
-### `classNames` は `classNameMap` になります
+### `classNames` は `classNameMap` になった
 
-`className()` と一文字違いで紛らわしくならないように、名前を変更しました。型の名前もあわせて変わります。
+ルックアップテーブルの名前を、`className()` と一文字違いにならないように変更しました。型の名前もあわせて変わります。
 
 ```diff
 - import type { EvClassNames } from 'emotion-variants';
@@ -150,4 +150,3 @@ v2 では、compound variants を含む組み合わせ全体に対してひと�
 ### 新機能: `EvClassNames` 型
 
 `EvClassNames<T>` が export されるようになりました。[型](./types.mdx)を参照してください。
-

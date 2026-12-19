@@ -86,7 +86,7 @@ const i18nUI = defineI18nUI(i18n, {
     'Open in Cursor(page actions)': 'Cursor에서 열기',
     'Open in Scira AI(page actions)': 'Scira AI에서 열기',
     'Read {url}, I want to ask questions about it.(page actions)':
-      '{url} 문서를 읽고 질문에 답해 주세요.',
+      '{url} 문서를 읽어 주세요. 이 문서에 대해 질문하려고 해요.',
   },
   ja: {
     displayName: '日本語',
@@ -133,7 +133,7 @@ const i18nUI = defineI18nUI(i18n, {
     'Open in Cursor(page actions)': 'Cursor で開く',
     'Open in Scira AI(page actions)': 'Scira AI で開く',
     'Read {url}, I want to ask questions about it.(page actions)':
-      '{url} を読んで、質問に答えてください。',
+      '{url} を読んでください。この内容について質問したいです。',
   },
   zh: {
     displayName: '简体中文',

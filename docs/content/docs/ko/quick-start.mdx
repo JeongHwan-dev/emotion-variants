@@ -71,12 +71,12 @@ export function Button({ size, color, ...rest }: ButtonProps) {
 ```
 
 ```tsx
-<Button>기본값</Button>
-<Button size="large">큰 primary</Button>
-<Button size="small" color="secondary">작은 secondary</Button>
+<Button>Default</Button>
+<Button size="large">Large primary</Button>
+<Button size="small" color="secondary">Small secondary</Button>
 ```
 
-`defaultVariants`가 잡혀 있어서, `<Button>기본값</Button>`은 `medium` + `primary`로 렌더링돼요.
+`defaultVariants`가 잡혀 있어서, `<Button>Default</Button>`은 `medium` + `primary`로 렌더링돼요.
 
 ## 3. variant 함수에서 props 타입 추출
 
@@ -96,7 +96,7 @@ type ButtonProps = ComponentPropsWithoutRef<'button'> & ButtonVariants;
 
 <Callout type="idea">
 
-이 패턴을 쓰면 컴포넌트의 props 타입과 스타일이 항상 동기화돼요. `variants.size`에 새 값을 추가하면 `ButtonProps`도 자동으로 따라와요.
+이 패턴을 쓰면 컴포넌트의 props 타입과 스타일이 항상 동기화돼요. variant 값을 새로 추가하면 `ButtonProps`도 자동으로 따라와요.
 
 </Callout>
 

@@ -160,8 +160,8 @@ const iconButton = ev({
 在每一步中，父函数的样式都排在子函数之前。发生 CSS 冲突时，后者生效。
 
 1. `base`：先父后子
-2. 匹配的 `variants` 项：逐个维度处理，每个值先父后子
-3. 匹配的 `compoundVariants` 项：先父后子
+2. 匹配的 `variants` 条目：逐个维度处理，每个值先父后子
+3. 匹配的 `compoundVariants` 条目：先父后子
 
 <Callout type="warn">
 
@@ -169,7 +169,7 @@ const iconButton = ev({
 
 </Callout>
 
-继承链可以任意长。再次扩展 `iconButton` 时，顺序是 `button` 第一、`iconButton` 第二，新配置最后。
+`extend` 链可以任意长。再次扩展 `iconButton` 时，顺序是 `button` 第一、`iconButton` 第二，新配置最后。
 
 ## 与 slots 一起使用
 

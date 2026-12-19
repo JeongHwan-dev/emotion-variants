@@ -137,7 +137,7 @@ button.classNames.variants.size.small;
 
 在你第一次读取 `classNames` 之前不会注入任何样式，并且结果会被缓存，所以只用 `css` prop 的代码没有任何开销。
 
-如果你曾为绕过旧行为而自己拼接 class name，请删除那些代码。注意，`classNames` 仍然只覆盖 `base` 和单个 variant 值；compound variants 请使用 `className()`。
+如果你曾为绕过旧行为而自己拼接 class name，请删除那些代码。注意，`classNames` 仍然只包含 `base` 和单个 variant 值；compound variants 请使用 `className()`。
 
 ### 新增：`className(variants)`
 

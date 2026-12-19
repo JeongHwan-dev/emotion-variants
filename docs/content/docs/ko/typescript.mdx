@@ -34,7 +34,7 @@ type ButtonVariants = VariantProps<typeof button>;
 
 ## HTML 요소 props와 결합
 
-button처럼 HTML 요소를 감싸는 컴포넌트라면 `ComponentPropsWithoutRef`와 교집합 타입으로 묶어 줘요.
+버튼처럼 HTML 요소를 감싸는 컴포넌트라면 `ComponentPropsWithoutRef`와 교차 타입으로 묶어 줘요.
 
 ```tsx
 import type { ComponentPropsWithoutRef } from 'react';

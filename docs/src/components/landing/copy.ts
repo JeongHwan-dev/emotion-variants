@@ -421,7 +421,7 @@ export const copy = {
         '共通スタイルは `base` に、lookup table は `variants` に、条件付き spread は `compoundVariants` に、引数のデフォルト値は `defaultVariants` になります。新しい `size` は 1 か所に 1 項目追加するだけです。',
       ],
       [
-        '型は自動で、コンポーネントは1行で',
+        '型は自動で、コンポーネントは 1 行で',
         '`VariantProps` が設定から props の型を作ってくれます。variant を追加しても型を直す必要はありません。コンポーネントは受け取った props をスタイル関数に渡すだけです。',
       ],
     ],
@@ -462,8 +462,8 @@ export const copy = {
       'Compound variants 与 Default variants、只序列化一次的样式，以及可在代码中读取的类名。无需打包工具配置，也无需 Provider。',
     features: [
       [
-        '完整的类型推导',
-        'TypeScript 会自动推导 variant 的键、值以及组合。无需类型断言，也无需 `any`。',
+        '完整的类型推断',
+        'TypeScript 会自动推断 variant 的键、值以及组合。无需类型断言，也无需 `any`。',
       ],
       [
         'Compound variants',
@@ -496,7 +496,7 @@ export const copy = {
         '公共样式变成 `base`，查找表变成 `variants`，条件展开变成 `compoundVariants`，参数默认值变成 `defaultVariants`。新增 `size` 只需在一处添加一项。',
       ],
       [
-        '类型自动推导，组件只需一行',
+        '类型自动推断，组件只需一行',
         '`VariantProps` 会根据配置生成 props 类型。新增 variant 时无需手动修改类型。组件只需把收到的 props 传给样式函数。',
       ],
     ],
