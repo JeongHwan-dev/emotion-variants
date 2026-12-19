@@ -1,6 +1,6 @@
 import { defineI18nUI } from 'fumadocs-ui/i18n';
 import { HomeLayout } from 'fumadocs-ui/layouts/home';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { DocsLayout } from 'fumadocs-ui/layouts/spacious';
 import {
   DocsBody,
   DocsDescription,
@@ -10,7 +10,7 @@ import {
   MarkdownCopyButton,
   PageLastUpdate,
   ViewOptionsPopover,
-} from 'fumadocs-ui/layouts/docs/page';
+} from 'fumadocs-ui/layouts/spacious/page';
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import defaultMdxComponents, { createRelativeLink } from 'fumadocs-ui/mdx';
 import { RootProvider } from 'fumadocs-ui/provider/next';
@@ -29,6 +29,7 @@ import { copy } from './landing/copy';
 import { Landing } from './landing/landing';
 import { Preview } from './preview';
 import { EvPlayground } from './sandpack';
+import { StaticSearchDialog } from './search';
 import '@/app/global.css';
 
 /**
@@ -43,7 +44,6 @@ const i18nUI = defineI18nUI(i18n, {
   ko: {
     displayName: '한국어',
     'Choose a language(language switcher)': '언어 변경',
-    'Choose a language(language switcher)(aria-label)': '언어 변경',
     'Edit on GitHub(edit page)': copy.ko.editOnGitHub,
     'Last updated on(page footer)': '마지막 업데이트',
     'Next Page(pagination)': '다음 페이지',
@@ -55,10 +55,27 @@ const i18nUI = defineI18nUI(i18n, {
     'Search(search dialog)': '검색',
     'Search(search trigger)': '검색',
     'Close Search(search dialog)(aria-label)': '닫기',
-    'Toggle Menu(mobile menu)(aria-label)': '메뉴',
+    'Toggle Menu(home layout header)(aria-label)': '메뉴',
     'Toggle Theme(theme switcher)(aria-label)': '테마',
     'Copy Text(code block)(aria-label)': copy.ko.copy,
     'Copied Text(code block)(aria-label)': copy.ko.copied,
+    'Language(language switcher)': '언어',
+    'Options(aria-label)': '옵션',
+    'Theme(site menu)': '테마',
+    'Light(theme switcher)(aria-label)': '라이트',
+    'Dark(theme switcher)(aria-label)': '다크',
+    'System(theme switcher)(aria-label)': '시스템',
+    'Collapse Sidebar(sidebar)(aria-label)': '사이드바 접기',
+    'Open Sidebar(sidebar)(aria-label)': '사이드바 열기',
+    'Open Sidebar(aria-label)': '사이드바 열기',
+    'Close Sidebar(sidebar)(aria-label)': '사이드바 닫기',
+    'Close Sidebar(aria-label)': '사이드바 닫기',
+    'Copy Anchor Link(heading anchor)(aria-label)': '링크 복사',
+    'Copied Anchor Link(heading anchor)(aria-label)': '링크를 복사했어요',
+    'Skip to Content(skip link)': '본문으로 건너뛰기',
+    'Search failed(search dialog)': '검색하지 못했어요',
+    'Search failed, showing results for {query}(search dialog)':
+      '검색하지 못했어요. {query}의 결과를 보여드려요',
     'Copy Markdown(page actions)': 'Markdown 복사',
     'Copied Markdown(page actions)': '복사했어요',
     'View as Markdown(page actions)': 'Markdown으로 보기',
@@ -74,7 +91,6 @@ const i18nUI = defineI18nUI(i18n, {
   ja: {
     displayName: '日本語',
     'Choose a language(language switcher)': '言語を選択',
-    'Choose a language(language switcher)(aria-label)': '言語を選択',
     'Edit on GitHub(edit page)': copy.ja.editOnGitHub,
     'Last updated on(page footer)': '最終更新',
     'Next Page(pagination)': '次のページ',
@@ -86,10 +102,27 @@ const i18nUI = defineI18nUI(i18n, {
     'Search(search dialog)': '検索',
     'Search(search trigger)': '検索',
     'Close Search(search dialog)(aria-label)': '閉じる',
-    'Toggle Menu(mobile menu)(aria-label)': 'メニュー',
+    'Toggle Menu(home layout header)(aria-label)': 'メニュー',
     'Toggle Theme(theme switcher)(aria-label)': 'テーマ',
     'Copy Text(code block)(aria-label)': copy.ja.copy,
     'Copied Text(code block)(aria-label)': copy.ja.copied,
+    'Language(language switcher)': '言語',
+    'Options(aria-label)': 'オプション',
+    'Theme(site menu)': 'テーマ',
+    'Light(theme switcher)(aria-label)': 'ライト',
+    'Dark(theme switcher)(aria-label)': 'ダーク',
+    'System(theme switcher)(aria-label)': 'システム',
+    'Collapse Sidebar(sidebar)(aria-label)': 'サイドバーを折りたたむ',
+    'Open Sidebar(sidebar)(aria-label)': 'サイドバーを開く',
+    'Open Sidebar(aria-label)': 'サイドバーを開く',
+    'Close Sidebar(sidebar)(aria-label)': 'サイドバーを閉じる',
+    'Close Sidebar(aria-label)': 'サイドバーを閉じる',
+    'Copy Anchor Link(heading anchor)(aria-label)': 'リンクをコピー',
+    'Copied Anchor Link(heading anchor)(aria-label)': 'リンクをコピーしました',
+    'Skip to Content(skip link)': '本文へスキップ',
+    'Search failed(search dialog)': '検索に失敗しました',
+    'Search failed, showing results for {query}(search dialog)':
+      '検索に失敗しました。{query} の結果を表示しています',
     'Copy Markdown(page actions)': 'Markdown をコピー',
     'Copied Markdown(page actions)': 'コピーしました',
     'View as Markdown(page actions)': 'Markdown で表示',
@@ -105,7 +138,6 @@ const i18nUI = defineI18nUI(i18n, {
   zh: {
     displayName: '简体中文',
     'Choose a language(language switcher)': '选择语言',
-    'Choose a language(language switcher)(aria-label)': '选择语言',
     'Edit on GitHub(edit page)': copy.zh.editOnGitHub,
     'Last updated on(page footer)': '最后更新于',
     'Next Page(pagination)': '下一页',
@@ -117,10 +149,27 @@ const i18nUI = defineI18nUI(i18n, {
     'Search(search dialog)': '搜索',
     'Search(search trigger)': '搜索',
     'Close Search(search dialog)(aria-label)': '关闭',
-    'Toggle Menu(mobile menu)(aria-label)': '菜单',
+    'Toggle Menu(home layout header)(aria-label)': '菜单',
     'Toggle Theme(theme switcher)(aria-label)': '主题',
     'Copy Text(code block)(aria-label)': copy.zh.copy,
     'Copied Text(code block)(aria-label)': copy.zh.copied,
+    'Language(language switcher)': '语言',
+    'Options(aria-label)': '选项',
+    'Theme(site menu)': '主题',
+    'Light(theme switcher)(aria-label)': '浅色',
+    'Dark(theme switcher)(aria-label)': '深色',
+    'System(theme switcher)(aria-label)': '跟随系统',
+    'Collapse Sidebar(sidebar)(aria-label)': '收起侧边栏',
+    'Open Sidebar(sidebar)(aria-label)': '打开侧边栏',
+    'Open Sidebar(aria-label)': '打开侧边栏',
+    'Close Sidebar(sidebar)(aria-label)': '关闭侧边栏',
+    'Close Sidebar(aria-label)': '关闭侧边栏',
+    'Copy Anchor Link(heading anchor)(aria-label)': '复制链接',
+    'Copied Anchor Link(heading anchor)(aria-label)': '已复制链接',
+    'Skip to Content(skip link)': '跳转到正文',
+    'Search failed(search dialog)': '搜索失败',
+    'Search failed, showing results for {query}(search dialog)':
+      '搜索失败，正在显示 {query} 的结果',
     'Copy Markdown(page actions)': '复制 Markdown',
     'Copied Markdown(page actions)': '已复制',
     'View as Markdown(page actions)': '以 Markdown 查看',
@@ -204,11 +253,7 @@ export function RootLayout({ lang, children }: { lang: Lang; children: ReactNode
         <RootProvider
           i18n={i18nUI.provider(lang)}
           search={{
-            options: {
-              // ponytail: the default dialog's deprecated `type` flag; write a dialog around
-              // `useStaticSearch` if it is removed.
-              type: 'static',
-            },
+            SearchDialog: StaticSearchDialog,
           }}
         >
           {children}
