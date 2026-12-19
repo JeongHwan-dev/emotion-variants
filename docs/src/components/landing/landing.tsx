@@ -39,9 +39,7 @@ function Mini({ className }: { className: string }) {
 const sign = 'font-mono text-xs text-fd-muted-foreground';
 const label = 'text-sm font-medium text-fd-primary';
 const muted = 'text-fd-muted-foreground';
-const dropped = 'text-fd-muted-foreground line-through';
 const filled = 'border-transparent bg-primary text-white';
-const outlined = 'border-primary text-primary';
 const glow = `${filled} shadow-[0_4px_12px_color-mix(in_srgb,var(--color-primary)_45%,transparent)]`;
 
 function Row({ left, right, mid = '→' }: { left: ReactNode; right: ReactNode; mid?: string }) {
@@ -55,69 +53,50 @@ function Row({ left, right, mid = '→' }: { left: ReactNode; right: ReactNode; 
 }
 
 const FEATURE_ART = [
-  <>
-    <Row left={<Chip>small</Chip>} right={<span className="text-sm text-emerald-500">✓</span>} />
-    <Row
-      left={
-        <Chip className="underline decoration-red-500 decoration-wavy underline-offset-4">
-          huge
-        </Chip>
-      }
-      right={<span className="text-sm text-red-500">✕</span>}
-    />
-  </>,
-  <>
-    <Row left={<Chip>large</Chip>} right={<Mini className={filled} />} />
-    <Row
-      left={
-        <>
-          <Chip>large</Chip>
-          <span className={sign}>+</span>
-          <Chip>primary</Chip>
-        </>
-      }
-      right={<Mini className={glow} />}
-    />
-  </>,
-  <>
-    <Row
-      left={<Chip className={`border-dashed ${muted}`}>{'{ }'}</Chip>}
-      right={<Mini className={filled} />}
-    />
-    <Row left={<Chip>outlined</Chip>} right={<Mini className={outlined} />} />
-  </>,
-  <>
-    <Row
-      left={<Chip>ev()</Chip>}
-      right={
-        <>
-          <Chip className={muted}>serialize</Chip>
-          <span className={sign}>×1</span>
-        </>
-      }
-    />
-    <Row
-      left={<Chip>button()</Chip>}
-      right={
-        <>
-          <Chip className={muted}>select</Chip>
-          <span className={sign}>×∞</span>
-        </>
-      }
-    />
-  </>,
-  <>
-    <Row left={<Chip>@emotion/react</Chip>} right={<Mini className={filled} />} />
-    <Row
-      mid="·"
-      left={<Chip className={dropped}>bundler config</Chip>}
-      right={<Chip className={dropped}>Provider</Chip>}
-    />
-  </>,
-  <>
-    <Row left={<Chip>small</Chip>} right={<Chip className={muted}>.css-1x9k2f</Chip>} />
-    <Row left={<Chip>large</Chip>} right={<Chip className={muted}>.css-8f3kq1</Chip>} />
-  </>,
+  <Row
+    left={
+      <Chip className="underline decoration-red-500 decoration-wavy underline-offset-4">huge</Chip>
+    }
+    right={<span className="text-sm text-red-500">✕</span>}
+  />,
+  <Row
+    left={
+      <>
+        <Chip>large</Chip>
+        <span className={sign}>+</span>
+        <Chip>primary</Chip>
+      </>
+    }
+    right={<Mini className={glow} />}
+  />,
+  <Row
+    left={<Chip className={`border-dashed ${muted}`}>{'{ }'}</Chip>}
+    right={<Mini className={filled} />}
+  />,
+  <Row
+    left={
+      <>
+        <Chip>ev()</Chip>
+        <span className={sign}>×1</span>
+      </>
+    }
+    right={
+      <>
+        <Chip>button()</Chip>
+        <span className={sign}>×∞</span>
+      </>
+    }
+  />,
+  <Row
+    mid="+"
+    left={<Chip>@emotion/react</Chip>}
+    right={
+      <Chip className="border-fd-primary/30 bg-fd-primary/10 text-fd-primary">
+        emotion-variants
+      </Chip>
+    }
+  />,
+  <Row left={<Chip>small</Chip>} right={<Chip className={muted}>.css-1x9k2f</Chip>} />,
 ];
 
 /** Renders `backticked` parts of a copy string as inline code. */
@@ -206,7 +185,7 @@ export async function Landing({ lang }: { lang: Lang }) {
             <div key={title} className="overflow-hidden rounded-2xl border bg-fd-card">
               <div
                 aria-hidden
-                className="grid h-28 grid-cols-[1fr_auto_1fr] content-center items-center gap-2 border-b bg-fd-background px-4"
+                className="grid h-24 grid-cols-[1fr_auto_1fr] content-center items-center gap-2 border-b bg-fd-background px-4"
               >
                 {FEATURE_ART[i]}
               </div>
