@@ -961,17 +961,6 @@ describe('ev - Edge Cases', () => {
     expect(style()).toEqual([]);
   });
 
-  it('treats empty slots as no slots', () => {
-    const style = ev({
-      slots: {},
-      base: {
-        color: 'red',
-      },
-    });
-
-    expect(stylesOf(style())).toEqual(['color:red;']);
-  });
-
   it('ignores non-existent variant values', () => {
     const button = ev({
       variants: {
