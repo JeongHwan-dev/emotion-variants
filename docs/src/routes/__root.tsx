@@ -7,7 +7,7 @@ import {
   useRouterState,
 } from '@tanstack/react-router';
 import { useEffect } from 'react';
-import { NotFoundPage, SiteProvider, WORD_BREAK } from '@/components/site';
+import { NotFoundPage, SiteProvider } from '@/components/site';
 import css from '@/global.css?url';
 import { pathLang } from '@/lib/site';
 import { useMounted } from '@/lib/use-mounted';
@@ -87,11 +87,7 @@ function Root() {
       <head>
         <HeadContent />
       </head>
-      {/* `keep-all` would leave Japanese and Chinese, written without spaces, no break points. */}
-      <body
-        className={`flex min-h-screen flex-col ${WORD_BREAK[lang] ?? ''}`}
-        suppressHydrationWarning
-      >
+      <body className="flex min-h-screen flex-col">
         <SiteProvider lang={lang}>
           <Outlet />
         </SiteProvider>

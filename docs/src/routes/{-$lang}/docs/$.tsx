@@ -21,6 +21,7 @@ import { EvPlayground } from '@/components/sandpack';
 import { docsHead, docsPrefix, i18nUI, JsonLd } from '@/components/site';
 import type { DocsPageData } from '@/components/site';
 import type { Lang } from '@/lib/i18n';
+import { markdownUrl } from '@/lib/markdown';
 import { alternateLanguages, GITHUB, SITE } from '@/lib/site';
 import { docsClient, source } from '@/lib/source';
 
@@ -45,15 +46,18 @@ const getPage = createServerFn({
 
 export const Route = createFileRoute('/{-$lang}/docs/$')({
   loader: async ({ params }) => {
+    const lang = (params.lang ?? 'en') as Lang;
+    const slugs = params._splat?.split('/').filter(Boolean) ?? [];
+    const doc = docsClient.getPage(`${lang}/${slugs.join('/')}.mdx`);
+    if (!doc) throw notFound();
+
     const page = await getPage({
       data: {
-        lang: (params.lang ?? 'en') as Lang,
-        slugs: params._splat?.split('/').filter(Boolean) ?? [],
+        lang,
+        slugs,
       },
-    }).catch(() => {
-      throw notFound();
     });
-    await docsClient.getPage(page.path)?.preload();
+    await doc.preload();
 
     return page;
   },
@@ -86,7 +90,7 @@ function DocsPageView({ lang, page }: { lang: Lang; page: DocsPageData }) {
 
   const { toc } = use(doc.load());
   const MDX = doc.body;
-  const markdownUrl = `/md${page.url}.md`;
+  const markdown = markdownUrl(page);
 
   return (
     <DocsPage toc={toc}>
@@ -109,10 +113,10 @@ function DocsPageView({ lang, page }: { lang: Lang; page: DocsPageData }) {
       <DocsTitle>{page.title}</DocsTitle>
       <DocsDescription className="mb-0">{page.description}</DocsDescription>
       <div className="flex flex-row items-center gap-2 border-b pb-6">
-        <MarkdownCopyButton markdownUrl={markdownUrl} />
+        <MarkdownCopyButton markdownUrl={markdown} />
         <OpenMenu
           label={(key) => i18nUI.provider(lang).translations?.[`${key}(page actions)`] ?? key}
-          markdownUrl={markdownUrl}
+          markdownUrl={markdown}
           githubUrl={`${GITHUB}/blob/main/docs/content/docs/${page.path}`}
           pageUrl={`${SITE}${page.url}/`}
         />

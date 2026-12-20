@@ -6,7 +6,7 @@ import { RootProvider } from 'fumadocs-ui/provider/tanstack';
 import type { ReactNode } from 'react';
 import { i18n } from '@/lib/i18n';
 import type { Lang } from '@/lib/i18n';
-import { absolute, GITHUB, home, SITE } from '@/lib/site';
+import { absolute, alternateLanguages, GITHUB, home, SITE } from '@/lib/site';
 import { BookIcon, GithubIcon, NpmIcon } from './icons';
 import { copy } from './landing/copy';
 import { primaryButton, secondaryButton } from './landing/buttons';
@@ -270,10 +270,7 @@ export function homeHead(lang: Lang) {
   return pageHead(lang, {
     title: `Emotion Variants — ${copy[lang].title}`,
     url: home(lang),
-    alternates: {
-      ...Object.fromEntries(i18n.languages.map((l) => [l, home(l)])),
-      'x-default': home('en'),
-    },
+    alternates: alternateLanguages(home),
   });
 }
 

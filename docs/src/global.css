@@ -17,6 +17,15 @@
   :is(button, [role='button']):not(:disabled, [aria-disabled='true']) {
     cursor: pointer;
   }
+
+  /* `keep-all` would leave Japanese and Chinese, written without spaces, no break points. */
+  body:lang(ko) {
+    word-break: keep-all;
+  }
+
+  body:lang(ja) {
+    word-break: auto-phrase;
+  }
 }
 
 :root {

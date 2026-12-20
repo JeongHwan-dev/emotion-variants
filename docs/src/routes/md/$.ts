@@ -11,7 +11,11 @@ export const Route = createFileRoute('/md/$')({
         const page = i18n.languages
           .flatMap((lang) => source.getPages(lang))
           .find((p) => markdownUrl(p) === url);
-        if (!page) return new Response(null, { status: 404 });
+        if (!page) {
+          return new Response(null, {
+            status: 404,
+          });
+        }
 
         return new Response(await pageMarkdown(page), {
           headers: {
