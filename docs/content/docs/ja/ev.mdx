@@ -223,7 +223,70 @@ button.variants(); // ['size', 'color']
 
 #### 戻り値
 
-(`Array<VariantKeys<T>>`): 軸の名前です。毎回同じ配列のインスタンスが返されるので、読み取り専用として扱ってください。
+(`Array<VariantKeys<T>>`): 軸の名前です。呼び出すたびに新しい配列を返すので、この配列を変更しても関数には影響しません。
+
+### variant の値を一覧する [#variantmap]
+
+軸ごとに宣言した値を、宣言した順に返します。Storybook の `argTypes` に値を手で書き直す必要がなくなります。
+
+```typescript
+const button = ev({
+  variants: {
+    size: {
+      small: {},
+      large: {},
+    },
+    disabled: {
+      true: {},
+    },
+  },
+});
+
+button.variantMap(); // { size: ['small', 'large'], disabled: ['true'] }
+```
+
+```typescript
+const meta = {
+  argTypes: {
+    size: {
+      control: 'select',
+      options: button.variantMap().size,
+    },
+  },
+};
+```
+
+Boolean と数値の値は `'true'` や `'1'` のように文字列で返されます。`extend` で継承した値が先に並び、子が追加した値がその後に続きます。`variants` のない config は `{}` を返します。
+
+#### 戻り値
+
+(`Record<axis, string[]>`): 呼び出すたびに新しいオブジェクトを返します。軸ごとに値の配列がひとつあります。
+
+### デフォルトの variant を読み取る [#defaultvariants]
+
+`defaultVariants` の値を、`extend` で継承した値とマージして返します。両方が同じ軸を宣言している場合は子の値が優先されます。
+
+```typescript
+const button = ev({
+  variants: {
+    size: {
+      small: {},
+      large: {},
+    },
+  },
+  defaultVariants: {
+    size: 'small',
+  },
+});
+
+button.defaultVariants(); // { size: 'small' }
+```
+
+`defaultVariants` のない config は `{}` を返します。
+
+#### 戻り値
+
+(`EvVariants<T>`): 呼び出すたびに新しいオブジェクトを返します。このオブジェクトを変更してもデフォルト値は変わりません。
 
 ### variant props を分ける [#splitvariantprops]
 

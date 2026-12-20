@@ -158,6 +158,93 @@ describe('ev - Type Tests', () => {
     expectTypeOf(button()).toEqualTypeOf<SerializedStyles[]>();
   });
 
+  it('variantMap and defaultVariants are typed from the config', () => {
+    const button = ev({
+      variants: {
+        size: {
+          small: {
+            fontSize: '12px',
+          },
+          large: {
+            fontSize: '16px',
+          },
+        },
+        disabled: {
+          true: {
+            opacity: 0.5,
+          },
+        },
+        level: {
+          1: {
+            zIndex: 1,
+          },
+          2: {
+            zIndex: 2,
+          },
+        },
+      },
+      defaultVariants: {
+        size: 'small',
+      },
+    });
+    const iconButton = ev({
+      extend: button,
+      variants: {
+        size: {
+          huge: {
+            fontSize: '20px',
+          },
+        },
+        round: {
+          true: {
+            borderRadius: '50%',
+          },
+        },
+      },
+    });
+    const card = ev({
+      slots: {
+        root: {
+          padding: 16,
+        },
+      },
+      variants: {
+        size: {
+          large: {
+            root: {
+              padding: 24,
+            },
+          },
+        },
+      },
+    });
+    const plain = ev({
+      base: {
+        padding: '10px',
+      },
+    });
+
+    expectTypeOf(button.variantMap()).toEqualTypeOf<{
+      size: Array<'small' | 'large'>;
+      disabled: Array<'true'>;
+      level: Array<'1' | '2'>;
+    }>();
+    expectTypeOf(button.defaultVariants()).toEqualTypeOf<{
+      size?: 'small' | 'large';
+      disabled?: boolean;
+      level?: 1 | 2;
+    }>();
+    expectTypeOf(iconButton.variantMap().size).toEqualTypeOf<Array<'small' | 'large' | 'huge'>>();
+    expectTypeOf(iconButton.variantMap().round).toEqualTypeOf<Array<'true'>>();
+    expectTypeOf(iconButton.defaultVariants().size).toEqualTypeOf<
+      'small' | 'large' | 'huge' | undefined
+    >();
+    expectTypeOf(card.variantMap()).toEqualTypeOf<{ size: Array<'large'> }>();
+    expectTypeOf(card.defaultVariants()).toEqualTypeOf<{ size?: 'large' }>();
+    expectTypeOf(plain.variantMap()).toBeObject();
+    expectTypeOf(button).toBeCallableWith(button.defaultVariants());
+  });
+
   it('splitVariantProps types the variant props and the rest', () => {
     const button = ev({
       variants: {

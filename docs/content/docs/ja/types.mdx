@@ -58,12 +58,14 @@ const config: EvConfig<{ size: { small: { fontSize: number } } }> = {
 
 ### EvFunction
 
-[`ev()`](./ev.mdx) が返す値の型です。呼び出し可能で、`variants()` と `splitVariantProps()` を持ちます。
+[`ev()`](./ev.mdx) が返す値の型です。呼び出し可能で、`variants()`、`variantMap()`、`defaultVariants()`、`splitVariantProps()` を持ちます。
 
 ```typescript
 interface EvFunction<T, B extends string = never> {
   (variants?: EvVariants<T, B>): SerializedStyles[];
   variants: () => Array<VariantKeys<T>>;
+  variantMap: () => { [K in keyof T]: Array<`${keyof T[K]}`> };
+  defaultVariants: () => EvVariants<T>;
   splitVariantProps: <P extends object>(props: P) => [Pick<P, keyof P & keyof T>, Omit<P, keyof T>];
 }
 ```
@@ -78,6 +80,8 @@ interface EvFunction<T, B extends string = never> {
 interface EvSlotsFunction<N extends string, T, B extends string = never> {
   (variants?: EvVariants<T, B>): { [K in N]: (slotVariants?: EvVariants<T, B>) => SerializedStyles[] };
   variants: () => Array<VariantKeys<T>>;
+  variantMap: () => { [K in keyof T]: Array<`${keyof T[K]}`> };
+  defaultVariants: () => EvVariants<T>;
   splitVariantProps: <P extends object>(props: P) => [Pick<P, keyof P & keyof T>, Omit<P, keyof T>];
 }
 ```

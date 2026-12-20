@@ -223,7 +223,70 @@ button.variants(); // ['size', 'color']
 
 #### 返回值
 
-(`Array<VariantKeys<T>>`)：维度名称。每次调用都返回同一个数组实例，请把它当作只读。
+(`Array<VariantKeys<T>>`)：维度名称。每次调用都返回一个新数组，修改它不会影响函数。
+
+### 列出 variant 的值 [#variantmap]
+
+按声明顺序返回每个维度声明的值。用它填写 Storybook 的 `argTypes`，就不必手动重复这些值。
+
+```typescript
+const button = ev({
+  variants: {
+    size: {
+      small: {},
+      large: {},
+    },
+    disabled: {
+      true: {},
+    },
+  },
+});
+
+button.variantMap(); // { size: ['small', 'large'], disabled: ['true'] }
+```
+
+```typescript
+const meta = {
+  argTypes: {
+    size: {
+      control: 'select',
+      options: button.variantMap().size,
+    },
+  },
+};
+```
+
+Boolean 和数字值以字符串形式列出，例如 `'true'` 和 `'1'`。通过 `extend` 继承的值排在前面，子函数新增的值排在后面。没有 `variants` 的 config 返回 `{}`。
+
+#### 返回值
+
+(`Record<axis, string[]>`)：每次调用都返回一个新对象，每个维度对应一个值数组。
+
+### 读取默认 variant [#defaultvariants]
+
+返回 `defaultVariants` 的值，并与通过 `extend` 继承的值合并。两边声明了同一个维度时，子函数的值优先。
+
+```typescript
+const button = ev({
+  variants: {
+    size: {
+      small: {},
+      large: {},
+    },
+  },
+  defaultVariants: {
+    size: 'small',
+  },
+});
+
+button.defaultVariants(); // { size: 'small' }
+```
+
+没有 `defaultVariants` 的 config 返回 `{}`。
+
+#### 返回值
+
+(`EvVariants<T>`)：每次调用都返回一个新对象。修改它不会改变默认值。
 
 ### 拆分 variant props [#splitvariantprops]
 

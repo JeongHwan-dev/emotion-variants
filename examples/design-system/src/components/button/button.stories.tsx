@@ -2,6 +2,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ComponentProps } from 'react';
 import { Button } from './button';
+import { buttonStyles } from './button.styles';
+
+const variantMap = buttonStyles.variantMap();
 
 const meta: Meta<typeof Button> = {
   title: 'Components/Button',
@@ -10,22 +13,22 @@ const meta: Meta<typeof Button> = {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['fill', 'outline', 'text'],
+      options: variantMap.variant,
       description: 'Button style variant',
     },
     display: {
       control: 'select',
-      options: ['inline', 'block', 'full'],
+      options: variantMap.display,
       description: 'Button display mode',
     },
     size: {
       control: 'select',
-      options: ['small', 'medium', 'large', 'xlarge'],
+      options: variantMap.size,
       description: 'Button size',
     },
     color: {
       control: 'select',
-      options: ['primary', 'danger', 'warning', 'dark'],
+      options: variantMap.color,
       description: 'Button color variant',
     },
     disabled: {
