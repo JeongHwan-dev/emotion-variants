@@ -10,13 +10,14 @@ pnpm test           # vp test run (Vitest)
 pnpm test:types     # tsc --noEmit (src + tests of each package)
 pnpm check          # vp check: Oxfmt + Oxlint (check:fix to write)
 pnpm knip           # unused files, exports, dependencies
+pnpm sherif         # consistent package.json across the workspace
 pnpm docs:dev       # build the library, then run the docs site
 pnpm changeset      # add a changeset for a published change
 ```
 
 ## Done criteria
 
-A change is done when `pnpm test:types`, `pnpm check`, `pnpm test`, and `pnpm knip` all pass.
+A change is done when `pnpm test:types`, `pnpm check`, `pnpm test`, `pnpm knip`, and `pnpm sherif` all pass.
 
 ## Architecture
 
