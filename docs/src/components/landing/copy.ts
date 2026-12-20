@@ -286,6 +286,9 @@ export const copy = {
     ctaLead: "Install the package and move one component's styles into `ev()`.",
     license: 'Released under the MIT License.',
     editOnGitHub: 'Edit this page on GitHub',
+    notFoundTitle: 'Page not found',
+    notFoundLead: 'The page may have moved or no longer exists.',
+    backHome: 'Back to home',
   },
   ko: {
     description:
@@ -364,6 +367,9 @@ export const copy = {
     ctaLead: '패키지를 설치하고 컴포넌트 하나의 스타일을 `ev()`로 옮겨 보세요.',
     license: 'MIT 라이선스에 따라 배포돼요.',
     editOnGitHub: 'GitHub에서 이 페이지 편집',
+    notFoundTitle: '페이지를 찾을 수 없어요',
+    notFoundLead: '페이지가 옮겨졌거나 더 이상 없어요.',
+    backHome: '홈으로 돌아가기',
   },
   ja: {
     description:
@@ -444,6 +450,9 @@ export const copy = {
       'パッケージをインストールして、コンポーネント 1 つのスタイルを `ev()` に移してみましょう。',
     license: 'MIT ライセンスのもとで公開されています。',
     editOnGitHub: 'GitHub でこのページを編集',
+    notFoundTitle: 'ページが見つかりません',
+    notFoundLead: 'ページが移動したか、削除された可能性があります。',
+    backHome: 'ホームに戻る',
   },
   zh: {
     description:
@@ -518,5 +527,8 @@ export const copy = {
     ctaLead: '安装依赖包，然后把一个组件的样式迁移到 `ev()` 中。',
     license: '基于 MIT 许可证发布。',
     editOnGitHub: '在 GitHub 上编辑此页',
+    notFoundTitle: '页面不存在',
+    notFoundLead: '该页面可能已被移动或删除。',
+    backHome: '返回首页',
   },
 } satisfies Record<Lang, unknown>;

@@ -9,6 +9,9 @@ const config = {
   reactStrictMode: true,
   // Every page becomes `<path>/index.html`, so `/ko` and `/ko/` both resolve on GitHub Pages.
   trailingSlash: true,
+  experimental: {
+    globalNotFound: true,
+  },
 };
 
 export default withMDX(config);
