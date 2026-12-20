@@ -15,6 +15,7 @@ import defaultMdxComponents, { createRelativeLink } from 'fumadocs-ui/mdx';
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import type { Metadata } from 'next';
 import { Geist, JetBrains_Mono } from 'next/font/google';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { i18n } from '@/lib/i18n';
@@ -23,9 +24,9 @@ import { markdownUrl } from '@/lib/markdown';
 import { alternateLanguages, GITHUB, home, SITE } from '@/lib/site';
 import { source } from '@/lib/source';
 import { version } from '../../../package.json';
-import { GithubIcon, NpmIcon } from './icons';
+import { BookIcon, GithubIcon, NpmIcon } from './icons';
 import { copy } from './landing/copy';
-import { Landing } from './landing/landing';
+import { Landing, primaryButton, secondaryButton } from './landing/landing';
 import { OpenMenu } from './open-menu';
 import { Preview } from './preview';
 import { EvPlayground } from './sandpack';
@@ -246,7 +247,7 @@ const WORD_BREAK: Partial<Record<Lang, string>> = {
   ja: '[word-break:auto-phrase]',
 };
 
-export function RootLayout({ lang, children }: { lang: Lang; children: ReactNode }) {
+export function Html({ lang, children }: { lang: Lang; children: ReactNode }) {
   return (
     <html
       lang={lang}
@@ -254,17 +255,29 @@ export function RootLayout({ lang, children }: { lang: Lang; children: ReactNode
       suppressHydrationWarning
     >
       {/* `keep-all` would leave Japanese and Chinese, written without spaces, no break points. */}
-      <body className={`flex min-h-screen flex-col ${WORD_BREAK[lang] ?? ''}`}>
-        <RootProvider
-          i18n={i18nUI.provider(lang)}
-          search={{
-            SearchDialog: StaticSearchDialog,
-          }}
-        >
-          {children}
-        </RootProvider>
-      </body>
+      <body className={`flex min-h-screen flex-col ${WORD_BREAK[lang] ?? ''}`}>{children}</body>
     </html>
+  );
+}
+
+export function SiteProvider({ lang, children }: { lang: Lang; children: ReactNode }) {
+  return (
+    <RootProvider
+      i18n={i18nUI.provider(lang)}
+      search={{
+        SearchDialog: StaticSearchDialog,
+      }}
+    >
+      {children}
+    </RootProvider>
+  );
+}
+
+export function RootLayout({ lang, children }: { lang: Lang; children: ReactNode }) {
+  return (
+    <Html lang={lang}>
+      <SiteProvider lang={lang}>{children}</SiteProvider>
+    </Html>
   );
 }
 
@@ -309,6 +322,42 @@ function baseOptions(lang: Lang): BaseLayoutProps {
       },
     ],
   };
+}
+
+export function NotFoundPage({ lang }: { lang: Lang }) {
+  const t = copy[lang];
+
+  return (
+    <HomeLayout {...baseOptions(lang)}>
+      <main className={`relative flex flex-1 overflow-hidden ${WORD_BREAK[lang] ?? ''}`}>
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_70%_at_50%_0%,var(--ev-glow),transparent)]"
+        />
+        <div className="relative mx-auto flex w-full max-w-xl flex-col items-center justify-center px-4 py-24 text-center">
+          <p className="font-mono text-7xl font-semibold tracking-tight text-fd-primary md:text-8xl">
+            404
+          </p>
+          <h1 className="mt-6 text-3xl font-semibold tracking-tight text-balance md:text-4xl">
+            {t.notFoundTitle}
+          </h1>
+          <p className="mt-4 text-lg text-fd-muted-foreground">{t.notFoundLead}</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link href={home(lang)} className={primaryButton}>
+              {t.backHome}
+            </Link>
+            <Link
+              href={`${lang === 'en' ? '' : `/${lang}`}/docs/introduction`}
+              className={secondaryButton}
+            >
+              <BookIcon className="size-4" />
+              {t.docs}
+            </Link>
+          </div>
+        </div>
+      </main>
+    </HomeLayout>
+  );
 }
 
 export function HomePage({ lang }: { lang: Lang }) {

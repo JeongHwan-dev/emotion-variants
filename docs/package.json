@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "next build && cp 404.html out/404.html && node scripts/check-links.mjs",
+    "build": "next build && node scripts/check-links.mjs",
     "preview": "pnpm dlx serve out",
     "check-links": "node scripts/check-links.mjs"
   },
