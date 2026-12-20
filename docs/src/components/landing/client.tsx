@@ -168,7 +168,10 @@ function useIndicator<K extends PropertyKey>(active: K) {
 
   useLayoutEffect(() => {
     const button = buttons.current.get(active);
-    if (!button?.parentElement) return;
+
+    if (!button?.parentElement) {
+      return;
+    }
 
     const measure = () =>
       setStyle({
@@ -176,19 +179,24 @@ function useIndicator<K extends PropertyKey>(active: K) {
         height: button.offsetHeight,
         translate: `${button.offsetLeft}px ${button.offsetTop}px`,
       });
+
     measure();
 
     // Wrapping or a layout switch moves the button without changing `active`.
     const observer = new ResizeObserver(measure);
     observer.observe(button.parentElement);
+
     return () => observer.disconnect();
   }, [active]);
 
   return {
     style,
     ref: (key: K) => (button: HTMLButtonElement | null) => {
-      if (button) buttons.current.set(key, button);
-      else buttons.current.delete(key);
+      if (button) {
+        buttons.current.set(key, button);
+      } else {
+        buttons.current.delete(key);
+      }
     },
   };
 }
@@ -304,6 +312,7 @@ export function Concepts({ items, readDocs }: { items: Concept[]; readDocs: stri
         )}
         {items.map((item, i) => {
           const Icon = CONCEPTS[i].icon;
+
           return (
             <button
               key={item.href}

@@ -101,12 +101,15 @@ function NotFound() {
   const pathname = useRouterState({
     select: (state) => state.location.pathname,
   });
+
   const navigate = useNavigate();
   const mounted = useMounted();
   const moved = movedTo(pathname);
 
   useEffect(() => {
-    if (!moved) return;
+    if (!moved) {
+      return;
+    }
 
     void navigate({
       href: `${moved}${location.hash}`,

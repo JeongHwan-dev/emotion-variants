@@ -11,9 +11,13 @@ import type {
 } from './types';
 
 type Plain = VariantConfig<Record<string, Record<string, CSSObject>>>;
+
 type Values = Record<string, VariantValue | undefined>;
+
 type Props = Record<string, VariantValue | Values | undefined>;
+
 type Condition = Record<string, VariantValue | ReadonlyArray<VariantValue> | undefined>;
+
 type SlotStyles = Record<string, SerializedStyles>;
 
 interface Config {
@@ -108,7 +112,9 @@ function define(
   const slotNames =
     (slots ?? parent.slotNames) &&
     unique([...(parent.slotNames ?? []), ...Object.keys(slots ?? {})]);
+
   const variantKeys = unique([...parent.variantKeys, ...Object.keys(variants)]);
+
   const defaultVariants = {
     ...parent.defaultVariants,
     ...ownDefaultVariants,
@@ -116,6 +122,7 @@ function define(
 
   const serialize = (styles: Record<string, CSSObject>): SlotStyles =>
     mapTable(styles, (style) => css(style));
+
   const bySlot = (style: CSSObject) =>
     slotNames
       ? (style as Record<string, CSSObject>)
@@ -193,6 +200,7 @@ function define(
           [key, own(slotProps, key) ?? own(props, key) ?? own(defaultVariants, key)] as const,
       )
       .filter((entry): entry is [string, VariantValue | Values] => entry[1] !== undefined);
+
     const resolved: Record<string, string> = Object.fromEntries(
       values
         .filter(([, value]) => typeof value !== 'object')
@@ -284,6 +292,7 @@ export function createClassName(css: (...styles: SerializedStyles[]) => string):
 
   const build = ({ layers, variantKeys }: Internals): EvClassNameMap<Plain> => {
     const base = classNameOf(layers.map((layer) => layer.base[ROOT]));
+
     const variants = Object.fromEntries(
       variantKeys.map((key) => [
         key,

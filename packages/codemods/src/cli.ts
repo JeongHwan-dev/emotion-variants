@@ -6,6 +6,7 @@ import { run } from 'jscodeshift/src/Runner.js';
 
 const EXTENSIONS = ['ts', 'tsx', 'js', 'jsx', 'mts', 'cts', 'mjs', 'cjs'];
 const TRANSFORMS_DIR = path.join(__dirname, 'transforms');
+
 const TRANSFORMS = readdirSync(TRANSFORMS_DIR)
   .filter((file) => file.endsWith('.cjs'))
   .map((file) => path.basename(file, '.cjs'));
@@ -47,7 +48,9 @@ const resolveHelpers = (helpers: string | undefined): string | undefined => {
   if (helpers === undefined) {
     return undefined;
   }
+
   const absolute = path.resolve(helpers);
+
   if (!/^\.{1,2}[\\/]/.test(helpers) && !path.isAbsolute(helpers)) {
     return existsSync(absolute)
       ? fail(
@@ -55,6 +58,7 @@ const resolveHelpers = (helpers: string | undefined): string | undefined => {
         )
       : helpers;
   }
+
   if (
     !['', ...EXTENSIONS.map((extension) => `.${extension}`)].some((suffix) =>
       existsSync(absolute + suffix),
@@ -64,6 +68,7 @@ const resolveHelpers = (helpers: string | undefined): string | undefined => {
       `[emotion-variants] ${helpers} does not exist. Create it with:\n\n${HELPERS_SNIPPET}\n`,
     );
   }
+
   return absolute;
 };
 
@@ -89,14 +94,19 @@ const main = async (): Promise<void> => {
       },
     },
   });
+
   const [name, ...paths] = positionals;
+
   if (values.help) {
     console.log(USAGE);
+
     return;
   }
+
   if (name === undefined || !TRANSFORMS.includes(name)) {
     fail(`[emotion-variants] Unknown transform: ${name ?? '(none)'}\n\n${USAGE}`);
   }
+
   if (paths.length === 0) {
     fail(`[emotion-variants] Pass at least one file or directory.\n\n${USAGE}`);
   }
@@ -110,7 +120,9 @@ const main = async (): Promise<void> => {
     ignorePattern: ['**/node_modules/**', '**/*.d.ts'],
     verbose: 0,
   });
+
   console.log(NOTES[name ?? ''] ?? '');
+
   if (result.error > 0) {
     process.exitCode = 1;
   }

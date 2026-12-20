@@ -8,9 +8,11 @@ export const Route = createFileRoute('/md/$')({
     handlers: {
       GET: async ({ params }) => {
         const url = `/md/${params._splat?.replace(/\/$/, '')}`;
+
         const page = i18n.languages
           .flatMap((lang) => source.getPages(lang))
           .find((p) => markdownUrl(p) === url);
+
         if (!page) {
           return new Response(null, {
             status: 404,

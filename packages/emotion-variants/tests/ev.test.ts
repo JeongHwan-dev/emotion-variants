@@ -27,41 +27,67 @@ describe('ev - Basic Features', () => {
       },
       variants: {
         size: {
-          small: { fontSize: '12px' },
-          large: { fontSize: '16px' },
+          small: {
+            fontSize: '12px',
+          },
+          large: {
+            fontSize: '16px',
+          },
         },
       },
     });
 
-    expect(stylesOf(button({ size: 'small' }))).toEqual(['padding:10px;', 'font-size:12px;']);
+    expect(
+      stylesOf(
+        button({
+          size: 'small',
+        }),
+      ),
+    ).toEqual(['padding:10px;', 'font-size:12px;']);
   });
 
   it('applies multiple variants in definition order', () => {
     const button = ev({
       variants: {
         size: {
-          small: { fontSize: '12px' },
-          large: { fontSize: '16px' },
+          small: {
+            fontSize: '12px',
+          },
+          large: {
+            fontSize: '16px',
+          },
         },
         color: {
-          primary: { background: 'blue' },
-          secondary: { background: 'gray' },
+          primary: {
+            background: 'blue',
+          },
+          secondary: {
+            background: 'gray',
+          },
         },
       },
     });
 
-    expect(stylesOf(button({ color: 'primary', size: 'large' }))).toEqual([
-      'font-size:16px;',
-      'background:blue;',
-    ]);
+    expect(
+      stylesOf(
+        button({
+          color: 'primary',
+          size: 'large',
+        }),
+      ),
+    ).toEqual(['font-size:16px;', 'background:blue;']);
   });
 
   it('applies default variants', () => {
     const button = ev({
       variants: {
         size: {
-          small: { fontSize: '12px' },
-          large: { fontSize: '16px' },
+          small: {
+            fontSize: '12px',
+          },
+          large: {
+            fontSize: '16px',
+          },
         },
       },
       defaultVariants: {
@@ -76,8 +102,12 @@ describe('ev - Basic Features', () => {
     const button = ev({
       variants: {
         size: {
-          small: { fontSize: '12px' },
-          large: { fontSize: '16px' },
+          small: {
+            fontSize: '12px',
+          },
+          large: {
+            fontSize: '16px',
+          },
         },
       },
       defaultVariants: {
@@ -85,15 +115,25 @@ describe('ev - Basic Features', () => {
       },
     });
 
-    expect(stylesOf(button({ size: 'large' }))).toEqual(['font-size:16px;']);
+    expect(
+      stylesOf(
+        button({
+          size: 'large',
+        }),
+      ),
+    ).toEqual(['font-size:16px;']);
   });
 
   it('falls back to default when the prop is undefined', () => {
     const button = ev({
       variants: {
         size: {
-          small: { fontSize: '12px' },
-          large: { fontSize: '16px' },
+          small: {
+            fontSize: '12px',
+          },
+          large: {
+            fontSize: '16px',
+          },
         },
       },
       defaultVariants: {
@@ -101,19 +141,33 @@ describe('ev - Basic Features', () => {
       },
     });
 
-    expect(stylesOf(button({ size: undefined }))).toEqual(stylesOf(button()));
+    expect(
+      stylesOf(
+        button({
+          size: undefined,
+        }),
+      ),
+    ).toEqual(stylesOf(button()));
   });
 
   it('does not replace false or 0 with the default', () => {
     const box = ev({
       variants: {
         outlined: {
-          true: { border: '1px solid' },
-          false: { border: 'none' },
+          true: {
+            border: '1px solid',
+          },
+          false: {
+            border: 'none',
+          },
         },
         level: {
-          0: { zIndex: 0 },
-          1: { zIndex: 1 },
+          0: {
+            zIndex: 0,
+          },
+          1: {
+            zIndex: 1,
+          },
         },
       },
       defaultVariants: {
@@ -122,7 +176,14 @@ describe('ev - Basic Features', () => {
       },
     });
 
-    expect(stylesOf(box({ outlined: false, level: 0 }))).toEqual(['border:none;', 'z-index:0;']);
+    expect(
+      stylesOf(
+        box({
+          outlined: false,
+          level: 0,
+        }),
+      ),
+    ).toEqual(['border:none;', 'z-index:0;']);
   });
 });
 
@@ -133,22 +194,40 @@ describe('ev - Compound Variants', () => {
     },
     variants: {
       size: {
-        small: { fontSize: '12px' },
-        large: { fontSize: '16px' },
+        small: {
+          fontSize: '12px',
+        },
+        large: {
+          fontSize: '16px',
+        },
       },
       color: {
-        primary: { background: 'blue' },
-        secondary: { background: 'gray' },
+        primary: {
+          background: 'blue',
+        },
+        secondary: {
+          background: 'gray',
+        },
       },
     },
     compoundVariants: [
       {
-        variants: { size: 'large', color: 'primary' },
-        style: { fontWeight: 'bold' },
+        variants: {
+          size: 'large',
+          color: 'primary',
+        },
+        style: {
+          fontWeight: 'bold',
+        },
       },
       {
-        variants: { size: 'small', color: 'secondary' },
-        style: { fontStyle: 'italic' },
+        variants: {
+          size: 'small',
+          color: 'secondary',
+        },
+        style: {
+          fontStyle: 'italic',
+        },
       },
     ],
     defaultVariants: {
@@ -157,31 +236,55 @@ describe('ev - Compound Variants', () => {
   });
 
   it('appends compound styles after base and variants when the condition matches', () => {
-    expect(stylesOf(button({ size: 'large', color: 'primary' }))).toEqual([
-      'padding:10px;',
-      'font-size:16px;',
-      'background:blue;',
-      'font-weight:bold;',
-    ]);
+    expect(
+      stylesOf(
+        button({
+          size: 'large',
+          color: 'primary',
+        }),
+      ),
+    ).toEqual(['padding:10px;', 'font-size:16px;', 'background:blue;', 'font-weight:bold;']);
   });
 
   it('does not apply compound variant when condition does not match', () => {
-    expect(stylesOf(button({ size: 'small', color: 'primary' }))).toEqual([
-      'padding:10px;',
-      'font-size:12px;',
-      'background:blue;',
-    ]);
+    expect(
+      stylesOf(
+        button({
+          size: 'small',
+          color: 'primary',
+        }),
+      ),
+    ).toEqual(['padding:10px;', 'font-size:12px;', 'background:blue;']);
   });
 
   it('applies only the matching compound variant', () => {
-    expect(stylesOf(button({ size: 'small', color: 'secondary' }))).toContain('font-style:italic;');
-    expect(stylesOf(button({ size: 'small', color: 'secondary' }))).not.toContain(
-      'font-weight:bold;',
-    );
+    expect(
+      stylesOf(
+        button({
+          size: 'small',
+          color: 'secondary',
+        }),
+      ),
+    ).toContain('font-style:italic;');
+
+    expect(
+      stylesOf(
+        button({
+          size: 'small',
+          color: 'secondary',
+        }),
+      ),
+    ).not.toContain('font-weight:bold;');
   });
 
   it('matches compound variants against default values', () => {
-    expect(stylesOf(button({ color: 'primary' }))).toContain('font-weight:bold;');
+    expect(
+      stylesOf(
+        button({
+          color: 'primary',
+        }),
+      ),
+    ).toContain('font-weight:bold;');
   });
 
   describe('array conditions', () => {
@@ -255,23 +358,82 @@ describe('ev - Compound Variants', () => {
     });
 
     it('matches when the variant has any value in the array', () => {
-      expect(stylesOf(box({ size: 'small', outlined: true }))).toContain('font-weight:bold;');
-      expect(stylesOf(box({ size: 'medium', outlined: true }))).toContain('font-weight:bold;');
+      expect(
+        stylesOf(
+          box({
+            size: 'small',
+            outlined: true,
+          }),
+        ),
+      ).toContain('font-weight:bold;');
+
+      expect(
+        stylesOf(
+          box({
+            size: 'medium',
+            outlined: true,
+          }),
+        ),
+      ).toContain('font-weight:bold;');
     });
 
     it('does not match a value outside the array or a failing sibling condition', () => {
-      expect(stylesOf(box({ size: 'large', outlined: true }))).not.toContain('font-weight:bold;');
-      expect(stylesOf(box({ size: 'small', outlined: false }))).not.toContain('font-weight:bold;');
-      expect(stylesOf(box({ outlined: true }))).not.toContain('font-weight:bold;');
+      expect(
+        stylesOf(
+          box({
+            size: 'large',
+            outlined: true,
+          }),
+        ),
+      ).not.toContain('font-weight:bold;');
+
+      expect(
+        stylesOf(
+          box({
+            size: 'small',
+            outlined: false,
+          }),
+        ),
+      ).not.toContain('font-weight:bold;');
+
+      expect(
+        stylesOf(
+          box({
+            outlined: true,
+          }),
+        ),
+      ).not.toContain('font-weight:bold;');
     });
 
     it('matches boolean and number values in arrays', () => {
-      expect(stylesOf(box({ outlined: false, level: 2 }))).toContain('font-style:italic;');
-      expect(stylesOf(box({ outlined: true, level: 3 }))).not.toContain('font-style:italic;');
+      expect(
+        stylesOf(
+          box({
+            outlined: false,
+            level: 2,
+          }),
+        ),
+      ).toContain('font-style:italic;');
+
+      expect(
+        stylesOf(
+          box({
+            outlined: true,
+            level: 3,
+          }),
+        ),
+      ).not.toContain('font-style:italic;');
     });
 
     it('never matches an empty array and always matches an empty condition', () => {
-      expect(stylesOf(box({ size: 'small' }))).not.toContain('color:red;');
+      expect(
+        stylesOf(
+          box({
+            size: 'small',
+          }),
+        ),
+      ).not.toContain('color:red;');
+
       expect(stylesOf(box())).toEqual(['margin:0;']);
     });
   });
@@ -303,7 +465,14 @@ describe('ev - Compound Variants', () => {
       ],
     });
 
-    expect(stylesOf(box({ size: 'small' }))).toContain('font-weight:bold;');
+    expect(
+      stylesOf(
+        box({
+          size: 'small',
+        }),
+      ),
+    ).toContain('font-weight:bold;');
+
     expect(stylesOf(box())).not.toContain('font-weight:bold;');
   });
 });
@@ -313,12 +482,20 @@ describe('ev - variants method', () => {
     const button = ev({
       variants: {
         size: {
-          small: { fontSize: '12px' },
-          large: { fontSize: '16px' },
+          small: {
+            fontSize: '12px',
+          },
+          large: {
+            fontSize: '16px',
+          },
         },
         color: {
-          primary: { background: 'blue' },
-          secondary: { background: 'gray' },
+          primary: {
+            background: 'blue',
+          },
+          secondary: {
+            background: 'gray',
+          },
         },
       },
     });
@@ -355,10 +532,15 @@ describe('ev - variants method', () => {
     button.variants().reverse();
 
     expect(button.variants()).toEqual(['size', 'color']);
-    expect(stylesOf(button({ size: 'small', color: 'primary' }))).toEqual([
-      'font-size:12px;',
-      'background:blue;',
-    ]);
+
+    expect(
+      stylesOf(
+        button({
+          size: 'small',
+          color: 'primary',
+        }),
+      ),
+    ).toEqual(['font-size:12px;', 'background:blue;']);
   });
 });
 
@@ -445,6 +627,7 @@ describe('ev - variantMap method', () => {
         },
       },
     });
+
     const iconButton = ev({
       extend: button,
       variants: {
@@ -468,6 +651,7 @@ describe('ev - variantMap method', () => {
       size: ['small', 'large', 'huge'],
       round: ['true'],
     });
+
     expect(button.variantMap()).toEqual({
       size: ['small', 'large'],
     });
@@ -603,6 +787,7 @@ describe('ev - defaultVariants method', () => {
         tone: 'neutral',
       },
     });
+
     const bigCard = ev({
       extend: card,
       defaultVariants: {
@@ -614,6 +799,7 @@ describe('ev - defaultVariants method', () => {
       size: 'large',
       tone: 'neutral',
     });
+
     expect(card.defaultVariants()).toEqual({
       size: 'small',
       tone: 'neutral',
@@ -642,6 +828,7 @@ describe('ev - defaultVariants method', () => {
     expect(button.defaultVariants()).toEqual({
       size: 'small',
     });
+
     expect(stylesOf(button())).toEqual(['font-size:12px;']);
   });
 });
@@ -683,6 +870,7 @@ describe('ev - splitVariantProps method', () => {
         onClick: undefined,
       },
     ]);
+
     expect(Object.keys(props)).toEqual(['size', 'disabled', 'id', 'onClick']);
   });
 
@@ -716,6 +904,7 @@ describe('ev - splitVariantProps method', () => {
         },
       },
     });
+
     const card = ev({
       slots: {
         root: {
@@ -748,6 +937,7 @@ describe('ev - splitVariantProps method', () => {
         title: 'Close',
       },
     ]);
+
     expect(
       card.splitVariantProps({
         size: 'large',
@@ -775,14 +965,22 @@ describe('ev - Edge Cases', () => {
     const button = ev({
       variants: {
         size: {
-          small: { fontSize: '12px' },
-          large: { fontSize: '16px' },
+          small: {
+            fontSize: '12px',
+          },
+          large: {
+            fontSize: '16px',
+          },
         },
       },
     });
 
-    // @ts-expect-error - Invalid value for testing
-    expect(button({ size: 'nonexistent' })).toEqual([]);
+    expect(
+      button({
+        // @ts-expect-error - Invalid value for testing
+        size: 'nonexistent',
+      }),
+    ).toEqual([]);
   });
 
   it('ignores values that only exist on Object.prototype', () => {
@@ -796,10 +994,19 @@ describe('ev - Edge Cases', () => {
       },
     });
 
-    // @ts-expect-error - Invalid value for testing
-    expect(button({ size: 'constructor' })).toEqual([]);
-    // @ts-expect-error - Invalid value for testing
-    expect(button({ size: 'toString' })).toEqual([]);
+    expect(
+      button({
+        // @ts-expect-error - Invalid value for testing
+        size: 'constructor',
+      }),
+    ).toEqual([]);
+
+    expect(
+      button({
+        // @ts-expect-error - Invalid value for testing
+        size: 'toString',
+      }),
+    ).toEqual([]);
   });
 
   it('supports an axis named like an Object.prototype member', () => {
@@ -836,38 +1043,67 @@ describe('ev - Edge Cases', () => {
     });
 
     expect(stylesOf(box())).toEqual(['color:red;']);
-    expect(stylesOf(box({ constructor: 'fancy', size: 'large' }))).toEqual([
-      'color:blue;',
-      'font-size:16px;',
-      'margin:0;',
-    ]);
+
+    expect(
+      stylesOf(
+        box({
+          constructor: 'fancy',
+          size: 'large',
+        }),
+      ),
+    ).toEqual(['color:blue;', 'font-size:16px;', 'margin:0;']);
   });
 
   it('ignores undefined variant values without defaults', () => {
     const button = ev({
       variants: {
         size: {
-          small: { fontSize: '12px' },
-          large: { fontSize: '16px' },
+          small: {
+            fontSize: '12px',
+          },
+          large: {
+            fontSize: '16px',
+          },
         },
       },
     });
 
-    expect(button({ size: undefined })).toEqual([]);
+    expect(
+      button({
+        size: undefined,
+      }),
+    ).toEqual([]);
   });
 
   it('supports boolean variant values', () => {
     const button = ev({
       variants: {
         outlined: {
-          true: { border: '1px solid' },
-          false: { border: 'none' },
+          true: {
+            border: '1px solid',
+          },
+          false: {
+            border: 'none',
+          },
         },
       },
     });
 
-    expect(stylesOf(button({ outlined: true }))).toEqual(['border:1px solid;']);
-    expect(stylesOf(button({ outlined: false }))).toEqual(['border:none;']);
+    expect(
+      stylesOf(
+        button({
+          outlined: true,
+        }),
+      ),
+    ).toEqual(['border:1px solid;']);
+
+    expect(
+      stylesOf(
+        button({
+          outlined: false,
+        }),
+      ),
+    ).toEqual(['border:none;']);
   });
 
   it('applies nothing for the boolean value an axis does not declare', () => {
@@ -891,8 +1127,22 @@ describe('ev - Edge Cases', () => {
       ],
     });
 
-    expect(stylesOf(button({ disabled: true }))).toEqual(['opacity:0.5;']);
-    expect(stylesOf(button({ disabled: false }))).toEqual(['cursor:pointer;']);
+    expect(
+      stylesOf(
+        button({
+          disabled: true,
+        }),
+      ),
+    ).toEqual(['opacity:0.5;']);
+
+    expect(
+      stylesOf(
+        button({
+          disabled: false,
+        }),
+      ),
+    ).toEqual(['cursor:pointer;']);
+
     expect(button()).toEqual([]);
   });
 
@@ -900,25 +1150,42 @@ describe('ev - Edge Cases', () => {
     const box = ev({
       variants: {
         level: {
-          1: { zIndex: 1 },
-          2: { zIndex: 2 },
-          3: { zIndex: 3 },
+          1: {
+            zIndex: 1,
+          },
+          2: {
+            zIndex: 2,
+          },
+          3: {
+            zIndex: 3,
+          },
         },
       },
     });
 
-    expect(stylesOf(box({ level: 2 }))).toEqual(['z-index:2;']);
+    expect(
+      stylesOf(
+        box({
+          level: 2,
+        }),
+      ),
+    ).toEqual(['z-index:2;']);
   });
 });
 
 describe('ev - classNameMap', () => {
   it('does not inject styles until classNameMap() is called', () => {
     const before = Object.keys(cache.inserted).length;
+
     const box = ev({
-      base: { padding: '99px' },
+      base: {
+        padding: '99px',
+      },
       variants: {
         tone: {
-          loud: { fontWeight: 900 },
+          loud: {
+            fontWeight: 900,
+          },
         },
       },
     });
@@ -937,8 +1204,12 @@ describe('ev - classNameMap', () => {
       },
       variants: {
         size: {
-          small: { fontSize: '12px' },
-          large: { fontSize: '16px' },
+          small: {
+            fontSize: '12px',
+          },
+          large: {
+            fontSize: '16px',
+          },
         },
       },
     });
@@ -953,11 +1224,17 @@ describe('ev - classNameMap', () => {
     const box = ev({
       variants: {
         outlined: {
-          true: { border: '1px solid' },
-          false: { border: 'none' },
+          true: {
+            border: '1px solid',
+          },
+          false: {
+            border: 'none',
+          },
         },
         level: {
-          1: { zIndex: 1 },
+          1: {
+            zIndex: 1,
+          },
         },
       },
     });
@@ -971,7 +1248,9 @@ describe('ev - classNameMap', () => {
     const box = ev({
       variants: {
         size: {
-          small: { fontSize: '12px' },
+          small: {
+            fontSize: '12px',
+          },
         },
       },
     });
@@ -981,16 +1260,23 @@ describe('ev - classNameMap', () => {
 
   it('injects base first, then variants in the order the axes were declared', () => {
     const box = ev({
-      base: { color: 'rgb(1, 1, 1)' },
+      base: {
+        color: 'rgb(1, 1, 1)',
+      },
       variants: {
         tone: {
-          loud: { color: 'rgb(2, 2, 2)' },
+          loud: {
+            color: 'rgb(2, 2, 2)',
+          },
         },
         size: {
-          large: { color: 'rgb(3, 3, 3)' },
+          large: {
+            color: 'rgb(3, 3, 3)',
+          },
         },
       },
     });
+
     const names = classNameMap(box);
     const inserted = Object.keys(cache.inserted);
     const indexOf = (name: string) => inserted.indexOf(name.replace('css-', ''));
@@ -1001,16 +1287,23 @@ describe('ev - classNameMap', () => {
 
   it('gives entries with identical styles one class, injected at its first position', () => {
     const box = ev({
-      base: { color: 'rgb(4, 4, 4)' },
+      base: {
+        color: 'rgb(4, 4, 4)',
+      },
       variants: {
         first: {
-          on: { color: 'rgb(5, 5, 5)' },
+          on: {
+            color: 'rgb(5, 5, 5)',
+          },
         },
         second: {
-          on: { color: 'rgb(4, 4, 4)' },
+          on: {
+            color: 'rgb(4, 4, 4)',
+          },
         },
       },
     });
+
     const names = classNameMap(box);
     const inserted = Object.keys(cache.inserted);
     const indexOf = (name: string) => inserted.indexOf(name.replace('css-', ''));
@@ -1020,7 +1313,11 @@ describe('ev - classNameMap', () => {
   });
 
   it('returns the same object on repeated calls', () => {
-    const box = ev({ base: { margin: 0 } });
+    const box = ev({
+      base: {
+        margin: 0,
+      },
+    });
 
     expect(classNameMap(box)).toBe(classNameMap(box));
   });
@@ -1031,10 +1328,15 @@ describe('createClassName', () => {
     const emotion = createEmotion({
       key: 'custom',
     });
+
     const custom = createClassName(emotion.css);
+
     const box = ev({
-      base: { padding: '77px' },
+      base: {
+        padding: '77px',
+      },
     });
+
     const name = custom.className(box);
 
     expect(name).toMatch(/^custom-/);
@@ -1055,17 +1357,28 @@ describe('ev - className', () => {
     },
     variants: {
       size: {
-        small: { fontSize: '12px' },
-        large: { fontSize: '16px' },
+        small: {
+          fontSize: '12px',
+        },
+        large: {
+          fontSize: '16px',
+        },
       },
       color: {
-        primary: { background: 'blue' },
+        primary: {
+          background: 'blue',
+        },
       },
     },
     compoundVariants: [
       {
-        variants: { size: 'large', color: 'primary' },
-        style: { fontWeight: 'bold' },
+        variants: {
+          size: 'large',
+          color: 'primary',
+        },
+        style: {
+          fontWeight: 'bold',
+        },
       },
     ],
     defaultVariants: {
@@ -1074,7 +1387,10 @@ describe('ev - className', () => {
   });
 
   it('returns one class name covering base, variants and compound variants', () => {
-    const name = className(button, { size: 'large', color: 'primary' });
+    const name = className(button, {
+      size: 'large',
+      color: 'primary',
+    });
 
     expect(name).toMatch(/^css-/);
     expect(cache.registered[name]).toContain('padding:10px;');
@@ -1103,7 +1419,12 @@ describe('ev - className', () => {
 
     expect(className(ev({}))).toBe('');
     expect(className(text)).toBe('');
-    expect(className(text, { tone: 'danger' })).toMatch(/^css-/);
+
+    expect(
+      className(text, {
+        tone: 'danger',
+      }),
+    ).toMatch(/^css-/);
   });
 });
 
@@ -1204,6 +1525,7 @@ describe('ev - Slots', () => {
       'text-transform:uppercase;',
       'margin:0;',
     ]);
+
     expect(stylesOf(root())).toEqual(['padding:8px;', 'padding:16px;', 'margin:0;', 'gap:8px;']);
   });
 
@@ -1213,6 +1535,7 @@ describe('ev - Slots', () => {
     });
 
     expect(stylesOf(title())).toContain('font-size:20px;');
+
     expect(
       stylesOf(
         title({
@@ -1220,6 +1543,7 @@ describe('ev - Slots', () => {
         }),
       ),
     ).toContain('font-size:12px;');
+
     expect(
       stylesOf(
         title({
@@ -1235,6 +1559,7 @@ describe('ev - Slots', () => {
     });
 
     expect(stylesOf(title())).not.toContain('text-transform:uppercase;');
+
     expect(
       stylesOf(
         title({
@@ -1242,6 +1567,7 @@ describe('ev - Slots', () => {
         }),
       ),
     ).toContain('text-transform:uppercase;');
+
     expect(
       stylesOf(
         footer({
@@ -1316,6 +1642,7 @@ describe('ev - extend', () => {
       tone: 'neutral',
     },
   });
+
   const iconButton = ev({
     extend: button,
     base: {
@@ -1364,6 +1691,7 @@ describe('ev - extend', () => {
 
   it('keeps inherited values and adds new values and axes after the inherited ones', () => {
     expect(iconButton.variants()).toEqual(['size', 'tone', 'round']);
+
     expect(
       stylesOf(
         iconButton({
@@ -1371,6 +1699,7 @@ describe('ev - extend', () => {
         }),
       ),
     ).toEqual(['padding:8px;', 'display:inline-flex;', 'font-size:12px;', 'color:gray;']);
+
     expect(
       stylesOf(
         iconButton({
@@ -1440,13 +1769,17 @@ describe('ev - extend', () => {
     expect(cache.registered[className(iconButton)]).toContain('width:48px;');
     expect(cache.registered[classNameMap(iconButton).base]).toContain('padding:8px;');
     expect(cache.registered[classNameMap(iconButton).base]).toContain('display:inline-flex;');
+
     expect(cache.registered[classNameMap(iconButton).variants.size.large]).toContain(
       'font-size:16px;',
     );
+
     expect(cache.registered[classNameMap(iconButton).variants.size.large]).toContain('width:48px;');
+
     expect(classNameMap(iconButton).variants.size.small).toBe(
       classNameMap(button).variants.size.small,
     );
+
     expect(Object.keys(classNameMap(iconButton).variants.size)).toEqual(['small', 'large', 'huge']);
   });
 
@@ -1493,6 +1826,7 @@ describe('ev - extend', () => {
           },
         },
       });
+
       const { root, title, footer } = mediaCard({
         size: 'large',
       });
@@ -1516,6 +1850,7 @@ describe('ev - extend', () => {
           },
         },
       });
+
       const { title } = toneCard({
         tone: 'danger',
       });
@@ -1555,6 +1890,7 @@ describe('createEv - responsive variants', () => {
       lg: '@media (min-width: 1024px)',
     },
   });
+
   const button = responsive({
     base: {
       padding: '8px',
@@ -1645,6 +1981,7 @@ describe('createEv - responsive variants', () => {
         md: 'large',
       },
     });
+
     const second = button({
       size: {
         md: 'large',
@@ -1701,8 +2038,10 @@ describe('createEv - responsive variants', () => {
       },
       tone: 'danger',
     });
+
     const rules = Array.from(document.querySelectorAll('style')).map((style) => style.textContent);
     const plain = rules.findIndex((rule) => rule?.startsWith(`.${name}{`));
+
     const media = rules.findIndex((rule) =>
       rule?.startsWith(`@media (min-width: 768px){.${name}{`),
     );
@@ -1722,6 +2061,7 @@ describe('createEv - responsive variants', () => {
         },
       },
     });
+
     const iconButton = responsive({
       extend: base,
       variants: {
@@ -1772,6 +2112,7 @@ describe('createEv - responsive variants', () => {
         },
       },
     });
+
     const { root, title } = card({
       size: {
         initial: 'small',
@@ -1783,11 +2124,13 @@ describe('createEv - responsive variants', () => {
       'padding:8px;',
       '@media (min-width: 768px){padding:16px;;;}',
     ]);
+
     expect(stylesOf(title())).toEqual([
       'font-weight:bold;',
       'font-size:12px;',
       '@media (min-width: 768px){font-size:20px;;;}',
     ]);
+
     expect(
       stylesOf(
         title({

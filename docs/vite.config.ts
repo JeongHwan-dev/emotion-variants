@@ -9,6 +9,7 @@ const docs = globSync('*/*.mdx', {
   cwd: join(import.meta.dirname, 'content/docs'),
 }).map((file) => {
   const [lang, name] = file.replace(/\.mdx$/, '').split('/');
+
   return `${lang === 'en' ? '' : `/${lang}`}/docs/${name}`;
 });
 

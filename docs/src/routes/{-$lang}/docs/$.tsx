@@ -32,7 +32,10 @@ const getPage = createServerFn({
   .middleware([staticFunctionMiddleware])
   .handler(({ data: { lang, slugs } }): DocsPageData => {
     const page = source.getPage(slugs, lang);
-    if (!page) throw notFound();
+
+    if (!page) {
+      throw notFound();
+    }
 
     return {
       path: page.path,
@@ -49,7 +52,10 @@ export const Route = createFileRoute('/{-$lang}/docs/$')({
     const lang = (params.lang ?? 'en') as Lang;
     const slugs = params._splat?.split('/').filter(Boolean) ?? [];
     const doc = docsClient.getPage(`${lang}/${slugs.join('/')}.mdx`);
-    if (!doc) throw notFound();
+
+    if (!doc) {
+      throw notFound();
+    }
 
     const page = await getPage({
       data: {
@@ -57,6 +63,7 @@ export const Route = createFileRoute('/{-$lang}/docs/$')({
         slugs,
       },
     });
+
     await doc.preload();
 
     return page;
@@ -86,7 +93,10 @@ function DocLink({ href, ...props }: ComponentProps<'a'>) {
 
 function DocsPageView({ lang, page }: { lang: Lang; page: DocsPageData }) {
   const doc = docsClient.getPage(page.path);
-  if (!doc) throw new Error(`[docs] No compiled page for ${page.path}.`);
+
+  if (!doc) {
+    throw new Error(`[docs] No compiled page for ${page.path}.`);
+  }
 
   const { toc } = use(doc.load());
   const MDX = doc.body;

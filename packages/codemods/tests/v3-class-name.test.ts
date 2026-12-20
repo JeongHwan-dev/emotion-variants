@@ -13,6 +13,7 @@ interface Case {
 
 const run = ({ path = 'src/Button.tsx', helpers = '@/class-name', input }: Case) => {
   const reports: string[] = [];
+
   const output = transform(
     {
       path,
@@ -28,6 +29,7 @@ const run = ({ path = 'src/Button.tsx', helpers = '@/class-name', input }: Case)
       helpers,
     },
   );
+
   return {
     output,
     reports,
@@ -470,6 +472,7 @@ describe('v3-class-name', () => {
 
   it('changes nothing when run on its own output', () => {
     const first = run(cases[0]!).output!;
+
     expect(
       run({
         name: 'again',
