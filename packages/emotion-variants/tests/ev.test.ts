@@ -1,6 +1,6 @@
 import { cache, css } from '@emotion/css';
 import createEmotion from '@emotion/css/create-instance';
-import type { SerializedStyles } from '@emotion/react';
+import type { CSSObject, SerializedStyles } from '@emotion/react';
 import { describe, expect, it } from 'vite-plus/test';
 import { createClassName, createEv, ev } from '../src/ev';
 
@@ -1312,6 +1312,43 @@ describe('ev - classNameMap', () => {
     expect(indexOf(names.base)).toBeLessThan(indexOf(names.variants.first.on));
   });
 
+  it('leaves compound variants out of the map', () => {
+    const box = ev({
+      base: {
+        padding: '1px',
+      },
+      variants: {
+        size: {
+          large: {
+            fontSize: '16px',
+          },
+        },
+        tone: {
+          danger: {
+            color: 'red',
+          },
+        },
+      },
+      compoundVariants: [
+        {
+          variants: {
+            size: 'large',
+            tone: 'danger',
+          },
+          style: {
+            fontWeight: 'bold',
+          },
+        },
+      ],
+    });
+
+    const { base, variants } = classNameMap(box);
+
+    expect(
+      [base, variants.size.large, variants.tone.danger].map((name) => cache.registered[name]),
+    ).toEqual(['padding:1px;', 'font-size:16px;', 'color:red;']);
+  });
+
   it('returns the same object on repeated calls', () => {
     const box = ev({
       base: {
@@ -1587,6 +1624,16 @@ describe('ev - Slots', () => {
     });
 
     expect(stylesOf(box().constructor())).toEqual(['color:red;']);
+  });
+
+  it('keeps a slots record that is empty at runtime as a slot function', () => {
+    const slots: Record<string, CSSObject> = {};
+
+    expect(
+      ev({
+        slots,
+      })(),
+    ).toEqual({});
   });
 
   it('exposes variants() and a className per slot, but rejects classNameMap()', () => {
@@ -2002,6 +2049,95 @@ describe('createEv - responsive variants', () => {
         }),
       ),
     ).toEqual(['padding:8px;', 'font-size:16px;', 'color:gray;']);
+  });
+
+  it('skips a breakpoint value the axis does not declare', () => {
+    expect(
+      stylesOf(
+        button({
+          size: {
+            md: 'huge',
+          } as never,
+        }),
+      ),
+    ).toEqual(['padding:8px;', 'font-size:12px;', 'color:gray;']);
+  });
+
+  it('skips a breakpoint whose query is undefined', () => {
+    const { ev: partial } = createEv({
+      breakpoints: {
+        md: undefined as never,
+        lg: '@media (min-width: 1024px)',
+      },
+    });
+
+    const box = partial({
+      variants: {
+        size: {
+          large: {
+            fontSize: '16px',
+          },
+        },
+      },
+    });
+
+    expect(
+      stylesOf(
+        box({
+          size: {
+            md: 'large',
+            lg: 'large',
+          },
+        }),
+      ),
+    ).toEqual(['@media (min-width: 1024px){font-size:16px;;;}']);
+  });
+
+  it('keeps a false or 0 initial over the default and matches boolean and number breakpoint values', () => {
+    const toggle = responsive({
+      variants: {
+        active: {
+          true: {
+            color: 'red',
+          },
+          false: {
+            color: 'gray',
+          },
+        },
+        level: {
+          0: {
+            zIndex: 0,
+          },
+          1: {
+            zIndex: 1,
+          },
+        },
+      },
+      defaultVariants: {
+        active: true,
+        level: 1,
+      },
+    });
+
+    expect(
+      stylesOf(
+        toggle({
+          active: {
+            initial: false,
+            md: true,
+          },
+          level: {
+            initial: 0,
+            lg: 1,
+          },
+        }),
+      ),
+    ).toEqual([
+      'color:gray;',
+      '@media (min-width: 768px){color:red;;;}',
+      'z-index:0;',
+      '@media (min-width: 1024px){z-index:1;;;}',
+    ]);
   });
 
   it('does not match compounds on an axis given a responsive value', () => {
