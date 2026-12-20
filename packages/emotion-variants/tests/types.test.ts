@@ -1,6 +1,6 @@
 import { css } from '@emotion/css';
 import createEmotion from '@emotion/css/create-instance';
-import type { SerializedStyles } from '@emotion/react';
+import type { CSSObject, SerializedStyles } from '@emotion/react';
 import { describe, expect, expectTypeOf, it } from 'vite-plus/test';
 import { createClassName, createEv, ev } from '../src/ev';
 import type { EvFunction, RequiredVariantProps, VariantProps } from '../src/types';
@@ -890,6 +890,16 @@ describe('ev - Type Tests', () => {
         },
       ],
     });
+  });
+
+  it('types a slots record that may be empty as a slot function', () => {
+    const slots: Record<string, CSSObject> = {};
+
+    expectTypeOf(
+      ev({
+        slots,
+      })().root,
+    ).returns.toEqualTypeOf<SerializedStyles[]>();
   });
 
   it('slots and base are mutually exclusive', () => {
