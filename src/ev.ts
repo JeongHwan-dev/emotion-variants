@@ -71,6 +71,9 @@ const table = <V>(entries: Array<readonly [string, V]>): Record<string, V> =>
 const mapTable = <T, V>(source: Record<string, T>, transform: (value: T) => V): Record<string, V> =>
   table(Object.entries(source).map(([key, value]) => [key, transform(value)] as const));
 
+const valuesOf = (layers: Internals['layers'], key: string): string[] =>
+  unique(layers.flatMap((layer) => Object.keys(layer.variants[key] ?? {})));
+
 const toCondition = (condition: Condition = {}): Record<string, string[]> =>
   Object.fromEntries(
     Object.entries(condition)
@@ -228,6 +231,15 @@ function define(
     ];
   }) as EvFunction<Plain>['splitVariantProps'];
 
+  const methods = {
+    variants: () => [...variantKeys],
+    variantMap: () => Object.fromEntries(variantKeys.map((key) => [key, valuesOf(layers, key)])),
+    defaultVariants: (() => ({
+      ...defaultVariants,
+    })) as EvFunction<Plain>['defaultVariants'],
+    splitVariantProps,
+  };
+
   if (slotNames) {
     return register(
       Object.assign(
@@ -235,20 +247,12 @@ function define(
           Object.fromEntries(
             slotNames.map((slot) => [slot, (slotProps?: Props) => resolve(slot, props, slotProps)]),
           ),
-        {
-          variants: () => [...variantKeys],
-          splitVariantProps,
-        },
+        methods,
       ),
     );
   }
 
-  return register(
-    Object.assign((props: Props = {}) => resolve(ROOT, props), {
-      variants: () => [...variantKeys],
-      splitVariantProps,
-    }),
-  );
+  return register(Object.assign((props: Props = {}) => resolve(ROOT, props), methods));
 }
 
 /**
@@ -284,7 +288,7 @@ export function createClassName(css: (...styles: SerializedStyles[]) => string):
       variantKeys.map((key) => [
         key,
         Object.fromEntries(
-          unique(layers.flatMap((layer) => Object.keys(layer.variants[key] ?? {}))).map((value) => [
+          valuesOf(layers, key).map((value) => [
             value,
             classNameOf(layers.map((layer) => layer.variants[key]?.[value]?.[ROOT])),
           ]),

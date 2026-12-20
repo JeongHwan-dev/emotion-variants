@@ -362,6 +362,290 @@ describe('ev - variants method', () => {
   });
 });
 
+describe('ev - variantMap method', () => {
+  it('returns the declared values of each variant', () => {
+    const button = ev({
+      variants: {
+        size: {
+          small: {
+            fontSize: '12px',
+          },
+          large: {
+            fontSize: '16px',
+          },
+        },
+        color: {
+          primary: {
+            background: 'blue',
+          },
+        },
+      },
+    });
+
+    expect(button.variantMap()).toEqual({
+      size: ['small', 'large'],
+      color: ['primary'],
+    });
+  });
+
+  it('lists boolean and number values as strings', () => {
+    const button = ev({
+      variants: {
+        disabled: {
+          true: {
+            opacity: 0.5,
+          },
+          false: {
+            opacity: 1,
+          },
+        },
+        loading: {
+          true: {
+            cursor: 'wait',
+          },
+        },
+        level: {
+          1: {
+            zIndex: 1,
+          },
+          2: {
+            zIndex: 2,
+          },
+        },
+      },
+    });
+
+    expect(button.variantMap()).toEqual({
+      disabled: ['true', 'false'],
+      loading: ['true'],
+      level: ['1', '2'],
+    });
+  });
+
+  it('returns an empty object when no variants', () => {
+    const button = ev({
+      base: {
+        padding: '10px',
+      },
+    });
+
+    expect(button.variantMap()).toEqual({});
+  });
+
+  it('merges the values of an extended config, parent values first', () => {
+    const button = ev({
+      variants: {
+        size: {
+          small: {
+            fontSize: '12px',
+          },
+          large: {
+            fontSize: '16px',
+          },
+        },
+      },
+    });
+    const iconButton = ev({
+      extend: button,
+      variants: {
+        size: {
+          huge: {
+            fontSize: '20px',
+          },
+          small: {
+            padding: '4px',
+          },
+        },
+        round: {
+          true: {
+            borderRadius: '50%',
+          },
+        },
+      },
+    });
+
+    expect(iconButton.variantMap()).toEqual({
+      size: ['small', 'large', 'huge'],
+      round: ['true'],
+    });
+    expect(button.variantMap()).toEqual({
+      size: ['small', 'large'],
+    });
+  });
+
+  it('returns the values of a config with slots', () => {
+    const card = ev({
+      slots: {
+        root: {
+          padding: 16,
+        },
+        title: {
+          fontWeight: 'bold',
+        },
+      },
+      variants: {
+        size: {
+          small: {
+            root: {
+              padding: 8,
+            },
+          },
+          large: {
+            title: {
+              fontSize: 20,
+            },
+          },
+        },
+      },
+    });
+
+    expect(card.variantMap()).toEqual({
+      size: ['small', 'large'],
+    });
+  });
+
+  it('returns a copy that is safe to change', () => {
+    const button = ev({
+      variants: {
+        size: {
+          small: {
+            fontSize: '12px',
+          },
+          large: {
+            fontSize: '16px',
+          },
+        },
+      },
+    });
+
+    button.variantMap().size.reverse();
+
+    expect(button.variantMap()).toEqual({
+      size: ['small', 'large'],
+    });
+  });
+});
+
+describe('ev - defaultVariants method', () => {
+  it('returns the default variant values', () => {
+    const button = ev({
+      variants: {
+        size: {
+          small: {
+            fontSize: '12px',
+          },
+          large: {
+            fontSize: '16px',
+          },
+        },
+        disabled: {
+          true: {
+            opacity: 0.5,
+          },
+        },
+      },
+      defaultVariants: {
+        size: 'small',
+        disabled: false,
+      },
+    });
+
+    expect(button.defaultVariants()).toEqual({
+      size: 'small',
+      disabled: false,
+    });
+  });
+
+  it('returns an empty object when no default variants', () => {
+    const button = ev({
+      variants: {
+        size: {
+          small: {
+            fontSize: '12px',
+          },
+        },
+      },
+    });
+
+    expect(button.defaultVariants()).toEqual({});
+  });
+
+  it('merges the defaults of an extended config, child values winning', () => {
+    const card = ev({
+      slots: {
+        root: {
+          padding: 16,
+        },
+      },
+      variants: {
+        size: {
+          small: {
+            root: {
+              padding: 8,
+            },
+          },
+          large: {
+            root: {
+              padding: 24,
+            },
+          },
+        },
+        tone: {
+          neutral: {
+            root: {
+              color: 'gray',
+            },
+          },
+        },
+      },
+      defaultVariants: {
+        size: 'small',
+        tone: 'neutral',
+      },
+    });
+    const bigCard = ev({
+      extend: card,
+      defaultVariants: {
+        size: 'large',
+      },
+    });
+
+    expect(bigCard.defaultVariants()).toEqual({
+      size: 'large',
+      tone: 'neutral',
+    });
+    expect(card.defaultVariants()).toEqual({
+      size: 'small',
+      tone: 'neutral',
+    });
+  });
+
+  it('returns a copy that is safe to change', () => {
+    const button = ev({
+      variants: {
+        size: {
+          small: {
+            fontSize: '12px',
+          },
+          large: {
+            fontSize: '16px',
+          },
+        },
+      },
+      defaultVariants: {
+        size: 'small',
+      },
+    });
+
+    button.defaultVariants().size = 'large';
+
+    expect(button.defaultVariants()).toEqual({
+      size: 'small',
+    });
+    expect(stylesOf(button())).toEqual(['font-size:12px;']);
+  });
+});
+
 describe('ev - splitVariantProps method', () => {
   const button = ev({
     variants: {

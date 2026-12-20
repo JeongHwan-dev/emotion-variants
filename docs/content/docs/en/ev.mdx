@@ -225,6 +225,69 @@ A config without `variants` returns `[]`.
 
 (`Array<VariantKeys<T>>`): The axis names. The same array instance is returned on every call, so treat it as read-only.
 
+### Listing variant values [#variantmap]
+
+Returns the values declared for each axis, in the order they were declared. Use it to fill in Storybook `argTypes` without repeating the values by hand.
+
+```typescript
+const button = ev({
+  variants: {
+    size: {
+      small: {},
+      large: {},
+    },
+    disabled: {
+      true: {},
+    },
+  },
+});
+
+button.variantMap(); // { size: ['small', 'large'], disabled: ['true'] }
+```
+
+```typescript
+const meta = {
+  argTypes: {
+    size: {
+      control: 'select',
+      options: button.variantMap().size,
+    },
+  },
+};
+```
+
+Boolean and number values are listed in their string form, `'true'` and `'1'`. Values inherited through `extend` come first, followed by the ones the child adds. A config without `variants` returns `{}`.
+
+#### Returns
+
+(`Record<axis, string[]>`): A new object on every call, with one array of values per axis.
+
+### Reading default variants [#defaultvariants]
+
+Returns the values from `defaultVariants`, merged with the ones inherited through `extend`. The child's value wins on an axis both declare.
+
+```typescript
+const button = ev({
+  variants: {
+    size: {
+      small: {},
+      large: {},
+    },
+  },
+  defaultVariants: {
+    size: 'small',
+  },
+});
+
+button.defaultVariants(); // { size: 'small' }
+```
+
+A config without `defaultVariants` returns `{}`.
+
+#### Returns
+
+(`EvVariants<T>`): A new object on every call. Changing it does not change the defaults.
+
 ### Splitting variant props [#splitvariantprops]
 
 Splits a props object into the variant props and everything else. Use it in a component so the variant props reach the style function and the rest reach the element.

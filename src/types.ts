@@ -252,6 +252,13 @@ export type EvClassNameMap<T extends VariantConfig<Record<string, Record<string,
 };
 
 /**
+ * The declared values of each variant, in their string form.
+ */
+type VariantMap<T extends VariantConfig<Record<string, Record<string, CSSObject>>>> = {
+  [K in VariantKeys<T>]: Array<keyof EvClassNameMap<T>['variants'][K]>;
+};
+
+/**
  * The declared variant keys, or `never` for a config without variants.
  */
 type DeclaredKeys<T> = string extends keyof T ? never : keyof T;
@@ -290,6 +297,21 @@ export interface EvFunction<
    * @returns Array of variant key names
    */
   variants: () => Array<VariantKeys<T>>;
+
+  /**
+   * Returns the declared values of each variant, including the ones inherited through
+   * `extend`. Boolean and number values are listed in their string form.
+   *
+   * @returns Arrays of variant values keyed by variant name
+   */
+  variantMap: () => VariantMap<T>;
+
+  /**
+   * Returns the default variant values, including the ones inherited through `extend`.
+   *
+   * @returns Default values keyed by variant name
+   */
+  defaultVariants: () => EvVariants<T>;
 
   /**
    * Splits props into the variant props and the rest, without changing the input.
@@ -331,6 +353,21 @@ export interface EvSlotsFunction<
    * @returns Array of variant key names
    */
   variants: () => Array<VariantKeys<T>>;
+
+  /**
+   * Returns the declared values of each variant, including the ones inherited through
+   * `extend`. Boolean and number values are listed in their string form.
+   *
+   * @returns Arrays of variant values keyed by variant name
+   */
+  variantMap: () => VariantMap<T>;
+
+  /**
+   * Returns the default variant values, including the ones inherited through `extend`.
+   *
+   * @returns Default values keyed by variant name
+   */
+  defaultVariants: () => EvVariants<T>;
 
   /**
    * Splits props into the variant props and the rest, without changing the input.

@@ -58,12 +58,14 @@ const config: EvConfig<{ size: { small: { fontSize: number } } }> = {
 
 ### EvFunction
 
-[`ev()`](./ev.mdx) 返回值的类型：可调用，并带有 `variants()` 和 `splitVariantProps()`。
+[`ev()`](./ev.mdx) 返回值的类型：可调用，并带有 `variants()`、`variantMap()`、`defaultVariants()` 和 `splitVariantProps()`。
 
 ```typescript
 interface EvFunction<T, B extends string = never> {
   (variants?: EvVariants<T, B>): SerializedStyles[];
   variants: () => Array<VariantKeys<T>>;
+  variantMap: () => { [K in keyof T]: Array<`${keyof T[K]}`> };
+  defaultVariants: () => EvVariants<T>;
   splitVariantProps: <P extends object>(props: P) => [Pick<P, keyof P & keyof T>, Omit<P, keyof T>];
 }
 ```
@@ -78,6 +80,8 @@ interface EvFunction<T, B extends string = never> {
 interface EvSlotsFunction<N extends string, T, B extends string = never> {
   (variants?: EvVariants<T, B>): { [K in N]: (slotVariants?: EvVariants<T, B>) => SerializedStyles[] };
   variants: () => Array<VariantKeys<T>>;
+  variantMap: () => { [K in keyof T]: Array<`${keyof T[K]}`> };
+  defaultVariants: () => EvVariants<T>;
   splitVariantProps: <P extends object>(props: P) => [Pick<P, keyof P & keyof T>, Omit<P, keyof T>];
 }
 ```
