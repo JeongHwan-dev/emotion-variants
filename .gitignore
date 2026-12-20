@@ -36,11 +36,8 @@ pnpm-debug.log*
 *.tmp
 .cache/
 
-# Docs (Next.js + Fumadocs)
-.next/
-out/
-.source/
-next-env.d.ts
+# Docs (TanStack Start + Fumadocs)
+.tanstack/
 
 # Claude Code
 .claude/worktrees/

@@ -3,12 +3,13 @@
 
 import { ShikiMagicMove } from '@shikijs/magic-move/react';
 import { ev } from 'emotion-variants';
+import Link from 'fumadocs-core/link';
 import { buttonVariants } from 'fumadocs-ui/components/ui/button';
 import { useTheme } from 'fumadocs-ui/provider/base';
 import { useCopyButton } from 'fumadocs-ui/utils/use-copy-button';
-import Link from 'next/link';
-import { useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
+import { useMounted } from '@/lib/use-mounted';
 import { createHighlighterCoreSync } from 'shiki/core';
 import type { HighlighterCore } from 'shiki/core';
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
@@ -17,7 +18,6 @@ import githubDark from 'shiki/themes/github-dark.mjs';
 import githubLight from 'shiki/themes/github-light.mjs';
 import { CheckIcon, ClipboardIcon } from '../icons';
 import { CONCEPTS } from './copy';
-import '@shikijs/magic-move/style.css';
 
 let highlighter: HighlighterCore | undefined;
 
@@ -52,16 +52,6 @@ export function CodeMorph({ code, duration = 400 }: { code: string; duration?: n
 }
 
 export const codeText = 'text-[0.8125rem] leading-[1.4286]';
-
-const subscribe = () => () => {};
-
-export function useMounted() {
-  return useSyncExternalStore(
-    subscribe,
-    () => true,
-    () => false,
-  );
-}
 
 type CopyLabels = {
   copy: string;

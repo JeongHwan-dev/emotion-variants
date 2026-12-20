@@ -26,7 +26,7 @@ The published package lives at the repository root, inside a pnpm workspace.
 | `src/types.ts`            | Every public type                                             |
 | `src/index.ts`            | The only entry point                                          |
 | `tests/`                  | `ev.test.ts` for runtime behavior, `types.test.ts` for types  |
-| `docs/`                   | The documentation site (Next.js + Fumadocs, four locales)     |
+| `docs/`                   | The docs site (TanStack Start + Fumadocs, four locales)       |
 | `examples/design-system/` | An example design system (Vite + Storybook)                   |
 
 The library has no runtime dependencies. The only peer dependency is `@emotion/react`.
@@ -54,8 +54,8 @@ pnpm changeset      # add a changeset for a published change
 ## Working on the docs
 
 ```bash
-pnpm docs:dev     # start the Next.js dev server
-pnpm docs:build   # static export to docs/out, then a link check
+pnpm docs:dev     # start the docs dev server
+pnpm docs:build   # prerender to docs/dist/client, then a link check
 ```
 
 Pages live in `docs/content/docs/<lang>/`: `en` (English), `ko` (Korean), `ja` (Japanese), and `zh` (Simplified Chinese).

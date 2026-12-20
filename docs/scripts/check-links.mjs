@@ -1,11 +1,11 @@
 /**
  * Checks every internal link and `#fragment` in the built site, and every redirect target in
- * `global-not-found.tsx`. Next.js fails the build on neither.
+ * `__root.tsx`. The build fails on neither.
  */
 import { glob, readFile } from 'node:fs/promises';
 import { dirname, join, relative, resolve } from 'node:path';
 
-const DIST = resolve(import.meta.dirname, '../out');
+const DIST = resolve(import.meta.dirname, '../dist/client');
 
 const pages = [];
 
@@ -72,14 +72,11 @@ for (const page of pages) {
 }
 
 // The 404 page redirects pre-Fumadocs URLs to `/docs/<slug>/`; each slug must still be a page.
-const redirects = await readFile(
-  resolve(import.meta.dirname, '../src/app/global-not-found.tsx'),
-  'utf8',
-);
+const redirects = await readFile(resolve(import.meta.dirname, '../src/routes/__root.tsx'), 'utf8');
 
 for (const [, slug] of redirects.matchAll(/^\s*'\/[\w/-]+': '([\w-]+)',$/gm)) {
   if (!ids.has(`docs/${slug}/index.html`)) {
-    errors.push(`global-not-found.tsx: redirect to missing page /docs/${slug}/`);
+    errors.push(`__root.tsx: redirect to missing page /docs/${slug}/`);
   }
 }
 

@@ -1,20 +1,12 @@
-import { readFile } from 'node:fs/promises';
-import { highlight } from 'fumadocs-core/highlight';
-import Link from 'next/link';
+import Link from 'fumadocs-core/link';
 import type { ReactNode } from 'react';
-import { highlighter } from '@/lib/highlighter';
 import type { Lang } from '@/lib/i18n';
+import { GITHUB } from '@/lib/site';
 import { BookIcon, GithubIcon } from '../icons';
 import { Concepts, CopyButton, HeroDemo } from './client';
+import { primaryButton, secondaryButton } from './buttons';
 import { BeforeAfter } from './compare';
 import { CONCEPTS, copy, INSTALL } from './copy';
-
-const GITHUB = 'https://github.com/JeongHwan-dev/emotion-variants';
-
-export const primaryButton =
-  'press inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-medium text-white hover:opacity-90';
-export const secondaryButton =
-  'press inline-flex items-center gap-2 rounded-xl border bg-fd-background px-5 py-2.5 text-sm font-medium hover:bg-fd-accent';
 
 function Chip({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
@@ -126,25 +118,14 @@ function inlineCode(text: string): ReactNode[] {
   );
 }
 
-/** The Before and After snippets are the Introduction page's own, so the two cannot drift apart. */
-async function introSnippets(lang: Lang) {
-  const mdx = await readFile(`content/docs/${lang}/introduction.mdx`, 'utf8');
-  const [before, after] = [...mdx.matchAll(/```tsx\n([\s\S]*?)\n```/g)].map((match) => match[1]);
-  if (!after) throw new Error(`${lang}/introduction.mdx needs its Before and After code blocks.`);
+export type LandingData = {
+  compare: string[];
+  install: string;
+};
 
-  // The last step explains the After code further instead of changing it.
-  return [before, after, after];
-}
-
-export async function Landing({ lang }: { lang: Lang }) {
+export function Landing({ lang, data: { compare, install } }: { lang: Lang; data: LandingData }) {
   const t = copy[lang];
-  const compare = await introSnippets(lang);
   const docs = (slug: string) => `${lang === 'en' ? '' : `/${lang}`}/docs/${slug}`;
-  const install = await highlight(INSTALL, {
-    lang: 'bash',
-    structure: 'inline',
-    highlighter,
-  });
 
   return (
     <main className="flex flex-1 flex-col">
@@ -182,7 +163,12 @@ export async function Landing({ lang }: { lang: Lang }) {
               <span aria-hidden className="select-none text-fd-muted-foreground">
                 $
               </span>
-              <code className="shiki flex-1 overflow-x-auto whitespace-nowrap">{install}</code>
+              <code
+                className="shiki flex-1 overflow-x-auto whitespace-nowrap"
+                dangerouslySetInnerHTML={{
+                  __html: install,
+                }}
+              />
               <CopyButton text={INSTALL} copy={t.copy} copied={t.copied} />
             </div>
           </div>
