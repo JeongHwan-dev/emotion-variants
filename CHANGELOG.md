@@ -1,5 +1,27 @@
 # emotion-variants
 
+## 3.3.0
+
+### Minor Changes
+
+- [#108](https://github.com/JeongHwan-dev/emotion-variants/pull/108) [`389660d`](https://github.com/JeongHwan-dev/emotion-variants/commit/389660dc3cebadf38d2122de04a228cf08f173b6) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - feat(core): expose variant values and default variants
+  
+  - `variantMap()` returns the declared values of each variant, in their string form.
+  - `defaultVariants()` returns the default variant values.
+  
+  Both include what a config inherits through `extend`, and both return a new object on every call.
+  
+  ```typescript
+  button.variantMap(); // { size: ['small', 'large'], disabled: ['true'] }
+  button.defaultVariants(); // { size: 'small' }
+  ```
+
+### Patch Changes
+
+- [#106](https://github.com/JeongHwan-dev/emotion-variants/pull/106) [`32421f2`](https://github.com/JeongHwan-dev/emotion-variants/commit/32421f2db4c0e530b02ec1d08aa93f38f72be3ab) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - refactor(core): drop the fallback for an undefined variant axis
+  
+  `EvConfig` already rejects a variant axis set to `undefined`, so `ev()` no longer guards against it at runtime. Untyped callers that pass `variants: { size: undefined }` now get a `TypeError` instead of an axis with no styles.
+
 ## 3.2.0
 
 ### Minor Changes
