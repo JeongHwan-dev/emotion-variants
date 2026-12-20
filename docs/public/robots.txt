@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://emotion-variants.org/sitemap.xml

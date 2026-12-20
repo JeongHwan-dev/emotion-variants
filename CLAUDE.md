@@ -20,7 +20,7 @@ A change is done when `pnpm test:types`, `pnpm check`, `pnpm test`, and `pnpm kn
 
 ## Architecture
 
-- Single published package at the repo root, inside a pnpm workspace that also holds `docs/` (Next.js + Fumadocs site, four locales) and `examples/design-system/` (Vite + Storybook).
+- Single published package at the repo root, inside a pnpm workspace that also holds `docs/` (TanStack Start + Fumadocs site, four locales) and `examples/design-system/` (Vite + Storybook).
 - `src/ev.ts` holds the implementation, `src/types.ts` holds every public type, and `src/index.ts` is the only entry point.
 - `vp pack` (tsdown) builds ESM (`.js`) and CJS (`.cjs`) with type definitions.
 - `vite.config.ts` holds the `pack`, `test`, `lint`, `fmt`, and `staged` config. Git hooks live in `.vite-hooks/`.

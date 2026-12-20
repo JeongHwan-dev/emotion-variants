@@ -4,7 +4,7 @@ import type { source } from './source';
 
 type Page = InferPageType<typeof source>;
 
-export function markdownUrl(page: Page) {
+export function markdownUrl(page: Pick<Page, 'url'>) {
   return `/md${page.url}.md`;
 }
 

@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { DEMOS } from './demos';
-import { useMounted } from './landing/client';
+import { useMounted } from '@/lib/use-mounted';
 
 /** Renders a live demo above the code block it wraps. */
 export function Preview({ name, children }: { name: keyof typeof DEMOS; children: ReactNode }) {

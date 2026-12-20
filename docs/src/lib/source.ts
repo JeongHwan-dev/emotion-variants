@@ -5,10 +5,12 @@ import { i18n } from './i18n';
 const docs = defineDocs({
   dir: 'content/docs',
   docs: {
-    async: false,
+    async: true,
     lastModified: true,
   },
 });
+
+export const docsClient = docs.client();
 
 export const source = loader(docs.toFumadocsSource(), {
   baseUrl: '/docs',

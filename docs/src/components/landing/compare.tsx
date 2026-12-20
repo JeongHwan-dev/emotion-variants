@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { CodeMorph, codeText, useMounted } from './client';
+import { useMounted } from '@/lib/use-mounted';
+import { CodeMorph, codeText } from './client';
 
 type CompareStep = {
   title: string;

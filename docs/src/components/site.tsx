@@ -1,44 +1,18 @@
+import Link from 'fumadocs-core/link';
 import { defineI18nUI } from 'fumadocs-ui/i18n';
 import { HomeLayout } from 'fumadocs-ui/layouts/home';
-import { DocsLayout } from 'fumadocs-ui/layouts/spacious';
-import {
-  DocsBody,
-  DocsDescription,
-  DocsPage,
-  DocsTitle,
-  EditOnGitHub,
-  MarkdownCopyButton,
-  PageLastUpdate,
-} from 'fumadocs-ui/layouts/spacious/page';
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
-import defaultMdxComponents, { createRelativeLink } from 'fumadocs-ui/mdx';
-import { RootProvider } from 'fumadocs-ui/provider/next';
-import type { Metadata } from 'next';
-import { Geist, JetBrains_Mono } from 'next/font/google';
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { RootProvider } from 'fumadocs-ui/provider/tanstack';
 import type { ReactNode } from 'react';
 import { i18n } from '@/lib/i18n';
 import type { Lang } from '@/lib/i18n';
-import { markdownUrl } from '@/lib/markdown';
-import { alternateLanguages, GITHUB, home, SITE } from '@/lib/site';
-import { source } from '@/lib/source';
-import { version } from '../../../package.json';
+import { absolute, alternateLanguages, GITHUB, home, SITE } from '@/lib/site';
 import { BookIcon, GithubIcon, NpmIcon } from './icons';
 import { copy } from './landing/copy';
-import { Landing, primaryButton, secondaryButton } from './landing/landing';
-import { OpenMenu } from './open-menu';
-import { Preview } from './preview';
-import { EvPlayground } from './sandpack';
+import { primaryButton, secondaryButton } from './landing/buttons';
 import { StaticSearchDialog } from './search';
-import '@/app/global.css';
 
-/**
- * Everything the route trees (`app/(en)`, `app/ko`, `app/ja`, `app/zh`) share. Static export has no
- * middleware to pick a locale, so each tree is a set of thin wrappers passing its `lang` here.
- */
-
-const i18nUI = defineI18nUI(i18n, {
+export const i18nUI = defineI18nUI(i18n, {
   en: {
     displayName: 'English',
   },
@@ -184,16 +158,6 @@ const i18nUI = defineI18nUI(i18n, {
   },
 });
 
-const geist = Geist({
-  subsets: ['latin'],
-  variable: '--font-geist',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-jetbrains-mono',
-});
-
 const OG_LOCALE = {
   en: 'en_US',
   ko: 'ko_KR',
@@ -201,62 +165,126 @@ const OG_LOCALE = {
   zh: 'zh_CN',
 } satisfies Record<Lang, string>;
 
-export function rootMetadata(lang: Lang): Metadata {
-  return {
-    metadataBase: new URL(SITE),
-    title: {
-      default: `Emotion Variants — ${copy[lang].title}`,
-      template: '%s | Emotion Variants',
-    },
-    description: copy[lang].description,
-    icons: {
-      icon: '/logo.svg',
-    },
-    openGraph: {
-      type: 'website',
-      siteName: 'Emotion Variants',
-      locale: OG_LOCALE[lang],
-      images: '/og.png',
-    },
-    twitter: {
-      card: 'summary_large_image',
-    },
-  };
-}
-
-/** On the page, not the layout, so the 404 page gets no canonical. */
-export function homeMetadata(lang: Lang): Metadata {
-  return {
-    alternates: {
-      canonical: home(lang),
-      languages: alternateLanguages(home),
-    },
-    openGraph: {
-      ...rootMetadata(lang).openGraph,
-      url: home(lang),
-    },
-  };
-}
-
-export const viewport = {
-  themeColor: '#d36ac2',
-};
-
-const WORD_BREAK: Partial<Record<Lang, string>> = {
+export const WORD_BREAK: Partial<Record<Lang, string>> = {
   ko: 'break-keep',
   ja: '[word-break:auto-phrase]',
 };
 
-export function Html({ lang, children }: { lang: Lang; children: ReactNode }) {
-  return (
-    <html
-      lang={lang}
-      className={`${geist.variable} ${jetbrainsMono.variable}`}
-      suppressHydrationWarning
-    >
-      {/* `keep-all` would leave Japanese and Chinese, written without spaces, no break points. */}
-      <body className={`flex min-h-screen flex-col ${WORD_BREAK[lang] ?? ''}`}>{children}</body>
-    </html>
+export type DocsPageData = {
+  path: string;
+  url: string;
+  title: string;
+  description?: string;
+  lastModified?: string;
+  alternates: Record<string, string>;
+};
+
+type PageHead = {
+  title: string;
+  description?: string;
+  url: string;
+  alternates: Record<string, string>;
+  modifiedTime?: string;
+};
+
+function pageHead(lang: Lang, page: PageHead, fullTitle = page.title) {
+  const description = page.description ?? copy[lang].description;
+
+  return {
+    meta: [
+      {
+        title: fullTitle,
+      },
+      {
+        name: 'description',
+        content: description,
+      },
+      {
+        property: 'og:title',
+        content: page.title,
+      },
+      {
+        property: 'og:description',
+        content: description,
+      },
+      {
+        property: 'og:url',
+        content: absolute(page.url),
+      },
+      {
+        property: 'og:site_name',
+        content: 'Emotion Variants',
+      },
+      {
+        property: 'og:locale',
+        content: OG_LOCALE[lang],
+      },
+      {
+        property: 'og:image',
+        content: `${SITE}/og.png`,
+      },
+      {
+        property: 'og:type',
+        content: page.modifiedTime ? 'article' : 'website',
+      },
+      ...(page.modifiedTime
+        ? [
+            {
+              property: 'article:modified_time',
+              content: page.modifiedTime,
+            },
+          ]
+        : []),
+      {
+        name: 'twitter:card',
+        content: 'summary_large_image',
+      },
+      {
+        name: 'twitter:title',
+        content: page.title,
+      },
+      {
+        name: 'twitter:description',
+        content: description,
+      },
+      {
+        name: 'twitter:image',
+        content: `${SITE}/og.png`,
+      },
+    ],
+    links: [
+      {
+        rel: 'canonical',
+        href: absolute(page.url),
+      },
+      ...Object.entries(page.alternates).map(([hrefLang, url]) => ({
+        rel: 'alternate',
+        hrefLang,
+        href: absolute(url),
+      })),
+    ],
+  };
+}
+
+export function homeHead(lang: Lang) {
+  return pageHead(lang, {
+    title: `Emotion Variants — ${copy[lang].title}`,
+    url: home(lang),
+    alternates: alternateLanguages(home),
+  });
+}
+
+export function docsHead(lang: Lang, page: DocsPageData) {
+  return pageHead(
+    lang,
+    {
+      title: page.title,
+      description: page.description,
+      url: page.url,
+      alternates: page.alternates,
+      modifiedTime: page.lastModified,
+    },
+    `${page.title} | Emotion Variants`,
   );
 }
 
@@ -273,16 +301,10 @@ export function SiteProvider({ lang, children }: { lang: Lang; children: ReactNo
   );
 }
 
-export function RootLayout({ lang, children }: { lang: Lang; children: ReactNode }) {
-  return (
-    <Html lang={lang}>
-      <SiteProvider lang={lang}>{children}</SiteProvider>
-    </Html>
-  );
-}
+export const docsPrefix = (lang: string) => (lang === 'en' ? '' : `/${lang}`);
 
-function baseOptions(lang: Lang): BaseLayoutProps {
-  const prefix = lang === 'en' ? '' : `/${lang}`;
+export function baseOptions(lang: Lang): BaseLayoutProps {
+  const prefix = docsPrefix(lang);
 
   return {
     nav: {
@@ -346,10 +368,7 @@ export function NotFoundPage({ lang }: { lang: Lang }) {
             <Link href={home(lang)} className={primaryButton}>
               {t.backHome}
             </Link>
-            <Link
-              href={`${lang === 'en' ? '' : `/${lang}`}/docs/introduction`}
-              className={secondaryButton}
-            >
+            <Link href={`${docsPrefix(lang)}/docs/introduction`} className={secondaryButton}>
               <BookIcon className="size-4" />
               {t.docs}
             </Link>
@@ -360,76 +379,7 @@ export function NotFoundPage({ lang }: { lang: Lang }) {
   );
 }
 
-export function HomePage({ lang }: { lang: Lang }) {
-  return (
-    <HomeLayout {...baseOptions(lang)}>
-      <JsonLd
-        data={{
-          '@context': 'https://schema.org',
-          '@type': 'SoftwareSourceCode',
-          name: 'emotion-variants',
-          description: copy[lang].description,
-          url: `${SITE}${home(lang)}`,
-          codeRepository: GITHUB,
-          programmingLanguage: 'TypeScript',
-          runtimePlatform: 'React',
-          license: 'https://opensource.org/licenses/MIT',
-          version,
-          inLanguage: lang,
-        }}
-      />
-      <Landing lang={lang} />
-    </HomeLayout>
-  );
-}
-
-export function DocsShell({ lang, children }: { lang: Lang; children: ReactNode }) {
-  const options = baseOptions(lang);
-
-  return (
-    <DocsLayout
-      {...options}
-      links={options.links?.filter((link) => link.type === 'icon')}
-      tree={source.getPageTree(lang)}
-    >
-      {children}
-    </DocsLayout>
-  );
-}
-
-export function docsParams(lang: Lang) {
-  return source
-    .generateParams()
-    .filter((params) => params.lang === lang)
-    .map(({ slug }) => ({
-      slug,
-    }));
-}
-
-export function docsMetadata(lang: Lang, slug: string[]): Metadata {
-  const page = source.getPage(slug, lang);
-  if (!page) notFound();
-
-  return {
-    title: page.data.title,
-    description: page.data.description,
-    alternates: {
-      canonical: page.url,
-      languages: alternateLanguages((l) => source.getPage(slug, l)?.url),
-    },
-    // Replaces the layout's `openGraph` whole, so the shared fields are spread back in.
-    openGraph: {
-      ...rootMetadata(lang).openGraph,
-      type: 'article',
-      url: page.url,
-      title: page.data.title,
-      description: page.data.description,
-      modifiedTime: page.data.lastModified?.toISOString(),
-    },
-  };
-}
-
-function JsonLd({ data }: { data: object }) {
+export function JsonLd({ data }: { data: object }) {
   return (
     <script
       type="application/ld+json"
@@ -437,63 +387,5 @@ function JsonLd({ data }: { data: object }) {
         __html: JSON.stringify(data).replaceAll('<', '\\u003c'),
       }}
     />
-  );
-}
-
-export function DocsPageView({ lang, slug }: { lang: Lang; slug: string[] }) {
-  const page = source.getPage(slug, lang);
-  if (!page) notFound();
-
-  const MDX = page.data.body;
-
-  return (
-    <DocsPage toc={page.data.toc}>
-      <JsonLd
-        data={{
-          '@context': 'https://schema.org',
-          '@type': 'TechArticle',
-          headline: page.data.title,
-          description: page.data.description,
-          url: `${SITE}${page.url}/`,
-          inLanguage: lang,
-          dateModified: page.data.lastModified?.toISOString(),
-          isPartOf: {
-            '@type': 'WebSite',
-            name: 'Emotion Variants',
-            url: SITE,
-          },
-        }}
-      />
-      <DocsTitle>{page.data.title}</DocsTitle>
-      <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
-      <div className="flex flex-row items-center gap-2 border-b pb-6">
-        <MarkdownCopyButton markdownUrl={markdownUrl(page)} />
-        <OpenMenu
-          label={(key) => i18nUI.provider(lang).translations?.[`${key}(page actions)`] ?? key}
-          markdownUrl={markdownUrl(page)}
-          githubUrl={`${GITHUB}/blob/main/docs/content/docs/${page.path}`}
-          pageUrl={`${SITE}${page.url}/`}
-        />
-      </div>
-      <DocsBody>
-        <MDX
-          components={{
-            ...defaultMdxComponents,
-            EvPlayground,
-            Preview,
-            // Lets pages link to each other by file path (`./slots.mdx`). With `parser: 'dir'`,
-            // `page.path` keeps the locale folder but the lookup index drops it.
-            a: createRelativeLink(source, {
-              ...page,
-              path: page.path.replace(`${lang}/`, ''),
-            }),
-          }}
-        />
-      </DocsBody>
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <EditOnGitHub href={`${GITHUB}/edit/main/docs/content/docs/${page.path}`} />
-        {page.data.lastModified && <PageLastUpdate date={page.data.lastModified} />}
-      </div>
-    </DocsPage>
   );
 }

@@ -2,7 +2,14 @@ import { defineConfig } from 'vite-plus';
 
 export default defineConfig({
   fmt: {
-    ignorePatterns: ['**/*.md', '**/*.mdx', '**/*.yml', '**/*.yaml', '**/*.html'],
+    ignorePatterns: [
+      '**/*.md',
+      '**/*.mdx',
+      '**/*.yml',
+      '**/*.yaml',
+      '**/*.html',
+      '**/routeTree.gen.ts',
+    ],
     printWidth: 100,
     singleQuote: true,
   },
