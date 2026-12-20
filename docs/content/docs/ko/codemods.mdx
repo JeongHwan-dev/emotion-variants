@@ -1,0 +1,91 @@
+---
+title: Codemods
+description: '명령 하나로 코드를 새 emotion-variants 버전에 맞게 고쳐요.'
+---
+
+`@emotion-variants/codemods`는 breaking change에 맞춰 소스 파일을 고쳐주는 CLI예요. [jscodeshift](https://github.com/facebook/jscodeshift) 위에 만들었고 Node.js 22 이상이 필요해요.
+
+```bash
+npx @emotion-variants/codemods <transform> <path...> [options]
+```
+
+codemod를 돌리기 전에 작업을 commit하거나 stash하세요. 결과를 검토하고 되돌리기 쉬워져요.
+
+## v3-class-name
+
+v2의 class name 호출을 [v3 helper](./migration.mdx#migrating-to-v3)로 옮겨요.
+
+### helper 모듈 만들기
+
+codemod는 `className`과 `classNameMap`의 import를 추가하지만, 그 모듈 자체는 만들지 않아요. 먼저 추가하세요.
+
+```ts
+// src/class-name.ts
+import { css } from '@emotion/css';
+import { createClassName } from 'emotion-variants';
+
+export const { className, classNameMap } = createClassName(css);
+```
+
+### codemod 실행하기
+
+고칠 파일이나 디렉터리를 넘기고, helper 모듈을 `--helpers`로 알려주세요.
+
+```bash
+npx @emotion-variants/codemods v3-class-name src --helpers ./src/class-name.ts
+```
+
+```diff
++ import { className, classNameMap } from './class-name';
+
+- button.className({ size: 'large' });
++ className(button, { size: 'large' });
+
+- button.classNames.variants.size.small;
++ classNameMap(button).variants.size.small;
+
+- import type { EvClassNames } from 'emotion-variants';
++ import type { EvClassNameMap } from 'emotion-variants';
+```
+
+### 옵션
+
+| 옵션                 | 설명                                                                                                                                                                              |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--helpers <module>` | `className`과 `classNameMap`을 export하는 모듈이에요. `./`, `../`, `/`로 시작하는 경로는 파일마다 상대 경로로 import해요. `@/class-name` 같은 그 밖의 값은 적은 그대로 import해요. |
+| `--dry`              | 파일을 쓰지 않고 무엇이 바뀌는지만 알려줘요.                                                                                                                                      |
+| `--print`            | 변환된 파일을 출력해요.                                                                                                                                                           |
+
+### 고치는 것
+
+codemod에는 타입 정보가 없어서, 값이 파일에 어떻게 들어왔는지를 보고 판단해요. 다음 대상의 `.className()`과 `.classNames`를 고쳐요.
+
+- 같은 파일에서 `ev()` 호출로 만든 변수
+- `./button.styles`의 `button`처럼 import한 이름
+- `styles.button`처럼 import한 이름의 프로퍼티
+
+파일이 `className`이나 `classNameMap`이라는 이름을 변수나 prop으로 이미 쓰고 있으면 helper를 다른 이름으로 import해요.
+
+```tsx
+import { className as evClassName } from './class-name';
+
+const Button = ({ className }: Props) => (
+  <button className={[evClassName(button), className].join(' ')} />
+);
+```
+
+### 직접 고쳐야 하는 것
+
+그 밖의 값에 대한 호출은 그대로 둬요. 함수가 매개변수로 받은 `ev()` 결과가 그런 예예요. 출력에 줄 번호와 함께 하나씩 나열돼요.
+
+```text
+REP src/use-recipe.ts line 4: left .className() unchanged because its receiver is not a known ev() result
+```
+
+구조 분해(`const { classNames } = button`), computed 접근(`button['classNames']`), `typeof button.classNames`, `EvClassNames`의 re-export는 감지하지 못해요. 업그레이드하고 나면 TypeScript가 모두 알려줘요.
+
+다음 단계도 직접 해야 해요.
+
+- helper 모듈 말고는 `@emotion/css`가 필요 없다면 제거하세요.
+- `base`의 순서에 기대는 곳을 확인하세요. [마이그레이션 가이드](./migration.mdx#migrating-to-v3)에 나와 있듯이 `classNameMap()`은 이제 `base`를 variant보다 먼저 주입해요.
+- formatter와 타입 검사를 돌리세요. 추가된 코드는 프로젝트 스타일대로 포맷되어 있지 않아요.

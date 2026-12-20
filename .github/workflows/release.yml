@@ -73,18 +73,38 @@ jobs:
         run: |
           set -euo pipefail
 
-          version=$(echo "$PUBLISHED_PACKAGES" | jq -er '.[] | select(.name == "emotion-variants") | .version')
-          tag="v${version}"
-
-          notes=$(awk -v v="$version" '$0 == "## " v {f=1; next} /^## /{f=0} f' packages/emotion-variants/CHANGELOG.md)
-          if [ -z "$(echo "$notes" | tr -d '[:space:]')" ]; then
-            echo "::error::No CHANGELOG.md section found for ${version}"
-            exit 1
-          fi
-
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git tag -a "$tag" -m "$tag"
-          git push origin "$tag"
 
-          printf '%s\n' "$notes" | gh release create "$tag" --title "$tag" --notes-file -
+          while read -r package; do
+            name=$(jq -er '.name' <<<"$package")
+            version=$(jq -er '.version' <<<"$package")
+
+            case "$name" in
+              emotion-variants)
+                tag="v${version}"
+                directory="packages/emotion-variants"
+                latest=true
+                ;;
+              @emotion-variants/codemods)
+                tag="${name}@${version}"
+                directory="packages/codemods"
+                latest=false
+                ;;
+              *)
+                echo "::error::No release rule for ${name}"
+                exit 1
+                ;;
+            esac
+
+            notes=$(awk -v v="$version" '$0 == "## " v {f=1; next} /^## /{f=0} f' "${directory}/CHANGELOG.md")
+            if [ -z "$(echo "$notes" | tr -d '[:space:]')" ]; then
+              echo "::error::No ${directory}/CHANGELOG.md section found for ${version}"
+              exit 1
+            fi
+
+            git tag -f -a "$tag" -m "$tag"
+            git push origin "$tag"
+
+            printf '%s\n' "$notes" | gh release create "$tag" --title "$tag" --notes-file - --latest="$latest"
+          done < <(jq -c '.[]' <<<"$PUBLISHED_PACKAGES")

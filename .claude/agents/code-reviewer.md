@@ -19,7 +19,7 @@ Read `CLAUDE.md` and the matching files in `.claude/rules/` first. They are the 
 2. **TSDoc**: Does every new or changed export have a summary, `@param`, `@returns`, and an `@example` that matches the implementation?
 3. **Tests**: Does a behavior change have a runtime test in `packages/emotion-variants/tests/ev.test.ts` and a type test in `packages/emotion-variants/tests/types.test.ts`?
 4. **Docs**: Does a public API change update the same page in all four locales under `docs/content/docs/`?
-5. **Changeset**: Does a change to `packages/emotion-variants/src/` or the published fields of its `package.json` include a `.changeset/*.md` file with the right bump (major for a breaking change)? Is its first line the commit header, with any details below it as a description?
+5. **Changeset**: Does a change to a package's `src/` or the published fields of its `package.json` include a `.changeset/*.md` file with the right bump (major for a breaking change)? Is its first line the commit header, with any details below it as a description?
 6. **Boundaries**: Does anything in `packages/emotion-variants/src` import `@emotion/css` or add a runtime dependency?
 7. **Correctness**: Trace the changed code paths and look for wrong results on edge cases such as empty variants, missing defaults, and compound variants.
 

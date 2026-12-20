@@ -10,6 +10,10 @@
     },
     "packages/emotion-variants": {
       "project": ["src/**/*.ts", "tests/**/*.ts"]
+    },
+    "packages/codemods": {
+      "entry": ["src/transforms/*.ts"],
+      "project": ["src/**/*.ts", "tests/**/*.ts"]
     }
   }
 }

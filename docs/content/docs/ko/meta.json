@@ -15,6 +15,7 @@
     "---가이드---",
     "typescript",
     "migration",
+    "codemods",
     "---레퍼런스---",
     "ev",
     "create-ev",

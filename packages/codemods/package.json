@@ -1,0 +1,52 @@
+{
+  "name": "@emotion-variants/codemods",
+  "version": "0.0.0",
+  "description": "Codemods that migrate code between emotion-variants versions",
+  "keywords": [
+    "codemod",
+    "emotion",
+    "emotion-variants",
+    "jscodeshift",
+    "migration"
+  ],
+  "homepage": "https://emotion-variants.org/docs/codemods",
+  "bugs": {
+    "url": "https://github.com/JeongHwan-dev/emotion-variants/issues"
+  },
+  "license": "MIT",
+  "author": "Jeonghwan Park",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JeongHwan-dev/emotion-variants.git",
+    "directory": "packages/codemods"
+  },
+  "bin": {
+    "emotion-variants-codemod": "./dist/cli.cjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "vp pack",
+    "test": "vp pack && vp test run",
+    "test:types": "tsc --noEmit",
+    "prepublishOnly": "pnpm build"
+  },
+  "dependencies": {
+    "jscodeshift": "^17.4.1"
+  },
+  "devDependencies": {
+    "@types/jscodeshift": "^17.3.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.2",
+    "vite-plus": "catalog:"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

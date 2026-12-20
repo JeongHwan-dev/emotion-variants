@@ -15,6 +15,7 @@
     "---Guides---",
     "typescript",
     "migration",
+    "codemods",
     "---Reference---",
     "ev",
     "create-ev",

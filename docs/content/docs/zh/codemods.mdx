@@ -1,0 +1,91 @@
+---
+title: Codemods
+description: '用一条命令把代码改写为适配新版 emotion-variants 的写法。'
+---
+
+`@emotion-variants/codemods` 是一个命令行工具，用来按 breaking change 改写你的源文件。它基于 [jscodeshift](https://github.com/facebook/jscodeshift) 构建，需要 Node.js 22 或更高版本。
+
+```bash
+npx @emotion-variants/codemods <transform> <path...> [options]
+```
+
+运行 codemod 之前请先 commit 或 stash 你的改动，这样结果便于检查，也便于撤销。
+
+## v3-class-name
+
+把 v2 的 class name 调用改为 [v3 的辅助函数](./migration.mdx#migrating-to-v3)。
+
+### 创建辅助函数模块
+
+codemod 会添加 `className` 和 `classNameMap` 的 import，但不会创建它们所在的模块。请先添加它。
+
+```ts
+// src/class-name.ts
+import { css } from '@emotion/css';
+import { createClassName } from 'emotion-variants';
+
+export const { className, classNameMap } = createClassName(css);
+```
+
+### 运行 codemod
+
+传入要改写的文件或目录，并用 `--helpers` 指定辅助函数模块。
+
+```bash
+npx @emotion-variants/codemods v3-class-name src --helpers ./src/class-name.ts
+```
+
+```diff
++ import { className, classNameMap } from './class-name';
+
+- button.className({ size: 'large' });
++ className(button, { size: 'large' });
+
+- button.classNames.variants.size.small;
++ classNameMap(button).variants.size.small;
+
+- import type { EvClassNames } from 'emotion-variants';
++ import type { EvClassNameMap } from 'emotion-variants';
+```
+
+### 选项
+
+| 选项                 | 说明                                                                                                                                                         |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `--helpers <module>` | 导出 `className` 和 `classNameMap` 的模块。以 `./`、`../` 或 `/` 开头的路径会按每个文件的相对路径导入。其他值（例如 `@/class-name`）会按原样导入。 |
+| `--dry`              | 只报告会发生的变更，不写入任何文件。                                                                                                                         |
+| `--print`            | 打印转换后的文件。                                                                                                                                           |
+
+### 会改写的内容
+
+codemod 没有类型信息，所以它根据值进入文件的方式来判断。它会改写以下对象上的 `.className()` 和 `.classNames`：
+
+- 在同一文件中由 `ev()` 调用赋值的变量
+- 导入的名称，例如来自 `./button.styles` 的 `button`
+- 导入名称的属性，例如 `styles.button`
+
+如果文件已经把 `className` 或 `classNameMap` 用作变量名或 prop 名，辅助函数会以别名导入。
+
+```tsx
+import { className as evClassName } from './class-name';
+
+const Button = ({ className }: Props) => (
+  <button className={[evClassName(button), className].join(' ')} />
+);
+```
+
+### 需要你手动处理的内容
+
+对其他值的调用会保持原样，例如函数通过参数接收的 `ev()` 结果。输出中会逐个列出它们及其行号。
+
+```text
+REP src/use-recipe.ts line 4: left .className() unchanged because its receiver is not a known ev() result
+```
+
+codemod 无法检测解构（`const { classNames } = button`）、computed 访问（`button['classNames']`）、`typeof button.classNames` 以及 `EvClassNames` 的 re-export。升级之后 TypeScript 会把它们全部报告出来。
+
+以下步骤也需要你手动完成：
+
+- 如果除了辅助函数模块之外没有别处用到 `@emotion/css`，请卸载它。
+- 检查依赖 `base` 顺序的地方。正如[迁移指南](./migration.mdx#migrating-to-v3)所述，`classNameMap()` 现在会在 variant 之前注入 `base`。
+- 运行格式化工具和类型检查。新增的代码没有按你的项目风格格式化。

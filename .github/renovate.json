@@ -23,8 +23,8 @@
       "enabled": false
     },
     {
-      "description": "Library tests run against the lowest supported React and Node",
-      "matchFileNames": ["packages/emotion-variants/package.json"],
+      "description": "Package tests run against the lowest supported React and Node",
+      "matchFileNames": ["packages/*/package.json"],
       "matchPackageNames": ["react", "@types/react", "@types/node"],
       "matchUpdateTypes": ["major"],
       "enabled": false
