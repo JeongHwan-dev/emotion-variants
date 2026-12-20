@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - '.changeset/**'
       - 'docs/**'
       - 'packages/emotion-variants/**'
       - 'package.json'
