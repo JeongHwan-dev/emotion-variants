@@ -2,7 +2,7 @@
 
 import { Sandpack } from '@codesandbox/sandpack-react';
 import { useTheme } from 'fumadocs-ui/provider/base';
-import { version } from '../../../package.json';
+import { version } from '../../../packages/emotion-variants/package.json';
 
 const APP = `/** @jsxImportSource @emotion/react */
 import type { ComponentPropsWithoutRef } from 'react';

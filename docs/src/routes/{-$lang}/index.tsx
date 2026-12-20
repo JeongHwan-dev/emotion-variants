@@ -10,7 +10,7 @@ import type { LandingData } from '@/components/landing/landing';
 import { baseOptions, homeHead, JsonLd } from '@/components/site';
 import type { Lang } from '@/lib/i18n';
 import { GITHUB, home, SITE } from '@/lib/site';
-import { version } from '../../../../package.json';
+import { version } from '../../../../packages/emotion-variants/package.json';
 
 const getLanding = createServerFn({
   method: 'GET',

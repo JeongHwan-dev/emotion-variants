@@ -6,7 +6,7 @@ For anything bigger than a small fix, please [open an issue](https://github.com/
 
 ## Getting started
 
-You need Node.js 22 or later and pnpm. The pnpm version is pinned in the `packageManager` field of `package.json`, so running `corepack enable` picks the right one.
+You need Node.js 22 or later and pnpm. The pnpm version is pinned in the `packageManager` field of the root `package.json`, so running `corepack enable` picks the right one.
 
 ```bash
 git clone https://github.com/<your-username>/emotion-variants.git
@@ -18,20 +18,22 @@ pnpm install
 
 ## Project layout
 
-The published package lives at the repository root, inside a pnpm workspace.
+The repository is a pnpm workspace. The published package lives in `packages/emotion-variants/`.
 
-| Path                      | Contents                                                      |
-| ------------------------- | ------------------------------------------------------------- |
-| `src/ev.ts`               | The implementation                                            |
-| `src/types.ts`            | Every public type                                             |
-| `src/index.ts`            | The only entry point                                          |
-| `tests/`                  | `ev.test.ts` for runtime behavior, `types.test.ts` for types  |
-| `docs/`                   | The docs site (TanStack Start + Fumadocs, four locales)       |
-| `examples/design-system/` | An example design system (Vite + Storybook)                   |
+| Path                                     | Contents                                                     |
+| ---------------------------------------- | ------------------------------------------------------------ |
+| `packages/emotion-variants/src/ev.ts`    | The implementation                                           |
+| `packages/emotion-variants/src/types.ts` | Every public type                                            |
+| `packages/emotion-variants/src/index.ts` | The only entry point                                         |
+| `packages/emotion-variants/tests/`       | `ev.test.ts` for runtime behavior, `types.test.ts` for types |
+| `docs/`                                  | The docs site (TanStack Start + Fumadocs, four locales)      |
+| `examples/design-system/`                | An example design system (Vite + Storybook)                  |
 
 The library has no runtime dependencies. The only peer dependency is `@emotion/react`.
 
 ## Commands
+
+Run these from the repository root.
 
 ```bash
 pnpm build          # build ESM, CJS, and type definitions to dist/
@@ -45,11 +47,11 @@ pnpm changeset      # add a changeset for a published change
 
 ## Coding conventions
 
-- Never import `@emotion/css` in `src`. Users pass their own `css` function through `createClassName(css)`.
+- Never import `@emotion/css` in `packages/emotion-variants/src`. Users pass their own `css` function through `createClassName(css)`.
 - Use named exports only, and import types with `import type`.
 - Prefix thrown error messages with `[emotion-variants]`.
-- Change a public API in this order: `src/types.ts`, `src/ev.ts`, `src/index.ts`, `tests/`, `docs/`.
-- Cover runtime changes in `tests/ev.test.ts` and type inference changes in `tests/types.test.ts`.
+- Change a public API in this order: `src/types.ts`, `src/ev.ts`, `src/index.ts`, `tests/` (all in `packages/emotion-variants/`), then `docs/`.
+- Cover runtime changes in `packages/emotion-variants/tests/ev.test.ts` and type inference changes in `tests/types.test.ts` next to it.
 
 ## Working on the docs
 
@@ -101,7 +103,7 @@ Pull requests are squash-merged, so the title becomes the commit on `main`. Use 
 
 This project uses [changesets](https://github.com/changesets/changesets) for versioning and the changelog.
 
-A change to `src/` or the published fields of `package.json` needs a changeset in the same pull request. Changes to `README.md`, the docs site, examples, CI, and tooling don't. A `README.md` change reaches npm with the next release.
+A change to `packages/emotion-variants/src/` or the published fields of its `package.json` needs a changeset in the same pull request. Changes to `README.md`, the docs site, examples, CI, and tooling don't. A `README.md` change reaches npm with the next release.
 
 1. Run `pnpm changeset` and pick a bump type.
 2. Write the summary in the format below.

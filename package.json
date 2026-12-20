@@ -1,67 +1,21 @@
 {
-  "name": "emotion-variants",
-  "version": "3.3.0",
-  "description": "Type-safe variant API for Emotion, with slots, extend, and responsive variants",
-  "keywords": [
-    "compound-variants",
-    "css-in-js",
-    "design-system",
-    "emotion",
-    "react",
-    "responsive",
-    "slots",
-    "styling",
-    "type-safe",
-    "typescript",
-    "variants"
-  ],
-  "homepage": "https://emotion-variants.org",
-  "bugs": {
-    "url": "https://github.com/JeongHwan-dev/emotion-variants/issues"
-  },
-  "license": "MIT",
-  "author": "Jeonghwan Park",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/JeongHwan-dev/emotion-variants.git"
-  },
-  "files": [
-    "dist"
-  ],
+  "name": "emotion-variants-monorepo",
+  "version": "0.0.0",
+  "private": true,
   "type": "module",
-  "sideEffects": false,
-  "main": "./dist/index.cjs",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "import": {
-        "types": "./dist/index.d.ts",
-        "default": "./dist/index.js"
-      },
-      "require": {
-        "types": "./dist/index.d.cts",
-        "default": "./dist/index.cjs"
-      }
-    }
-  },
-  "publishConfig": {
-    "provenance": true
-  },
   "scripts": {
-    "build": "vp pack",
-    "dev": "vp pack --watch",
-    "test": "vp test run",
-    "test:watch": "vp test",
-    "test:coverage": "vp test run --coverage",
-    "test:types": "tsc --noEmit",
+    "build": "pnpm --filter \"./packages/*\" run build",
+    "dev": "pnpm --filter emotion-variants run dev",
+    "test": "pnpm --filter \"./packages/*\" run test",
+    "test:watch": "pnpm --filter emotion-variants run test:watch",
+    "test:coverage": "pnpm --filter emotion-variants run test:coverage",
+    "test:types": "pnpm --filter \"./packages/*\" run test:types",
     "check": "vp check",
     "check:fix": "vp check --fix",
     "knip": "knip",
-    "docs:dev": "pnpm build && pnpm --filter emotion-variants-docs dev",
-    "docs:build": "pnpm build && pnpm --filter emotion-variants-docs build",
+    "docs:dev": "pnpm --filter emotion-variants run build && pnpm --filter emotion-variants-docs dev",
+    "docs:build": "pnpm --filter emotion-variants run build && pnpm --filter emotion-variants-docs build",
     "docs:preview": "pnpm --filter emotion-variants-docs preview",
-    "prepublishOnly": "pnpm build",
     "prepare": "vp config",
     "changeset": "changeset",
     "release": "changeset publish"
@@ -72,20 +26,8 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@commitlint/types": "^21.3.0",
-    "@emotion/css": "^11.13.5",
-    "@emotion/react": "^11.13.5",
-    "@types/node": "^22.0.0",
-    "@types/react": "^18.3.12",
-    "@vitest/coverage-v8": "catalog:",
-    "happy-dom": "^21.0.4",
     "knip": "^6.34.0",
-    "react": "^18.3.1",
-    "typescript": "^5.7.2",
-    "vite-plus": "catalog:",
-    "vitest": "catalog:"
-  },
-  "peerDependencies": {
-    "@emotion/react": "^11.0.0"
+    "vite-plus": "catalog:"
   },
   "packageManager": "pnpm@12.3.4"
 }

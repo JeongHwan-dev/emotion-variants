@@ -14,7 +14,7 @@ allowed-tools: Bash, Read, Glob, Grep, AskUserQuestion
 | No uncommitted changes | `git status --porcelain` | Ask whether to commit them first. |
 | Branch has commits | `git log main..HEAD --oneline` | Stop. There is nothing to open. |
 | GitHub CLI is signed in | `gh auth status` | Stop and report it. |
-| Changeset present | `git diff main...HEAD --name-only -- .changeset` | If the branch changes `src/` or the published fields of `package.json`, ask whether to add one with `pnpm changeset`. Its first line is the PR title, and details go below it as a description (see `CLAUDE.md`). |
+| Changeset present | `git diff main...HEAD --name-only -- .changeset` | If the branch changes `packages/emotion-variants/src/` or the published fields of its `package.json`, ask whether to add one with `pnpm changeset`. Its first line is the PR title, and details go below it as a description (see `CLAUDE.md`). |
 | No PR yet | `gh pr view --json url` | If a PR exists, push only and report its URL. |
 
 ## Title
@@ -37,7 +37,7 @@ The body is a briefing a reviewer reads in one minute.
 | 📝 Changes | Bullets based on `git log main..HEAD --oneline` and `git diff main...HEAD --stat`. For a public API change, add a before/after code snippet. For a changed flow, add a mermaid diagram. |
 | 📦 Scope | What the PR includes, what it leaves out on purpose, and what is deferred. |
 | ⚖️ Trade-offs | Only the alternatives a reviewer would ask about, and why they were not chosen. If the commits and diff do not show the intent, ask the user instead of guessing. |
-| 💥 Impact | What could break outside the diff. Grep the changed exports in `tests/`, `docs/`, and `examples/`, and say why the change is safe. |
+| 💥 Impact | What could break outside the diff. Grep the changed exports in `packages/`, `docs/`, and `examples/`, and say why the change is safe. |
 | 🧪 Verification | The `Item / Command or method / Result` table. List only what was actually run (`pnpm test`, `pnpm test:types`, `pnpm check`, `pnpm knip`), including checks that failed or were skipped. |
 
 ## Steps

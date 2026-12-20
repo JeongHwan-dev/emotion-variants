@@ -56,7 +56,7 @@ export default defineConfig({
     },
     overrides: [
       {
-        files: ['src/**/*.ts'],
+        files: ['packages/emotion-variants/src/**/*.ts'],
         plugins: ['jsdoc'],
         rules: {
           'jsdoc/check-tag-names': [
@@ -77,33 +77,14 @@ export default defineConfig({
         },
       },
       {
-        files: ['tests/**/*.ts', 'tests/**/*.tsx'],
+        files: ['packages/*/tests/**/*.ts', 'packages/*/tests/**/*.tsx'],
         rules: {
           'typescript/no-explicit-any': 'off',
         },
       },
     ],
   },
-  pack: {
-    entry: ['src/index.ts'],
-    format: ['cjs', 'esm'],
-    dts: {
-      sourcemap: false,
-    },
-    sourcemap: true,
-    fixedExtension: false,
-    minify: true,
-  },
   staged: {
     '*.{js,jsx,mjs,cjs,ts,tsx,mts,json,css}': 'vp check --fix',
-  },
-  test: {
-    globals: true,
-    environment: 'happy-dom',
-    coverage: {
-      provider: 'v8',
-      include: ['src/**'],
-      reporter: ['text', 'lcov'],
-    },
   },
 });
