@@ -1,0 +1,91 @@
+---
+title: Codemods
+description: 'Rewrite your code for a new emotion-variants version with one command.'
+---
+
+`@emotion-variants/codemods` is a command-line tool that rewrites your source files for a breaking change. It is built on [jscodeshift](https://github.com/facebook/jscodeshift) and needs Node.js 22 or later.
+
+```bash
+npx @emotion-variants/codemods <transform> <path...> [options]
+```
+
+Commit or stash your work before you run a codemod, so the result is easy to review and to undo.
+
+## v3-class-name
+
+Moves the v2 class-name calls to the [v3 helpers](./migration.mdx#migrating-to-v3).
+
+### Create the helpers module
+
+The codemod adds imports of `className` and `classNameMap`, but it does not create the module they come from. Add it first.
+
+```ts
+// src/class-name.ts
+import { css } from '@emotion/css';
+import { createClassName } from 'emotion-variants';
+
+export const { className, classNameMap } = createClassName(css);
+```
+
+### Run the codemod
+
+Pass the files or directories to rewrite, and the helpers module as `--helpers`.
+
+```bash
+npx @emotion-variants/codemods v3-class-name src --helpers ./src/class-name.ts
+```
+
+```diff
++ import { className, classNameMap } from './class-name';
+
+- button.className({ size: 'large' });
++ className(button, { size: 'large' });
+
+- button.classNames.variants.size.small;
++ classNameMap(button).variants.size.small;
+
+- import type { EvClassNames } from 'emotion-variants';
++ import type { EvClassNameMap } from 'emotion-variants';
+```
+
+### Options
+
+| Option               | Description                                                                                                                                                                                              |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--helpers <module>` | The module that exports `className` and `classNameMap`. A path that starts with `./`, `../`, or `/` is imported relative to each file. Anything else, such as `@/class-name`, is imported as written. |
+| `--dry`              | Reports what would change without writing any file.                                                                                                                                                      |
+| `--print`            | Prints the transformed files.                                                                                                                                                                            |
+
+### What it rewrites
+
+The codemod has no type information, so it decides from how a value reaches the file. It rewrites `.className()` and `.classNames` on these receivers:
+
+- A variable assigned from an `ev()` call in the same file.
+- An imported name, such as `button` from `./button.styles`.
+- A property of an imported name, such as `styles.button`.
+
+When the file already uses the name `className` or `classNameMap` for a variable or a prop, the helper is imported under another name.
+
+```tsx
+import { className as evClassName } from './class-name';
+
+const Button = ({ className }: Props) => (
+  <button className={[evClassName(button), className].join(' ')} />
+);
+```
+
+### What it leaves to you
+
+A call on any other value stays as it is, for example an `ev()` result that a function receives as a parameter. The output lists each one with its line number.
+
+```text
+REP src/use-recipe.ts line 4: left .className() unchanged because its receiver is not a known ev() result
+```
+
+The codemod does not detect destructuring (`const { classNames } = button`), computed access (`button['classNames']`), `typeof button.classNames`, or a re-export of `EvClassNames`. TypeScript reports each of these after the upgrade.
+
+It also leaves these steps to you:
+
+- Uninstall `@emotion/css` if nothing but the helpers module needed it.
+- Check the places that rely on the order of `base`. `classNameMap()` now injects `base` before the variants, as the [migration guide](./migration.mdx#migrating-to-v3) explains.
+- Run your formatter and type checker. The inserted code is not formatted to your style.

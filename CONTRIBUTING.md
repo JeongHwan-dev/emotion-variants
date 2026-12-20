@@ -18,7 +18,7 @@ pnpm install
 
 ## Project layout
 
-The repository is a pnpm workspace. The published package lives in `packages/emotion-variants/`.
+The repository is a pnpm workspace with two published packages: the library in `packages/emotion-variants/` and the codemod CLI in `packages/codemods/`.
 
 | Path                                     | Contents                                                     |
 | ---------------------------------------- | ------------------------------------------------------------ |
@@ -26,6 +26,8 @@ The repository is a pnpm workspace. The published package lives in `packages/emo
 | `packages/emotion-variants/src/types.ts` | Every public type                                            |
 | `packages/emotion-variants/src/index.ts` | The only entry point                                         |
 | `packages/emotion-variants/tests/`       | `ev.test.ts` for runtime behavior, `types.test.ts` for types |
+| `packages/codemods/src/cli.ts`           | The `@emotion-variants/codemods` command                     |
+| `packages/codemods/src/transforms/`      | One jscodeshift transform per file                           |
 | `docs/`                                  | The docs site (TanStack Start + Fumadocs, four locales)      |
 | `examples/design-system/`                | An example design system (Vite + Storybook)                  |
 
@@ -103,9 +105,9 @@ Pull requests are squash-merged, so the title becomes the commit on `main`. Use 
 
 This project uses [changesets](https://github.com/changesets/changesets) for versioning and the changelog.
 
-A change to `packages/emotion-variants/src/` or the published fields of its `package.json` needs a changeset in the same pull request. Changes to `README.md`, the docs site, examples, CI, and tooling don't. A `README.md` change reaches npm with the next release.
+A change to a package's `src/` or the published fields of its `package.json` needs a changeset in the same pull request. Changes to `README.md`, the docs site, examples, CI, and tooling don't. A `README.md` change reaches npm with the next release.
 
-1. Run `pnpm changeset` and pick a bump type.
+1. Run `pnpm changeset`, then pick the package and a bump type.
 2. Write the summary in the format below.
 3. Commit the generated file in `.changeset/` along with your change.
 4. Once merged into `main`, a `release: version packages` pull request is opened automatically, carrying the version bump and the changelog entry.

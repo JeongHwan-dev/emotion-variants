@@ -20,12 +20,13 @@ A change is done when `pnpm test:types`, `pnpm check`, `pnpm test`, and `pnpm kn
 
 ## Architecture
 
-- pnpm workspace. The published package lives in `packages/emotion-variants/`. The workspace also holds `docs/` (TanStack Start + Fumadocs site, four locales) and `examples/design-system/` (Vite + Storybook).
+- pnpm workspace with two published packages: the library in `packages/emotion-variants/` and the codemod CLI `@emotion-variants/codemods` in `packages/codemods/`. The workspace also holds `docs/` (TanStack Start + Fumadocs site, four locales) and `examples/design-system/` (Vite + Storybook).
 - In `packages/emotion-variants/`, `src/ev.ts` holds the implementation, `src/types.ts` holds every public type, and `src/index.ts` is the only entry point.
 - `vp pack` (tsdown) builds ESM (`.js`) and CJS (`.cjs`) with type definitions.
-- The root `vite.config.ts` holds the `lint`, `fmt`, and `staged` config for the whole repo. `packages/emotion-variants/vite.config.ts` holds `pack` and `test`. Git hooks live in `.vite-hooks/`.
+- The root `vite.config.ts` holds the `lint`, `fmt`, and `staged` config for the whole repo. Each package's own `vite.config.ts` holds `pack` and `test`. Git hooks live in `.vite-hooks/`.
 - Root scripts delegate to the packages, so every command above runs from the repo root.
-- No runtime dependencies. The only peer dependency is `@emotion/react ^11`.
+- The library has no runtime dependencies. Its only peer dependency is `@emotion/react ^11`.
+- In `packages/codemods/`, `src/cli.ts` is the `bin` entry and each file in `src/transforms/` is one jscodeshift transform, built to CJS because jscodeshift loads transforms with `require`. Transform tests are inline input and output strings in `tests/`.
 - Tests live in `packages/emotion-variants/tests/`, not next to the source: `ev.test.ts` for runtime behavior, `types.test.ts` for type inference.
 
 ## Conventions
@@ -34,7 +35,8 @@ A change is done when `pnpm test:types`, `pnpm check`, `pnpm test`, and `pnpm kn
 - Named exports only. Import types with `import type`.
 - Change a public API in this order: `src/types.ts`, `src/ev.ts`, `src/index.ts`, `tests/` (all in `packages/emotion-variants/`), then `docs/`.
 - Prefix thrown error messages with `[emotion-variants]`.
-- A change to `packages/emotion-variants/src/` or the published fields of its `package.json` needs a changeset file (`pnpm changeset`) in the same PR. Changes to `README.md`, the docs site, examples, CI, and tooling do not. A `README.md` change reaches npm with the next release.
+- A change to a package's `src/` or the published fields of its `package.json` needs a changeset file (`pnpm changeset`) in the same PR. Changes to `README.md`, the docs site, examples, CI, and tooling do not. A `README.md` change reaches npm with the next release.
+- A changeset names the package it changes: `emotion-variants` or `@emotion-variants/codemods`.
 - The first line of a changeset is the commit header of the change (`type(scope): subject`, the same as the PR title). Details, lists, and code snippets go below it as a description, after a blank line. `CONTRIBUTING.md` has an example.
 - Commits follow `type(scope): subject` with a required scope and a lowercase imperative English subject. Branches are named `type/short-topic` and PRs target `main`.
 

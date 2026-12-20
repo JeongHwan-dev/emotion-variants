@@ -71,7 +71,7 @@ export default defineConfig({
         },
       },
       {
-        files: ['docs/scripts/**'],
+        files: ['docs/scripts/**', 'packages/codemods/src/cli.ts'],
         rules: {
           'no-console': 'off',
         },

@@ -1,0 +1,91 @@
+---
+title: Codemods
+description: 'コマンドひとつで、コードを新しい emotion-variants のバージョンに合わせて書き換えます。'
+---
+
+`@emotion-variants/codemods` は、breaking change に合わせてソースファイルを書き換える CLI です。[jscodeshift](https://github.com/facebook/jscodeshift) をベースにしており、Node.js 22 以降が必要です。
+
+```bash
+npx @emotion-variants/codemods <transform> <path...> [options]
+```
+
+codemod を実行する前に、作業内容を commit または stash してください。結果の確認と取り消しが簡単になります。
+
+## v3-class-name
+
+v2 の class name の呼び出しを [v3 のヘルパー](./migration.mdx#migrating-to-v3)に移します。
+
+### ヘルパーモジュールを作成する
+
+codemod は `className` と `classNameMap` の import を追加しますが、そのモジュール自体は作成しません。先に追加してください。
+
+```ts
+// src/class-name.ts
+import { css } from '@emotion/css';
+import { createClassName } from 'emotion-variants';
+
+export const { className, classNameMap } = createClassName(css);
+```
+
+### codemod を実行する
+
+書き換えるファイルまたはディレクトリを渡し、ヘルパーモジュールを `--helpers` で指定します。
+
+```bash
+npx @emotion-variants/codemods v3-class-name src --helpers ./src/class-name.ts
+```
+
+```diff
++ import { className, classNameMap } from './class-name';
+
+- button.className({ size: 'large' });
++ className(button, { size: 'large' });
+
+- button.classNames.variants.size.small;
++ classNameMap(button).variants.size.small;
+
+- import type { EvClassNames } from 'emotion-variants';
++ import type { EvClassNameMap } from 'emotion-variants';
+```
+
+### オプション
+
+| オプション           | 説明                                                                                                                                                                                                 |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--helpers <module>` | `className` と `classNameMap` を export するモジュールです。`./`、`../`、`/` で始まるパスは、ファイルごとの相対パスで import します。`@/class-name` のようなそれ以外の値は、そのまま import します。 |
+| `--dry`              | ファイルを書き込まず、変更される内容だけを報告します。                                                                                                                                               |
+| `--print`            | 変換後のファイルを出力します。                                                                                                                                                                       |
+
+### 書き換える対象
+
+codemod には型情報がないため、値がファイルにどう入ってきたかで判断します。次のレシーバーに対する `.className()` と `.classNames` を書き換えます。
+
+- 同じファイル内で `ev()` の呼び出しから代入された変数
+- `./button.styles` の `button` のように import した名前
+- `styles.button` のように import した名前のプロパティ
+
+ファイルがすでに `className` や `classNameMap` という名前を変数や prop に使っている場合、ヘルパーは別名で import されます。
+
+```tsx
+import { className as evClassName } from './class-name';
+
+const Button = ({ className }: Props) => (
+  <button className={[evClassName(button), className].join(' ')} />
+);
+```
+
+### 手作業が必要なもの
+
+それ以外の値に対する呼び出しはそのまま残ります。たとえば、関数が引数として受け取った `ev()` の結果です。出力には、それぞれが行番号付きで一覧表示されます。
+
+```text
+REP src/use-recipe.ts line 4: left .className() unchanged because its receiver is not a known ev() result
+```
+
+分割代入（`const { classNames } = button`）、computed アクセス（`button['classNames']`）、`typeof button.classNames`、`EvClassNames` の re-export は検出されません。アップグレード後に TypeScript がすべて報告します。
+
+次の手順も手作業で行ってください。
+
+- ヘルパーモジュール以外で `@emotion/css` を使っていなければ、アンインストールしてください。
+- `base` の順序に依存している箇所を確認してください。[移行ガイド](./migration.mdx#migrating-to-v3)にあるとおり、`classNameMap()` は `base` を variant より先に挿入するようになりました。
+- フォーマッターと型チェックを実行してください。追加されたコードはプロジェクトのスタイルに整形されていません。

@@ -39,6 +39,7 @@ These are the default types of `@commitlint/config-conventional`. `commitlint.co
 | Scope | Use for |
 | --- | --- |
 | `core` | `packages/emotion-variants/` (`src/`, `tests/`, and the library README). Also the fallback when a change spans the project |
+| `codemods` | `packages/codemods/` |
 | `site` | The documentation site under `docs/` |
 | `examples` | `examples/` |
 | `package` | `package.json` metadata, workspace layout, and version bumps |
