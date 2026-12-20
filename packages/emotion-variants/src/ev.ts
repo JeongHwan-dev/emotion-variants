@@ -89,7 +89,7 @@ function define(
   {
     extend,
     base,
-    slots,
+    slots: declaredSlots,
     variants = {},
     compoundVariants = [],
     compoundSlots = [],
@@ -97,6 +97,8 @@ function define(
   }: Config,
   breakpoints: Array<[name: string, query: string]>,
 ): EvFunction<Plain> | EvSlotsFunction<string, Plain> {
+  const slots = declaredSlots && Object.keys(declaredSlots).length > 0 ? declaredSlots : undefined;
+
   const parent = extend ? registry.get(extend) : ROOT_INTERNALS;
 
   if (!parent) {

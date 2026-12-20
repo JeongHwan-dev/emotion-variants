@@ -240,6 +240,17 @@ describe('ev - Type Tests', () => {
     expectTypeOf(button()).toEqualTypeOf<SerializedStyles[]>();
   });
 
+  it('types a config with empty slots as one without slots', () => {
+    const style = ev({
+      slots: {},
+      base: {
+        color: 'red',
+      },
+    });
+
+    expectTypeOf(style()).toEqualTypeOf<SerializedStyles[]>();
+  });
+
   it('variantMap and defaultVariants are typed from the config', () => {
     const button = ev({
       variants: {

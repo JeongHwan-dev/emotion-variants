@@ -441,8 +441,10 @@ export interface Ev<B extends string = never> {
    * @param config - Configuration object for the ev function
    * @param config.extend - Another ev() result whose styles and variants this one builds on
    * @param config.base - Base styles applied to all variants
+   * @param config.slots - Named parts of a component and their base styles
    * @param config.variants - Object defining variant-specific styles
    * @param config.compoundVariants - Array of styles for specific variant combinations
+   * @param config.compoundSlots - Styles applied to several slots at once
    * @param config.defaultVariants - Default values for variants
    * @returns A function that accepts variant values and returns an array of SerializedStyles
    *
