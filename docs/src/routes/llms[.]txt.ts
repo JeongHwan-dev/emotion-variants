@@ -11,11 +11,19 @@ function llms() {
 
   // The tree is flat: `meta.json` separators followed by their pages.
   for (const node of source.getPageTree('en').children) {
-    if (node.type === 'separator') lines.push('', `## ${node.name}`, '');
-    if (node.type !== 'page') continue;
+    if (node.type === 'separator') {
+      lines.push('', `## ${node.name}`, '');
+    }
+
+    if (node.type !== 'page') {
+      continue;
+    }
 
     const page = source.getNodePage(node, 'en');
-    if (!page) continue;
+
+    if (!page) {
+      continue;
+    }
 
     const description = page.data.description ? `: ${page.data.description}` : '';
     lines.push(`- [${page.data.title}](${SITE}${markdownUrl(page)})${description}`);

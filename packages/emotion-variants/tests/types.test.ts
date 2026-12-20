@@ -9,35 +9,67 @@ const { className, classNameMap } = createClassName(css);
 
 describe('ev - Type Tests', () => {
   it('createClassName accepts the css of any @emotion/css instance', () => {
-    expectTypeOf(createClassName(createEmotion({ key: 'custom' }).css)).toEqualTypeOf<
-      ReturnType<typeof createClassName>
-    >();
+    expectTypeOf(
+      createClassName(
+        createEmotion({
+          key: 'custom',
+        }).css,
+      ),
+    ).toEqualTypeOf<ReturnType<typeof createClassName>>();
   });
 
   it('infers basic variant types', () => {
     const button = ev({
       variants: {
         size: {
-          small: { fontSize: '12px' },
-          large: { fontSize: '16px' },
+          small: {
+            fontSize: '12px',
+          },
+          large: {
+            fontSize: '16px',
+          },
         },
         color: {
-          primary: { background: 'blue' },
-          secondary: { background: 'gray' },
+          primary: {
+            background: 'blue',
+          },
+          secondary: {
+            background: 'gray',
+          },
         },
       },
     });
 
-    button({ size: 'small', color: 'primary' });
-    button({ size: 'large' });
-    button({ color: 'secondary' });
+    button({
+      size: 'small',
+      color: 'primary',
+    });
+
+    button({
+      size: 'large',
+    });
+
+    button({
+      color: 'secondary',
+    });
+
     button();
 
     type ButtonVariants = Parameters<typeof button>[0];
 
-    const _test1: ButtonVariants = { size: 'small', color: 'primary' };
-    const _test2: ButtonVariants = { size: 'large' };
-    const _test3: ButtonVariants = { color: 'secondary' };
+    const _test1: ButtonVariants = {
+      size: 'small',
+      color: 'primary',
+    };
+
+    const _test2: ButtonVariants = {
+      size: 'large',
+    };
+
+    const _test3: ButtonVariants = {
+      color: 'secondary',
+    };
+
     const _test4: ButtonVariants = {};
 
     expectTypeOf(_test1).not.toBeNever();
@@ -50,24 +82,46 @@ describe('ev - Type Tests', () => {
     const button = ev({
       variants: {
         outlined: {
-          true: { border: '1px solid' },
-          false: { border: 'none' },
+          true: {
+            border: '1px solid',
+          },
+          false: {
+            border: 'none',
+          },
         },
         disabled: {
-          true: { opacity: 0.5 },
+          true: {
+            opacity: 0.5,
+          },
         },
       },
     });
 
-    button({ outlined: true });
-    button({ outlined: false });
-    button({ disabled: true });
+    button({
+      outlined: true,
+    });
+
+    button({
+      outlined: false,
+    });
+
+    button({
+      disabled: true,
+    });
 
     type ButtonVariants = Parameters<typeof button>[0];
 
-    const _test1: ButtonVariants = { outlined: true };
-    const _test2: ButtonVariants = { outlined: false };
-    const _test3: ButtonVariants = { disabled: true };
+    const _test1: ButtonVariants = {
+      outlined: true,
+    };
+
+    const _test2: ButtonVariants = {
+      outlined: false,
+    };
+
+    const _test3: ButtonVariants = {
+      disabled: true,
+    };
 
     expectTypeOf(_test1).not.toBeNever();
     expectTypeOf(_test2).not.toBeNever();
@@ -97,38 +151,62 @@ describe('ev - Type Tests', () => {
         disabled: false,
       },
     });
+
     const props: { disabled?: boolean } = {};
 
-    button({ disabled: props.disabled });
+    button({
+      disabled: props.disabled,
+    });
 
     expectTypeOf<VariantProps<typeof button>>().toEqualTypeOf<{
       disabled?: boolean | undefined;
     }>();
+
     expectTypeOf(classNameMap(button).variants.disabled).toEqualTypeOf<{
       true: string;
     }>();
-    // @ts-expect-error - only boolean values are added
-    button({ disabled: 'yes' });
+
+    button({
+      // @ts-expect-error - only boolean values are added
+      disabled: 'yes',
+    });
   });
 
   it('number variant types', () => {
     const box = ev({
       variants: {
         level: {
-          1: { zIndex: 1 },
-          2: { zIndex: 2 },
-          3: { zIndex: 3 },
+          1: {
+            zIndex: 1,
+          },
+          2: {
+            zIndex: 2,
+          },
+          3: {
+            zIndex: 3,
+          },
         },
       },
     });
 
-    box({ level: 1 });
-    box({ level: 2 });
+    box({
+      level: 1,
+    });
+
+    box({
+      level: 2,
+    });
 
     type BoxVariants = Parameters<typeof box>[0];
 
-    const _test1: BoxVariants = { level: 1 };
-    const _test2: BoxVariants = { level: 2 };
+    const _test1: BoxVariants = {
+      level: 1,
+    };
+
+    const _test2: BoxVariants = {
+      level: 2,
+    };
+
     const _test3: BoxVariants = {};
 
     expectTypeOf(_test1).not.toBeNever();
@@ -140,8 +218,12 @@ describe('ev - Type Tests', () => {
     const button = ev({
       variants: {
         size: {
-          small: { fontSize: '12px' },
-          large: { fontSize: '16px' },
+          small: {
+            fontSize: '12px',
+          },
+          large: {
+            fontSize: '16px',
+          },
         },
       },
     });
@@ -187,6 +269,7 @@ describe('ev - Type Tests', () => {
         size: 'small',
       },
     });
+
     const iconButton = ev({
       extend: button,
       variants: {
@@ -202,6 +285,7 @@ describe('ev - Type Tests', () => {
         },
       },
     });
+
     const card = ev({
       slots: {
         root: {
@@ -218,6 +302,7 @@ describe('ev - Type Tests', () => {
         },
       },
     });
+
     const plain = ev({
       base: {
         padding: '10px',
@@ -229,16 +314,20 @@ describe('ev - Type Tests', () => {
       disabled: Array<'true'>;
       level: Array<'1' | '2'>;
     }>();
+
     expectTypeOf(button.defaultVariants()).toEqualTypeOf<{
       size?: 'small' | 'large' | undefined;
       disabled?: boolean | undefined;
       level?: 1 | 2 | undefined;
     }>();
+
     expectTypeOf(iconButton.variantMap().size).toEqualTypeOf<Array<'small' | 'large' | 'huge'>>();
     expectTypeOf(iconButton.variantMap().round).toEqualTypeOf<Array<'true'>>();
+
     expectTypeOf(iconButton.defaultVariants().size).toEqualTypeOf<
       'small' | 'large' | 'huge' | undefined
     >();
+
     expectTypeOf(card.variantMap()).toEqualTypeOf<{ size: Array<'large'> }>();
     expectTypeOf(card.defaultVariants()).toEqualTypeOf<{ size?: 'large' | undefined }>();
     expectTypeOf(plain.variantMap()).toBeObject();
@@ -258,6 +347,7 @@ describe('ev - Type Tests', () => {
         },
       },
     });
+
     const card = ev({
       slots: {
         root: {
@@ -274,11 +364,13 @@ describe('ev - Type Tests', () => {
         },
       },
     });
+
     const plain = ev({
       base: {
         padding: '10px',
       },
     });
+
     const props: VariantProps<typeof button> & { id: string } = {
       size: 'large',
       id: 'save',
@@ -290,6 +382,7 @@ describe('ev - Type Tests', () => {
     expectTypeOf(rest).branded.toEqualTypeOf<{ id: string }>();
     expectTypeOf(button).toBeCallableWith(variantProps);
     expectTypeOf(card.splitVariantProps(props)[1]).branded.toEqualTypeOf<{ id: string }>();
+
     expectTypeOf(plain.splitVariantProps(props)[1]).branded.toEqualTypeOf<{
       size?: 'small' | 'large';
       id: string;
@@ -302,6 +395,7 @@ describe('ev - Type Tests', () => {
         md: '@media (min-width: 768px)',
       },
     });
+
     const button = responsiveEv({
       variants: {
         color: {
@@ -314,6 +408,7 @@ describe('ev - Type Tests', () => {
         },
       },
     });
+
     const iconButton = responsiveEv({
       extend: button,
       variants: {
@@ -329,6 +424,7 @@ describe('ev - Type Tests', () => {
     });
 
     type Color = 'primary' | 'secondary';
+
     type Variants = VariantProps<typeof iconButton>;
 
     const [variantProps, rest] = iconButton.splitVariantProps({} as { title?: string } & Variants);
@@ -337,6 +433,7 @@ describe('ev - Type Tests', () => {
       color?: Color | { initial?: Color; md?: Color };
       round?: boolean | { initial?: boolean; md?: boolean };
     }>();
+
     expectTypeOf(rest).branded.toEqualTypeOf<{ title?: string }>();
     expectTypeOf(iconButton).toBeCallableWith(variantProps);
 
@@ -351,35 +448,56 @@ describe('ev - Type Tests', () => {
 
   it('classNameMap and className types', () => {
     const button = ev({
-      base: { padding: '10px' },
+      base: {
+        padding: '10px',
+      },
       variants: {
         size: {
-          small: { fontSize: '12px' },
-          large: { fontSize: '16px' },
+          small: {
+            fontSize: '12px',
+          },
+          large: {
+            fontSize: '16px',
+          },
         },
         outlined: {
-          true: { border: '1px solid' },
-          false: { border: 'none' },
+          true: {
+            border: '1px solid',
+          },
+          false: {
+            border: 'none',
+          },
         },
         level: {
-          1: { zIndex: 1 },
-          2: { zIndex: 2 },
+          1: {
+            zIndex: 1,
+          },
+          2: {
+            zIndex: 2,
+          },
         },
       },
     });
 
     expectTypeOf(classNameMap(button).base).toBeString();
+
     expectTypeOf(classNameMap(button).variants.size).toEqualTypeOf<{
       small: string;
       large: string;
     }>();
+
     expectTypeOf(classNameMap(button).variants.outlined).toEqualTypeOf<{
       true: string;
       false: string;
     }>();
+
     expectTypeOf(classNameMap(button).variants.level).toEqualTypeOf<{ 1: string; 2: string }>();
+
     // @ts-expect-error - 'medium' is not a size value
-    className(button, { size: 'medium' });
+    className(button, {
+      size: 'medium',
+    });
+
     expectTypeOf(className(button)).toBeString();
   });
 
@@ -412,6 +530,7 @@ describe('ev - Type Tests', () => {
         },
       },
     });
+
     const plain = ev({
       base: {
         padding: '10px',
@@ -423,12 +542,15 @@ describe('ev - Type Tests', () => {
       outlined?: boolean | undefined;
       level?: 1 | 2 | undefined;
     }>();
+
     expectTypeOf<VariantProps<typeof button>>().toEqualTypeOf<
       NonNullable<Parameters<typeof button>[0]>
     >();
+
     expectTypeOf<VariantProps<typeof plain>>().toEqualTypeOf<
       NonNullable<Parameters<typeof plain>[0]>
     >();
+
     expectTypeOf<VariantProps<string>>().toBeNever();
   });
 
@@ -438,6 +560,7 @@ describe('ev - Type Tests', () => {
         md: '@media (min-width: 768px)',
       },
     });
+
     const config = {
       variants: {
         size: {
@@ -450,6 +573,7 @@ describe('ev - Type Tests', () => {
         },
       },
     };
+
     const button = ev({
       ...config,
       compoundVariants: [
@@ -466,10 +590,14 @@ describe('ev - Type Tests', () => {
         size: undefined,
       },
     });
+
     const responsive = responsiveEv(config);
     const props: { size?: 'small' | 'large' } = {};
 
-    button({ size: props.size });
+    button({
+      size: props.size,
+    });
+
     responsive({
       size: {
         initial: props.size,
@@ -505,10 +633,12 @@ describe('ev - Type Tests', () => {
       size: 'small' | 'large';
       outlined?: boolean | undefined;
     }>();
+
     expectTypeOf<RequiredVariantProps<typeof button>>().branded.toEqualTypeOf<{
       size: 'small' | 'large';
       outlined: boolean;
     }>();
+
     // @ts-expect-error - not a variant key
     expectTypeOf<RequiredVariantProps<typeof button, 'color'>>().not.toBeNever();
     expectTypeOf<RequiredVariantProps<string>>().toBeNever();
@@ -520,6 +650,7 @@ describe('ev - Type Tests', () => {
         md: '@media (min-width: 768px)',
       },
     });
+
     const card = responsiveEv({
       slots: {
         root: {
@@ -541,6 +672,7 @@ describe('ev - Type Tests', () => {
         },
       },
     });
+
     const elevatedCard = responsiveEv({
       extend: card,
       variants: {
@@ -683,19 +815,23 @@ describe('ev - Type Tests', () => {
     type Variants = {
       size?: 'small' | 'large' | undefined;
     };
+
     type SlotFunction = (slotVariants?: Variants) => SerializedStyles[];
 
     expectTypeOf(card()).toEqualTypeOf<{
       root: SlotFunction;
       title: SlotFunction;
     }>();
+
     expectTypeOf(className(card)).toEqualTypeOf<{
       root: string;
       title: string;
     }>();
+
     expectTypeOf<VariantProps<typeof card>>().toEqualTypeOf<Variants>();
     // @ts-expect-error - classNameMap() does not accept a function with slots
     expect(() => classNameMap(card)).toThrow();
+
     card().title({
       // @ts-expect-error - 'medium' is not a size value
       size: 'medium',
@@ -802,6 +938,7 @@ describe('ev - Type Tests', () => {
         },
       },
     });
+
     const iconButton = ev({
       extend: button,
       variants: {
@@ -851,6 +988,7 @@ describe('ev - Type Tests', () => {
       tone?: 'neutral' | 'danger' | undefined;
       round?: boolean | undefined;
     }>();
+
     expectTypeOf(iconButton()).toEqualTypeOf<SerializedStyles[]>();
     expectTypeOf(iconButton.variants()).toEqualTypeOf<Array<'size' | 'tone' | 'round'>>();
     expectTypeOf(classNameMap(iconButton).variants.size.huge).toBeString();
@@ -914,6 +1052,7 @@ describe('ev - Type Tests', () => {
         },
       },
     });
+
     const mediaCard = ev({
       extend: card,
       slots: {
@@ -946,6 +1085,7 @@ describe('ev - Type Tests', () => {
     type Variants = {
       size?: 'small' | 'large' | undefined;
     };
+
     type SlotFunction = (slotVariants?: Variants) => SerializedStyles[];
 
     expectTypeOf(mediaCard()).toEqualTypeOf<{
@@ -953,6 +1093,7 @@ describe('ev - Type Tests', () => {
       title: SlotFunction;
       footer: SlotFunction;
     }>();
+
     // @ts-expect-error - classNameMap() does not accept a function with slots
     expect(() => classNameMap(mediaCard)).toThrow();
 
@@ -985,6 +1126,7 @@ describe('ev - Type Tests', () => {
         padding: '8px',
       },
     });
+
     const card = ev({
       slots: {
         root: {
@@ -1028,6 +1170,7 @@ describe('ev - Type Tests', () => {
         lg: '@media (min-width: 1024px)',
       },
     });
+
     const button = responsive({
       variants: {
         size: {
@@ -1059,6 +1202,7 @@ describe('ev - Type Tests', () => {
           }
         | undefined;
     }>();
+
     expectTypeOf(button).toEqualTypeOf<
       EvFunction<
         {
@@ -1082,6 +1226,7 @@ describe('ev - Type Tests', () => {
         md: 'medium',
       },
     });
+
     button({
       size: {
         // @ts-expect-error - 'xl' is not a declared breakpoint
@@ -1116,6 +1261,7 @@ describe('ev - Type Tests', () => {
         lg: 'small',
       },
     });
+
     responsive({
       extend: button,
     })({
@@ -1153,13 +1299,16 @@ describe('ev - Type Tests', () => {
 
   it('type-safe with empty variants', () => {
     const style = ev({
-      base: { padding: '10px' },
+      base: {
+        padding: '10px',
+      },
     });
 
     style();
     style({});
 
     type StyleVariants = Parameters<typeof style>[0];
+
     const _test1: StyleVariants = {};
     expectTypeOf(_test1).not.toBeNever();
   });

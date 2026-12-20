@@ -21,7 +21,10 @@ const getLanding = createServerFn({
     // The Before and After snippets are the Introduction page's own, so the two cannot drift apart.
     const mdx = await readFile(`content/docs/${lang}/introduction.mdx`, 'utf8');
     const [before, after] = [...mdx.matchAll(/```tsx\n([\s\S]*?)\n```/g)].map((match) => match[1]);
-    if (!after) throw new Error(`${lang}/introduction.mdx needs its Before and After code blocks.`);
+
+    if (!after) {
+      throw new Error(`${lang}/introduction.mdx needs its Before and After code blocks.`);
+    }
 
     return {
       // The last step explains the After code further instead of changing it.

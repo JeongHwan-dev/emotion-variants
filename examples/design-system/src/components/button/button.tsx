@@ -10,7 +10,15 @@ export function Button({
   ...props
 }: ButtonProps) {
   return (
-    <button css={buttonStyles({ color, variant, display, size })} {...props}>
+    <button
+      css={buttonStyles({
+        color,
+        variant,
+        display,
+        size,
+      })}
+      {...props}
+    >
       {children}
     </button>
   );

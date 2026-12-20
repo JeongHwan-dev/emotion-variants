@@ -16,6 +16,7 @@ import type { SharedProps } from 'fumadocs-ui/contexts/search';
 
 export function StaticSearchDialog(props: SharedProps) {
   const { locale } = useI18n();
+
   const search = useStaticSearch({
     locale,
   });

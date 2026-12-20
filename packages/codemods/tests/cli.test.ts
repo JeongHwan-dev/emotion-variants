@@ -24,6 +24,7 @@ it('rewrites a directory through the built cli', () => {
   );
 
   expect(stdout).toContain('1 ok');
+
   expect(readFileSync(file, 'utf8')).toBe(
     "import { button } from './button.styles';\n\nimport { className } from '@/class-name';\n\nclassName(button);\n",
   );

@@ -14,18 +14,70 @@ export default defineConfig({
     singleQuote: true,
   },
   lint: {
+    ignorePatterns: ['**/routeTree.gen.ts'],
     plugins: ['typescript', 'unicorn', 'oxc', 'import'],
     jsPlugins: [
       {
         name: 'vite-plus',
         specifier: 'vite-plus/oxlint-plugin',
       },
+      {
+        name: '@stylistic',
+        specifier: '@stylistic/eslint-plugin',
+      },
     ],
     options: {
       reportUnusedDisableDirectives: 'error',
     },
     rules: {
+      '@stylistic/padding-line-between-statements': [
+        'error',
+        {
+          blankLine: 'always',
+          prev: '*',
+          next: ['if', 'for', 'while', 'do', 'switch', 'try', 'throw', 'return'],
+        },
+        {
+          blankLine: 'always',
+          prev: 'block-like',
+          next: '*',
+        },
+        {
+          blankLine: 'always',
+          prev: [
+            'multiline-const',
+            'multiline-let',
+            'multiline-expression',
+            'class',
+            'interface',
+            'type',
+          ],
+          next: '*',
+        },
+        {
+          blankLine: 'always',
+          prev: '*',
+          next: [
+            'multiline-const',
+            'multiline-let',
+            'multiline-expression',
+            'class',
+            'interface',
+            'type',
+            'function',
+          ],
+        },
+      ],
+      '@stylistic/object-curly-newline': [
+        'error',
+        {
+          ObjectExpression: {
+            minProperties: 1,
+          },
+        },
+      ],
       'array-callback-return': 'error',
+      curly: ['error', 'all'],
       eqeqeq: ['error', 'always'],
       'no-console': [
         'error',
@@ -41,6 +93,7 @@ export default defineConfig({
       'object-shorthand': 'error',
       'prefer-const': 'error',
       'prefer-template': 'error',
+      'import/newline-after-import': 'error',
       'import/consistent-type-specifier-style': ['error', 'prefer-top-level'],
       'typescript/consistent-type-imports': [
         'error',

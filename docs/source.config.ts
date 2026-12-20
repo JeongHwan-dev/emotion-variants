@@ -14,8 +14,12 @@ type Node = {
  */
 function remarkDropH1() {
   return function drop(node: Node) {
-    if (!node.children) return;
+    if (!node.children) {
+      return;
+    }
+
     node.children = node.children.filter((child) => child.type !== 'heading' || child.depth !== 1);
+
     for (const child of node.children) {
       drop(child);
     }

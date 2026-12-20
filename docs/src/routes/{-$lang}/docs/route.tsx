@@ -45,6 +45,7 @@ function DocsShell({
   children: ReactNode;
 }) {
   const options = baseOptions(lang);
+
   const { pageTree } = useFumadocsLoader({
     pageTree: tree,
   });

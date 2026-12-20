@@ -27,6 +27,7 @@ export function OpenMenu({
   pageUrl: string;
 }) {
   const q = label('Read {url}, I want to ask questions about it.').replace('{url}', pageUrl);
+
   const items: [string, string, ReactNode][] = [
     [label('View as Markdown'), markdownUrl, <TextAlignStartIcon />],
     [label('Open in GitHub'), githubUrl, <GithubIcon />],

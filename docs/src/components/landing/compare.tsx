@@ -36,28 +36,41 @@ export function BeforeAfter({ steps }: { steps: CompareStep[] }) {
   const code = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!list.current) return;
+    if (!list.current) {
+      return;
+    }
 
     // The root shrinks to the viewport's horizontal center line: the step crossing it is active.
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) setIndex(Number((entry.target as HTMLElement).dataset.index));
+          if (entry.isIntersecting) {
+            setIndex(Number((entry.target as HTMLElement).dataset.index));
+          }
         }
       },
       {
         rootMargin: '-50% 0px -50% 0px',
       },
     );
-    for (const step of list.current.children) observer.observe(step);
+
+    for (const step of list.current.children) {
+      observer.observe(step);
+    }
+
     return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
     const panel = code.current;
-    if (!panel) return;
+
+    if (!panel) {
+      return;
+    }
+
     // A step that keeps the previous step's code explains its end: the type and the component.
     const continues = steps[index].code === steps[index - 1]?.code;
+
     panel.scrollTo({
       top: continues ? panel.scrollHeight : 0,
     });

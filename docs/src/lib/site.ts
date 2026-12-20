@@ -16,6 +16,7 @@ export function absolute(path: string) {
 
 export function pathLang(pathname: string): Lang {
   const segment = pathname.split('/')[1];
+
   return i18n.languages.find((lang) => lang === segment) ?? 'en';
 }
 
@@ -23,8 +24,10 @@ export function pathLang(pathname: string): Lang {
 export function alternateLanguages(urlOf: (lang: Lang) => string | undefined) {
   const entries = i18n.languages.flatMap((lang) => {
     const url = urlOf(lang);
+
     return url ? [[lang, url] as const] : [];
   });
+
   const en = urlOf('en');
 
   return Object.fromEntries(en ? [...entries, ['x-default', en]] : entries);

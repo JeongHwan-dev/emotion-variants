@@ -27,6 +27,7 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@commitlint/types": "^21.3.0",
+    "@stylistic/eslint-plugin": "^6.1.0",
     "knip": "^6.34.0",
     "sherif": "^1.13.0",
     "vite-plus": "catalog:"
