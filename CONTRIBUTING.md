@@ -43,6 +43,7 @@ pnpm test           # run the tests (Vitest)
 pnpm test:types     # type-check src and tests
 pnpm check          # format and lint check (check:fix to write)
 pnpm knip           # find unused files, exports, and dependencies
+pnpm sherif         # check that package.json files agree across the workspace
 pnpm docs:dev       # build the library, then run the docs site
 pnpm changeset      # add a changeset for a published change
 ```
@@ -95,6 +96,7 @@ Name branches `type/short-topic`, such as `feat/slots` or `fix/boolean-default-v
    pnpm check
    pnpm test
    pnpm knip
+   pnpm sherif
    ```
 
 4. Add a changeset if your change affects the published package (see below).

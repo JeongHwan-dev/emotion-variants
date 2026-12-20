@@ -38,7 +38,7 @@ The body is a briefing a reviewer reads in one minute.
 | 📦 Scope | What the PR includes, what it leaves out on purpose, and what is deferred. |
 | ⚖️ Trade-offs | Only the alternatives a reviewer would ask about, and why they were not chosen. If the commits and diff do not show the intent, ask the user instead of guessing. |
 | 💥 Impact | What could break outside the diff. Grep the changed exports in `packages/`, `docs/`, and `examples/`, and say why the change is safe. |
-| 🧪 Verification | The `Item / Command or method / Result` table. List only what was actually run (`pnpm test`, `pnpm test:types`, `pnpm check`, `pnpm knip`), including checks that failed or were skipped. |
+| 🧪 Verification | The `Item / Command or method / Result` table. List only what was actually run (`pnpm test`, `pnpm test:types`, `pnpm check`, `pnpm knip`, `pnpm sherif`), including checks that failed or were skipped. |
 
 ## Steps
 
