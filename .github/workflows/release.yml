@@ -73,10 +73,10 @@ jobs:
         run: |
           set -euo pipefail
 
-          version=$(echo "$PUBLISHED_PACKAGES" | jq -er '.[0].version')
+          version=$(echo "$PUBLISHED_PACKAGES" | jq -er '.[] | select(.name == "emotion-variants") | .version')
           tag="v${version}"
 
-          notes=$(awk -v v="$version" '$0 == "## " v {f=1; next} /^## /{f=0} f' CHANGELOG.md)
+          notes=$(awk -v v="$version" '$0 == "## " v {f=1; next} /^## /{f=0} f' packages/emotion-variants/CHANGELOG.md)
           if [ -z "$(echo "$notes" | tr -d '[:space:]')" ]; then
             echo "::error::No CHANGELOG.md section found for ${version}"
             exit 1

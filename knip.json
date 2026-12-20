@@ -6,8 +6,10 @@
   },
   "workspaces": {
     ".": {
-      "project": ["src/**/*.ts", "tests/**/*.ts"],
       "ignoreDependencies": ["@commitlint/cli"]
+    },
+    "packages/emotion-variants": {
+      "project": ["src/**/*.ts", "tests/**/*.ts"]
     }
   }
 }

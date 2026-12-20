@@ -23,7 +23,7 @@ Type and scope are lowercase English, and the description is English. **The scop
 | `feat` | A new feature |
 | `fix` | A bug fix |
 | `build` | Build system, bundler, dependencies |
-| `chore` | Other housekeeping that does not touch `src` or `tests` |
+| `chore` | Other housekeeping that does not touch a package's `src` or `tests` |
 | `ci` | CI configuration and workflows |
 | `docs` | Documentation only |
 | `style` | Formatting with no effect on behavior |
@@ -38,10 +38,10 @@ These are the default types of `@commitlint/config-conventional`. `commitlint.co
 
 | Scope | Use for |
 | --- | --- |
-| `core` | `src/`, `tests/`, and the library README. Also the fallback when a change spans the project |
+| `core` | `packages/emotion-variants/` (`src/`, `tests/`, and the library README). Also the fallback when a change spans the project |
 | `site` | The documentation site under `docs/` |
 | `examples` | `examples/` |
-| `package` | `package.json` metadata and version bumps |
+| `package` | `package.json` metadata, workspace layout, and version bumps |
 | `deps` | Dependency changes and overrides |
 | `workflows` | `.github/workflows/` |
 | `github` | Other files under `.github/` |

@@ -4,12 +4,12 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - 'src/**'
-      - 'package.json'
+      - 'packages/emotion-variants/src/**'
+      - 'packages/emotion-variants/package.json'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
-      - 'vite.config.ts'
-      - 'tsconfig.json'
+      - 'packages/emotion-variants/vite.config.ts'
+      - 'packages/emotion-variants/tsconfig.json'
       - '.github/workflows/compressed-size.yml'
 
 permissions:
@@ -41,4 +41,4 @@ jobs:
         uses: preactjs/compressed-size-action@f322c295dde06a1cb7ccaef105732dd8a726d1d9 # 2.10.0
         with:
           # The default also matches examples/*/dist.
-          pattern: './dist/**/*.{js,cjs}'
+          pattern: './packages/emotion-variants/dist/**/*.{js,cjs}'

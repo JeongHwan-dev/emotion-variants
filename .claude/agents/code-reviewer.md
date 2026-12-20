@@ -15,12 +15,12 @@ Review the files you were given. With no files given, review `git diff main...HE
 
 Read `CLAUDE.md` and the matching files in `.claude/rules/` first. They are the source of the conventions, so do not restate them from memory.
 
-1. **Public API and types**: Does inference still work for string, number, and boolean variants? Is there an `any` without an `oxlint-disable-next-line` reason? Is every new public type exported from `src/index.ts`? Does an exported signature change in a way that breaks existing callers?
+1. **Public API and types**: Does inference still work for string, number, and boolean variants? Is there an `any` without an `oxlint-disable-next-line` reason? Is every new public type exported from `packages/emotion-variants/src/index.ts`? Does an exported signature change in a way that breaks existing callers?
 2. **TSDoc**: Does every new or changed export have a summary, `@param`, `@returns`, and an `@example` that matches the implementation?
-3. **Tests**: Does a behavior change have a runtime test in `tests/ev.test.ts` and a type test in `tests/types.test.ts`?
+3. **Tests**: Does a behavior change have a runtime test in `packages/emotion-variants/tests/ev.test.ts` and a type test in `packages/emotion-variants/tests/types.test.ts`?
 4. **Docs**: Does a public API change update the same page in all four locales under `docs/content/docs/`?
-5. **Changeset**: Does a change to `src/` or the published fields of `package.json` include a `.changeset/*.md` file with the right bump (major for a breaking change)? Is its first line the commit header, with any details below it as a description?
-6. **Boundaries**: Does anything in `src` import `@emotion/css` or add a runtime dependency?
+5. **Changeset**: Does a change to `packages/emotion-variants/src/` or the published fields of its `package.json` include a `.changeset/*.md` file with the right bump (major for a breaking change)? Is its first line the commit header, with any details below it as a description?
+6. **Boundaries**: Does anything in `packages/emotion-variants/src` import `@emotion/css` or add a runtime dependency?
 7. **Correctness**: Trace the changed code paths and look for wrong results on edge cases such as empty variants, missing defaults, and compound variants.
 
 ## Report

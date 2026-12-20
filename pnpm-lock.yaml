@@ -146,39 +146,12 @@ importers:
       '@commitlint/types':
         specifier: ^21.3.0
         version: 21.3.0
-      '@emotion/css':
-        specifier: ^11.13.5
-        version: 11.13.5(supports-color@7.2.0)
-      '@emotion/react':
-        specifier: ^11.13.5
-        version: 11.14.0(@types/react@18.3.31)(react@18.3.1)(supports-color@7.2.0)
-      '@types/node':
-        specifier: ^22.0.0
-        version: 22.20.5
-      '@types/react':
-        specifier: ^18.3.12
-        version: 18.3.31
-      '@vitest/coverage-v8':
-        specifier: 'catalog:'
-        version: 5.1.2(@vitest/browser@5.1.2)(vitest@5.1.2)
-      happy-dom:
-        specifier: ^21.0.4
-        version: 21.0.4
       knip:
         specifier: ^6.34.0
         version: 6.34.0
-      react:
-        specifier: ^18.3.1
-        version: 18.3.1
-      typescript:
-        specifier: ^5.7.2
-        version: 5.9.3
       vite-plus:
         specifier: 'catalog:'
         version: 1.10.0(@types/node@22.20.5)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(happy-dom@21.0.4)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.0)
-      vitest:
-        specifier: 'catalog:'
-        version: 5.1.2(@types/node@22.20.5)(@vitest/browser-preview@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.0))(happy-dom@21.0.4)
 
   docs:
     dependencies:
@@ -214,7 +187,7 @@ importers:
         version: 1.3.2
       emotion-variants:
         specifier: workspace:*
-        version: link:..
+        version: link:../packages/emotion-variants
       fumadocs-core:
         specifier: ^17.0.1
         version: 17.0.1(@fumari/oxc-wasm@0.1.0(@oxc-project/types@0.162.0))(@mdx-js/mdx@3.1.1(supports-color@7.2.0))(@tanstack/react-router@1.171.0(@types/react@19.2.18)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/estree-jsx@1.0.5)(@types/hast@3.0.5)(@types/mdast@4.0.4)(@types/react@19.2.18)(algoliasearch@5.61.0)(lucide-react@1.72.0(@types/react@19.2.18)(react@19.3.1))(next@16.4.6(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@22.20.5)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(shiki@4.6.0)(supports-color@7.2.0)(zod@4.6.7)
@@ -278,7 +251,7 @@ importers:
         version: 11.14.0(@types/react@19.2.18)(react@19.3.1)(supports-color@7.2.0)
       emotion-variants:
         specifier: workspace:*
-        version: link:../..
+        version: link:../../packages/emotion-variants
       react:
         specifier: ^19.2.0
         version: 19.3.1
@@ -313,6 +286,39 @@ importers:
       vite-plus:
         specifier: 'catalog:'
         version: 1.10.0(@types/node@22.20.5)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(happy-dom@21.0.4)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.0)
+
+  packages/emotion-variants:
+    devDependencies:
+      '@emotion/css':
+        specifier: ^11.13.5
+        version: 11.13.5(supports-color@7.2.0)
+      '@emotion/react':
+        specifier: ^11.13.5
+        version: 11.14.0(@types/react@18.3.31)(react@18.3.1)(supports-color@7.2.0)
+      '@types/node':
+        specifier: ^22.0.0
+        version: 22.20.5
+      '@types/react':
+        specifier: ^18.3.12
+        version: 18.3.31
+      '@vitest/coverage-v8':
+        specifier: 'catalog:'
+        version: 5.1.2(@vitest/browser@5.1.2)(vitest@5.1.2)
+      happy-dom:
+        specifier: ^21.0.4
+        version: 21.0.4
+      react:
+        specifier: ^18.3.1
+        version: 18.3.1
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+      vite-plus:
+        specifier: 'catalog:'
+        version: 1.10.0(@types/node@22.20.5)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(happy-dom@21.0.4)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.0)
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@22.20.5)(@vitest/browser-preview@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.0))(happy-dom@21.0.4)
 
 packages:
 
