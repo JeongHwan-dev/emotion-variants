@@ -65,6 +65,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Assign Version PR
+        if: steps.changesets.outputs.pr-number
+        run: gh pr edit ${{ steps.changesets.outputs.pr-number }} --add-assignee ${{ github.repository_owner }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+
       - name: Tag and create the GitHub release
         if: steps.changesets.outputs.published == 'true'
         env:
