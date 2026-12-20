@@ -1,7 +1,7 @@
 name: Auto PR Assignee
 
 on:
-  pull_request:
+  pull_request_target:
     types: [opened, reopened]
 
 permissions:
@@ -10,8 +10,6 @@ permissions:
 jobs:
   assign-author:
     name: Assign Author
-    # Fork PRs get a read-only token, so assigning would fail.
-    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - name: Assign PR to repository owner
