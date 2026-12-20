@@ -387,4 +387,4 @@ export function createEv<B extends string = never>({
   };
 }
 
-export const { ev } = createEv();
+export const ev: Ev = createEv().ev;

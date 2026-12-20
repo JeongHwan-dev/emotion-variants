@@ -316,9 +316,9 @@ describe('ev - Type Tests', () => {
     }>();
 
     expectTypeOf(button.defaultVariants()).toEqualTypeOf<{
-      size?: 'small' | 'large';
-      disabled?: boolean;
-      level?: 1 | 2;
+      size?: 'small' | 'large' | undefined;
+      disabled?: boolean | undefined;
+      level?: 1 | 2 | undefined;
     }>();
 
     expectTypeOf(iconButton.variantMap().size).toEqualTypeOf<Array<'small' | 'large' | 'huge'>>();
@@ -329,7 +329,7 @@ describe('ev - Type Tests', () => {
     >();
 
     expectTypeOf(card.variantMap()).toEqualTypeOf<{ size: Array<'large'> }>();
-    expectTypeOf(card.defaultVariants()).toEqualTypeOf<{ size?: 'large' }>();
+    expectTypeOf(card.defaultVariants()).toEqualTypeOf<{ size?: 'large' | undefined }>();
     expectTypeOf(plain.variantMap()).toBeObject();
     expectTypeOf(button).toBeCallableWith(button.defaultVariants());
   });
@@ -378,7 +378,7 @@ describe('ev - Type Tests', () => {
 
     const [variantProps, rest] = button.splitVariantProps(props);
 
-    expectTypeOf(variantProps).toEqualTypeOf<{ size?: 'small' | 'large' }>();
+    expectTypeOf(variantProps).toEqualTypeOf<{ size?: 'small' | 'large' | undefined }>();
     expectTypeOf(rest).branded.toEqualTypeOf<{ id: string }>();
     expectTypeOf(button).toBeCallableWith(variantProps);
     expectTypeOf(card.splitVariantProps(props)[1]).branded.toEqualTypeOf<{ id: string }>();
@@ -538,9 +538,9 @@ describe('ev - Type Tests', () => {
     });
 
     expectTypeOf<VariantProps<typeof button>>().toEqualTypeOf<{
-      size?: 'small' | 'large';
-      outlined?: boolean;
-      level?: 1 | 2;
+      size?: 'small' | 'large' | undefined;
+      outlined?: boolean | undefined;
+      level?: 1 | 2 | undefined;
     }>();
 
     expectTypeOf<VariantProps<typeof button>>().toEqualTypeOf<
@@ -813,7 +813,7 @@ describe('ev - Type Tests', () => {
     });
 
     type Variants = {
-      size?: 'small' | 'large';
+      size?: 'small' | 'large' | undefined;
     };
 
     type SlotFunction = (slotVariants?: Variants) => SerializedStyles[];
@@ -984,9 +984,9 @@ describe('ev - Type Tests', () => {
     });
 
     expectTypeOf<VariantProps<typeof iconButton>>().toEqualTypeOf<{
-      size?: 'small' | 'large' | 'huge';
-      tone?: 'neutral' | 'danger';
-      round?: boolean;
+      size?: 'small' | 'large' | 'huge' | undefined;
+      tone?: 'neutral' | 'danger' | undefined;
+      round?: boolean | undefined;
     }>();
 
     expectTypeOf(iconButton()).toEqualTypeOf<SerializedStyles[]>();
@@ -1027,7 +1027,7 @@ describe('ev - Type Tests', () => {
     });
 
     expectTypeOf<VariantProps<typeof link>>().toEqualTypeOf<{
-      underline?: boolean;
+      underline?: boolean | undefined;
     }>();
   });
 
@@ -1083,7 +1083,7 @@ describe('ev - Type Tests', () => {
     });
 
     type Variants = {
-      size?: 'small' | 'large';
+      size?: 'small' | 'large' | undefined;
     };
 
     type SlotFunction = (slotVariants?: Variants) => SerializedStyles[];
@@ -1196,10 +1196,11 @@ describe('ev - Type Tests', () => {
       size?:
         | Size
         | {
-            initial?: Size;
-            md?: Size;
-            lg?: Size;
-          };
+            initial?: Size | undefined;
+            md?: Size | undefined;
+            lg?: Size | undefined;
+          }
+        | undefined;
     }>();
 
     expectTypeOf(button).toEqualTypeOf<
