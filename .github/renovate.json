@@ -23,16 +23,20 @@
       "enabled": false
     },
     {
-      "description": "Package tests run against the lowest supported React and Node",
+      "description": "Package tests run against the lowest supported React",
       "matchFileNames": ["packages/*/package.json"],
-      "matchPackageNames": ["react", "@types/react", "@types/node"],
+      "matchPackageNames": ["react", "@types/react"],
       "matchUpdateTypes": ["major"],
       "enabled": false
     },
     {
-      "description": "Workflows run on the lowest supported Node",
-      "matchManagers": ["github-actions"],
-      "matchPackageNames": ["node"],
+      "description": "Keep the supported Node range and the Node lines workflows run on as is",
+      "matchDepNames": ["node"],
+      "enabled": false
+    },
+    {
+      "description": "Type check against the lowest supported Node",
+      "matchPackageNames": ["@types/node"],
       "matchUpdateTypes": ["major"],
       "enabled": false
     },
