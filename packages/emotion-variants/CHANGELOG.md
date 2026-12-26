@@ -1,5 +1,16 @@
 # emotion-variants
 
+## 3.3.1
+
+### Patch Changes
+
+- [#123](https://github.com/JeongHwan-dev/emotion-variants/pull/123) [`62750ea`](https://github.com/JeongHwan-dev/emotion-variants/commit/62750ea903a962d386da7c3ebf2d2945dfbc281a) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - docs(core): list slots and compoundSlots in the Ev TSDoc
+
+- [#118](https://github.com/JeongHwan-dev/emotion-variants/pull/118) [`d23e6f6`](https://github.com/JeongHwan-dev/emotion-variants/commit/d23e6f6fe8efafdbe3bbfc3cfb8a7bdef46943a7) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - build(deps): upgrade typescript to 7.1
+  
+  - Type declarations are now generated with Oxc through `isolatedDeclarations`. The published types are unchanged.
+  - `ev` has an explicit `Ev` type annotation.
+
 ## 3.3.0
 
 ### Minor Changes
