@@ -309,7 +309,7 @@ importers:
         specifier: ^6.4.0
         version: 6.4.0(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1))
       postcss:
-        specifier: ^8.5.32
+        specifier: ^8.5.35
         version: 8.5.35
       tailwindcss:
         specifier: ^4.3.5
