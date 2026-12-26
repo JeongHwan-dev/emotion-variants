@@ -6,7 +6,7 @@ For anything bigger than a small fix, please [open an issue](https://github.com/
 
 ## Getting started
 
-You need Node.js 22 or later and pnpm. The pnpm version is pinned in the `packageManager` field of the root `package.json`, so running `corepack enable` picks the right one.
+You need Node.js 22 or later and pnpm. CI runs on the version in `.nvmrc`, and `nvm install` picks the same one. The pnpm version is pinned in the `packageManager` field of the root `package.json`, so running `corepack enable` picks the right one.
 
 ```bash
 git clone https://github.com/<your-username>/emotion-variants.git

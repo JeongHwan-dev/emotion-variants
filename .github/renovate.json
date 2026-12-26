@@ -31,13 +31,14 @@
       "enabled": false
     },
     {
-      "description": "Keep the supported Node range and the Node lines workflows run on as is",
+      "description": "Keep the supported Node range and the extra Node lines in the CI matrix as is",
+      "matchManagers": ["npm", "github-actions"],
       "matchDepNames": ["node"],
       "enabled": false
     },
     {
-      "description": "Type check against the lowest supported Node",
-      "matchPackageNames": ["@types/node"],
+      "description": "Develop and type check against the lowest supported Node",
+      "matchDepNames": ["node", "@types/node"],
       "matchUpdateTypes": ["major"],
       "enabled": false
     },
