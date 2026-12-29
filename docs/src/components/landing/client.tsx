@@ -1,53 +1,27 @@
 /** @jsxImportSource @emotion/react */
 'use client';
 
-import { ShikiMagicMove } from '@shikijs/magic-move/react';
 import { ev } from 'emotion-variants';
 import Link from 'fumadocs-core/link';
 import { buttonVariants } from 'fumadocs-ui/components/ui/button';
-import { useTheme } from 'fumadocs-ui/provider/base';
 import { useCopyButton } from 'fumadocs-ui/utils/use-copy-button';
-import { useLayoutEffect, useRef, useState } from 'react';
-import type { CSSProperties } from 'react';
+import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react';
+import type { ComponentProps, CSSProperties } from 'react';
 import { useMounted } from '@/lib/use-mounted';
-import { createHighlighterCoreSync } from 'shiki/core';
-import type { HighlighterCore } from 'shiki/core';
-import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
-import tsx from 'shiki/langs/tsx.mjs';
-import githubDark from 'shiki/themes/github-dark.mjs';
-import githubLight from 'shiki/themes/github-light.mjs';
 import { CheckIcon, ClipboardIcon } from '../icons';
 import { CONCEPTS } from './copy';
 
-let highlighter: HighlighterCore | undefined;
+const LazyCodeMorph = lazy(() =>
+  import('./code-morph').then((module) => ({
+    default: module.CodeMorph,
+  })),
+);
 
-function getHighlighter() {
-  highlighter ??= createHighlighterCoreSync({
-    engine: createJavaScriptRegexEngine(),
-    themes: [githubLight, githubDark],
-    langs: [tsx],
-  });
-
-  return highlighter;
-}
-
-/** Animates between code snippets. Browser-only: the theme is unknown on the server. */
-export function CodeMorph({ code, duration = 400 }: { code: string; duration?: number }) {
-  const { resolvedTheme } = useTheme();
-
+export function CodeMorph(props: ComponentProps<typeof LazyCodeMorph>) {
   return (
-    <ShikiMagicMove
-      key={resolvedTheme}
-      lang="tsx"
-      theme={resolvedTheme === 'dark' ? 'github-dark' : 'github-light'}
-      highlighter={getHighlighter()}
-      code={code}
-      options={{
-        duration,
-        stagger: 0,
-      }}
-      className="!bg-transparent"
-    />
+    <Suspense fallback={<pre>{props.code}</pre>}>
+      <LazyCodeMorph {...props} />
+    </Suspense>
   );
 }
 
