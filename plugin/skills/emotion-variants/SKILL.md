@@ -12,9 +12,9 @@ metadata:
 
 ## Critical rules
 
-- **Pass the result straight to the `css` prop.** `button({ size: 'large' })` returns `SerializedStyles[]`. Do not wrap it in `css()` and do not spread it into `style`.
+- **Pass the result straight to the `css` prop.** `button({ size: 'large' })` returns `SerializedStyles[]`. It needs no `css()` call around it. Do not spread it into `style`.
 - **One import path, named imports only**: `import { ev, type VariantProps } from 'emotion-variants'`. There is no subpath and no default export.
-- **Write styles as plain objects** in `base`, `variants`, and `compoundVariants[].style`. The config has no `class` or `className` key.
+- **Write styles as objects** in `base`, `slots`, `variants`, and the `style` of `compoundVariants` and `compoundSlots`. Newer versions also take the result of Emotion's `css` and an array of styles there. Check the `EvStyle` type in the installed declarations before writing one, and leave existing ones as they are. The config has no `class` or `className` key.
 - **Responsive values need `createEv`.** `button({ size: { initial: 'small', md: 'large' } })` only works on a function built with the `ev` that `createEv({ breakpoints })` returns. Create it once, export it, and import that `ev` everywhere instead of the one from `emotion-variants`.
 - **Class names come from helpers, not from the result.** Create `className` and `classNameMap` once with `createClassName(css)` and call `className(button, props)`. `button.className()` and `button.classNames` were removed in v3. If the code still has them, use the `emotion-variants-codemod` skill.
 - **A slots config returns one function per slot.** Call the variant function first, then each slot: `const { root, title } = card(props)` and `css={root()}`.
@@ -33,6 +33,7 @@ Each page is at `https://emotion-variants.org/md/docs/<page>.md`.
 | A fallback when a prop is omitted                         | `defaultVariants`                                   | `default-variants`  |
 | A style for a combination of variants                     | `compoundVariants`                                  | `compound-variants` |
 | A component with several styled parts                     | `slots`                                             | `slots`             |
+| The same style on several slots                           | `compoundSlots`                                     | `slots`             |
 | A one-off style on one instance                           | an array in the `css` prop, override last           | `overrides`         |
 | A variant function built on another one                   | `extend`                                            | `extending`         |
 | A different variant value per breakpoint                  | `createEv({ breakpoints })`                         | `responsive`        |
