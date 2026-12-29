@@ -37,7 +37,7 @@
       "enabled": false
     },
     {
-      "description": "Develop and type check against the lowest supported Node",
+      "description": "Raise the Node major by hand and type check against the lowest supported one",
       "matchDepNames": ["node", "@types/node"],
       "matchUpdateTypes": ["major"],
       "enabled": false
