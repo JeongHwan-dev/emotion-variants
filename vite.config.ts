@@ -123,6 +123,18 @@ export default defineConfig({
           'jsdoc/no-defaults': 'error',
           'jsdoc/require-param': 'error',
           'jsdoc/require-returns': 'error',
+          'no-restricted-imports': [
+            'error',
+            {
+              patterns: [
+                {
+                  group: ['@emotion/css', '@emotion/css/*'],
+                  message:
+                    'Users pass their own `css` through `createClassName(css)`. Take it as a parameter instead of importing it.',
+                },
+              ],
+            },
+          ],
         },
       },
       {
