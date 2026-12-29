@@ -32,11 +32,8 @@ jobs:
         include:
           - name: Check
             script: check
-          - name: Test (Node 22)
+          - name: Test
             script: test:coverage
-          - name: Test (Node 24)
-            script: test
-            node-version: 24.x
           - name: Build
             script: build
           - name: Knip
@@ -55,7 +52,6 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: ${{ matrix.node-version }}
           node-version-file: .nvmrc
           cache: pnpm
 

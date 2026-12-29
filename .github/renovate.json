@@ -31,8 +31,8 @@
       "enabled": false
     },
     {
-      "description": "Keep the supported Node range and the extra Node lines in the CI matrix as is",
-      "matchManagers": ["npm", "github-actions"],
+      "description": "Keep the supported Node range as is",
+      "matchManagers": ["npm"],
       "matchDepNames": ["node"],
       "enabled": false
     },
