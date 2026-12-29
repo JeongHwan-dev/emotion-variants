@@ -23,48 +23,50 @@ concurrency:
 
 jobs:
   check:
-    name: ${{ matrix.name }}
+    name: Check
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: Check
-            script: check
-          - name: Test
-            script: test:coverage
-          - name: Build
-            script: build
-          - name: Knip
-            script: knip
-          - name: Sherif
-            script: sherif
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-
-      - name: Setup Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - name: Setup Vite+
+        id: setup
+        uses: voidzero-dev/setup-vp@4cbb64a53e7dfdd97c7d96a8ba859a70b38ed060 # v1.23.3
         with:
           node-version-file: .nvmrc
-          cache: pnpm
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+          cache: true
+          cache-toolchain: true
+          run-install: |
+            - args: ['--frozen-lockfile']
         env:
           VP_GIT_HOOKS: 0
 
-      - name: Run ${{ matrix.script }}
-        run: pnpm run ${{ matrix.script }}
+      - name: Check
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: pnpm run check --continue-on-error
+
+      - name: Test
+        id: test
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: pnpm run test:coverage
+
+      - name: Build
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: pnpm run build
+
+      - name: Knip
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: pnpm run knip
+
+      - name: Sherif
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: pnpm run sherif
 
       - name: Save coverage report
-        if: matrix.script == 'test:coverage'
+        if: ${{ !cancelled() && steps.test.outcome == 'success' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: coverage
