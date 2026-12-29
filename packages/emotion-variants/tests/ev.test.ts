@@ -1614,6 +1614,61 @@ describe('ev - Slots', () => {
     ).toEqual(['display:flex;', 'gap:8px;']);
   });
 
+  it('matches an array condition in compoundSlots', () => {
+    const box = ev({
+      slots: {
+        root: {
+          padding: '8px',
+        },
+        label: {
+          color: 'gray',
+        },
+      },
+      variants: {
+        size: {
+          small: {},
+          medium: {},
+          large: {},
+        },
+      },
+      compoundSlots: [
+        {
+          slots: ['root', 'label'],
+          variants: {
+            size: ['small', 'large'],
+          },
+          style: {
+            margin: '0',
+          },
+        },
+      ],
+    });
+
+    expect(
+      stylesOf(
+        box({
+          size: 'small',
+        }).root(),
+      ),
+    ).toEqual(['padding:8px;', 'margin:0;']);
+
+    expect(
+      stylesOf(
+        box({
+          size: 'large',
+        }).label(),
+      ),
+    ).toEqual(['color:gray;', 'margin:0;']);
+
+    expect(
+      stylesOf(
+        box({
+          size: 'medium',
+        }).root(),
+      ),
+    ).toEqual(['padding:8px;']);
+  });
+
   it('accepts a slot named like an Object.prototype member', () => {
     const box = ev({
       slots: {
@@ -1904,6 +1959,89 @@ describe('ev - extend', () => {
 
       expect(Object.keys(toneCard())).toEqual(['root', 'title']);
       expect(stylesOf(title())).toEqual(['font-weight:bold;', 'color:red;']);
+    });
+
+    it('inherits compounds and lets child compoundSlots target inherited slots', () => {
+      const panel = ev({
+        slots: {
+          root: {
+            padding: '8px',
+          },
+          title: {
+            fontWeight: 'bold',
+          },
+        },
+        variants: {
+          size: {
+            small: {},
+            large: {
+              title: {
+                fontSize: '20px',
+              },
+            },
+          },
+        },
+        compoundVariants: [
+          {
+            variants: {
+              size: 'large',
+            },
+            style: {
+              title: {
+                color: 'red',
+              },
+            },
+          },
+        ],
+        compoundSlots: [
+          {
+            slots: ['root', 'title'],
+            variants: {
+              size: 'large',
+            },
+            style: {
+              margin: '0',
+            },
+          },
+        ],
+      });
+
+      const dialog = ev({
+        extend: panel,
+        slots: {
+          footer: {
+            display: 'flex',
+          },
+        },
+        compoundSlots: [
+          {
+            slots: ['title', 'footer'],
+            variants: {
+              size: 'large',
+            },
+            style: {
+              gap: '8px',
+            },
+          },
+        ],
+      });
+
+      const { root, title, footer } = dialog({
+        size: 'large',
+      });
+
+      expect(stylesOf(root())).toEqual(['padding:8px;', 'margin:0;']);
+
+      expect(stylesOf(title())).toEqual([
+        'font-weight:bold;',
+        'font-size:20px;',
+        'color:red;',
+        'margin:0;',
+        'gap:8px;',
+      ]);
+
+      expect(stylesOf(footer())).toEqual(['display:flex;', 'gap:8px;']);
+      expect(stylesOf(dialog().title())).toEqual(['font-weight:bold;']);
     });
   });
 
@@ -2274,5 +2412,38 @@ describe('createEv - responsive variants', () => {
         }),
       ),
     ).toEqual(['font-weight:bold;', 'font-size:20px;']);
+  });
+
+  it('keeps two axes apart when they share a value name at one breakpoint', () => {
+    const stack = responsive({
+      variants: {
+        size: {
+          large: {
+            fontSize: '16px',
+          },
+        },
+        gap: {
+          large: {
+            gap: '16px',
+          },
+        },
+      },
+    });
+
+    expect(
+      stylesOf(
+        stack({
+          size: {
+            md: 'large',
+          },
+          gap: {
+            md: 'large',
+          },
+        }),
+      ),
+    ).toEqual([
+      '@media (min-width: 768px){font-size:16px;;;}',
+      '@media (min-width: 768px){gap:16px;;;}',
+    ]);
   });
 });
