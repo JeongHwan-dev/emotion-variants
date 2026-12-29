@@ -13,17 +13,22 @@ import {
   PageLastUpdate,
 } from 'fumadocs-ui/layouts/spacious/page';
 import defaultMdxComponents from 'fumadocs-ui/mdx';
-import { Suspense, use } from 'react';
+import { lazy, Suspense, use } from 'react';
 import type { ComponentProps } from 'react';
 import { OpenMenu } from '@/components/open-menu';
 import { Preview } from '@/components/preview';
-import { EvPlayground } from '@/components/sandpack';
 import { docsHead, docsPrefix, i18nUI, JsonLd } from '@/components/site';
 import type { DocsPageData } from '@/components/site';
 import type { Lang } from '@/lib/i18n';
 import { markdownUrl } from '@/lib/markdown';
 import { alternateLanguages, GITHUB, SITE } from '@/lib/site';
 import { docsClient, source } from '@/lib/source';
+
+const LazyEvPlayground = lazy(() =>
+  import('@/components/sandpack').then((module) => ({
+    default: module.EvPlayground,
+  })),
+);
 
 const getPage = createServerFn({
   method: 'GET',
@@ -79,6 +84,14 @@ function Page() {
   return (
     <Suspense>
       <DocsPageView lang={lang as Lang} page={Route.useLoaderData()} />
+    </Suspense>
+  );
+}
+
+function EvPlayground() {
+  return (
+    <Suspense fallback={<div className="min-h-[420px]" />}>
+      <LazyEvPlayground />
     </Suspense>
   );
 }

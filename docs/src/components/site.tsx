@@ -3,14 +3,28 @@ import { defineI18nUI } from 'fumadocs-ui/i18n';
 import { HomeLayout } from 'fumadocs-ui/layouts/home';
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import { RootProvider } from 'fumadocs-ui/provider/tanstack';
-import type { ReactNode } from 'react';
+import { lazy, Suspense } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { i18n } from '@/lib/i18n';
 import type { Lang } from '@/lib/i18n';
 import { absolute, alternateLanguages, GITHUB, home, SITE } from '@/lib/site';
 import { BookIcon, GithubIcon, NpmIcon } from './icons';
 import { copy } from './landing/copy';
 import { primaryButton, secondaryButton } from './landing/buttons';
-import { StaticSearchDialog } from './search';
+
+const LazySearchDialog = lazy(() =>
+  import('./search').then((module) => ({
+    default: module.StaticSearchDialog,
+  })),
+);
+
+function SearchDialog(props: ComponentProps<typeof LazySearchDialog>) {
+  return (
+    <Suspense>
+      <LazySearchDialog {...props} />
+    </Suspense>
+  );
+}
 
 export const i18nUI = defineI18nUI(i18n, {
   en: {
@@ -293,7 +307,7 @@ export function SiteProvider({ lang, children }: { lang: Lang; children: ReactNo
     <RootProvider
       i18n={i18nUI.provider(lang)}
       search={{
-        SearchDialog: StaticSearchDialog,
+        SearchDialog,
       }}
     >
       {children}
