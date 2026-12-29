@@ -53,11 +53,11 @@ const button = ev({
 
 #### パラメーター
 
-- `config.base` (`CSSObject`): すべての呼び出しで適用されるスタイルです。呼び出しごとではなく、`ev()` の実行時に一度だけシリアライズされます。
-- `config.variants` (`Record<string, Record<string, CSSObject>>`): variant の軸です。各軸は値をそのスタイルにマッピングします。値はオブジェクトのキーなので、Boolean や数値は `true`、`false`、`1` のようにキーとして書きます。型としては `boolean` や数値リテラルに戻されます。
+- `config.base` (`EvStyle`): すべての呼び出しで適用されるスタイルです。呼び出しごとではなく、`ev()` の実行時に一度だけシリアライズされます。
+- `config.variants` (`Record<string, Record<string, EvStyle>>`): variant の軸です。各軸は値をそのスタイルにマッピングします。値はオブジェクトのキーなので、Boolean や数値は `true`、`false`、`1` のようにキーとして書きます。型としては `boolean` や数値リテラルに戻されます。
 - `config.compoundVariants` (`Array<{ variants, style }>`): 列挙したすべての variant の値が一致したときだけ適用されるスタイルです。条件には値の配列も指定でき、その場合はいずれかの値に一致します。キーは単数形の `style` である点に注意してください。
 - `config.defaultVariants` (`Partial<Record<Axis, Value>>`): 呼び出し側が軸を省略したときに使われる値です。
-- `config.slots` (`Record<string, CSSObject>`): 複数の要素で構成されるコンポーネントの各パーツと、その基本スタイルです。`base` の代わりに使い、すべての variant の値と compound の `style` を slot 名ごとに書きます。[Slots](#slots) を参照してください。
+- `config.slots` (`Record<string, EvStyle>`): 複数の要素で構成されるコンポーネントの各パーツと、その基本スタイルです。`base` の代わりに使い、すべての variant の値と compound の `style` を slot 名ごとに書きます。[Slots](#slots) を参照してください。
 - `config.compoundSlots` (`Array<{ slots, variants?, style }>`): 複数の slot に適用されるひとつのスタイルです。常に適用するか、`variants` が一致したときだけ適用します。`slots` が必要です。
 - `config.extend` (`EvFunction | EvSlotsFunction`): 土台にする別の `ev()` の結果です。そのスタイル、variants、compound variants、default variants を継承します。[extend](#extend) を参照してください。
 

@@ -176,6 +176,41 @@ Boolean variant 在配置中使用字符串字面量键 `'true'` 和 `'false'`�
 
 </Callout>
 
+## 复用样式 [#style-inputs]
+
+所有接收样式的位置也都接收 Emotion `css` 的结果和样式数组。可以用它在多个 config 之间共享样式，或者直接使用已经用 template literal 写好的样式。
+
+```ts
+import { css } from '@emotion/react';
+
+const truncate = css`
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+`;
+
+const label = ev({
+  base: [
+    truncate,
+    {
+      padding: '8px',
+    },
+  ],
+  variants: {
+    size: {
+      small: css`
+        font-size: 12px;
+      `,
+      large: {
+        fontSize: '16px',
+      },
+    },
+  },
+});
+```
+
+数组中的项按顺序应用，因此靠后的项优先。使用 [`slots`](./slots.mdx) 时，每个 slot 的样式也是如此。
+
 ## 样式优先级 [#style-precedence]
 
 每次调用时，样式按以下顺序追加（发生 CSS 冲突时，后者生效）：

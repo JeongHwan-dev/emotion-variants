@@ -176,6 +176,41 @@ Boolean variant values use the literal string keys `'true'` and `'false'` in the
 
 </Callout>
 
+## Reusing styles [#style-inputs]
+
+Every place that takes a style also takes the result of Emotion's `css` and an array of styles. Use it to share a style between configs or to keep styles you already wrote as a template literal.
+
+```ts
+import { css } from '@emotion/react';
+
+const truncate = css`
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+`;
+
+const label = ev({
+  base: [
+    truncate,
+    {
+      padding: '8px',
+    },
+  ],
+  variants: {
+    size: {
+      small: css`
+        font-size: 12px;
+      `,
+      large: {
+        fontSize: '16px',
+      },
+    },
+  },
+});
+```
+
+Entries of an array are applied in order, so a later entry wins. With [`slots`](./slots.mdx), the same goes for each slot's style.
+
 ## Style precedence [#style-precedence]
 
 For a given call, styles are appended in this order (later wins on CSS conflicts):

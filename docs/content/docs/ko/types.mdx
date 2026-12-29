@@ -12,6 +12,7 @@ import type {
   EvConfig,
   EvFunction,
   EvSlotsFunction,
+  EvStyle,
   EvVariants,
   RequiredVariantProps,
   VariantConfig,
@@ -201,6 +202,14 @@ const compounds: Array<CompoundVariant<typeof variants>> = [
     },
   },
 ];
+```
+
+### EvStyle
+
+`ev()`가 받는 스타일이에요. 스타일 객체, Emotion `css`의 결과, 또는 이 둘의 배열이에요.
+
+```typescript
+type EvStyle = CSSObject | SerializedStyles | ReadonlyArray<EvStyle>;
 ```
 
 ### VariantValue

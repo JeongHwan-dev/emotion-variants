@@ -1,6 +1,7 @@
 import { cache, css } from '@emotion/css';
 import createEmotion from '@emotion/css/create-instance';
 import type { CSSObject, SerializedStyles } from '@emotion/react';
+import { css as serialized } from '@emotion/react';
 import { describe, expect, it } from 'vite-plus/test';
 import { createClassName, createEv, ev } from '../src/ev';
 
@@ -184,6 +185,111 @@ describe('ev - Basic Features', () => {
         }),
       ),
     ).toEqual(['border:none;', 'z-index:0;']);
+  });
+});
+
+describe('ev - Style Inputs', () => {
+  const truncate = serialized({
+    overflow: 'hidden',
+  });
+
+  const declarationsOf = (result: SerializedStyles[]) =>
+    stylesOf(result).map((style) => style.replace(/\s/g, '').replace(/;+/g, ';'));
+
+  it('accepts serialized styles and arrays, later array entries last', () => {
+    const label = ev({
+      base: [
+        truncate,
+        {
+          padding: '8px',
+        },
+      ],
+      variants: {
+        size: {
+          small: truncate,
+          large: [
+            {
+              fontSize: '16px',
+            },
+            [truncate],
+          ],
+        },
+      },
+      compoundVariants: [
+        {
+          variants: {
+            size: 'large',
+          },
+          style: serialized`
+            color: red;
+          `,
+        },
+      ],
+    });
+
+    expect(
+      declarationsOf(
+        label({
+          size: 'small',
+        }),
+      ),
+    ).toEqual(['overflow:hidden;padding:8px;', 'overflow:hidden;']);
+
+    expect(
+      declarationsOf(
+        label({
+          size: 'large',
+        }),
+      ),
+    ).toEqual(['overflow:hidden;padding:8px;', 'font-size:16px;overflow:hidden;', 'color:red;']);
+  });
+
+  it('accepts serialized styles and arrays per slot', () => {
+    const card = ev({
+      slots: {
+        root: truncate,
+        title: [
+          truncate,
+          {
+            fontWeight: 'bold',
+          },
+        ],
+      },
+      variants: {
+        size: {
+          small: {
+            title: [
+              truncate,
+              {
+                fontSize: '12px',
+              },
+            ],
+          },
+        },
+      },
+      compoundSlots: [
+        {
+          slots: ['root', 'title'],
+          style: [
+            {
+              margin: '0',
+            },
+          ],
+        },
+      ],
+    });
+
+    const { root, title } = card({
+      size: 'small',
+    });
+
+    expect(declarationsOf(root())).toEqual(['overflow:hidden;', 'margin:0;']);
+
+    expect(declarationsOf(title())).toEqual([
+      'overflow:hidden;font-weight:bold;',
+      'overflow:hidden;font-size:12px;',
+      'margin:0;',
+    ]);
   });
 });
 

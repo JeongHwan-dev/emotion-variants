@@ -7,6 +7,7 @@ export type {
   EvConfig,
   EvFunction,
   EvSlotsFunction,
+  EvStyle,
   EvVariants,
   RequiredVariantProps,
   VariantConfig,

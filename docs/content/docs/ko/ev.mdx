@@ -53,11 +53,11 @@ const button = ev({
 
 #### 파라미터
 
-- `config.base` (`CSSObject`): 모든 호출에 적용되는 스타일이에요. 호출할 때마다가 아니라 `ev()`가 실행될 때 한 번만 직렬화돼요.
-- `config.variants` (`Record<string, Record<string, CSSObject>>`): variant 축이에요. 각 축은 값과 그 값의 스타일을 짝지어요. 값이 객체 키라서 Boolean과 숫자 값은 `true`, `false`, `1`처럼 키로 쓰면 되고, 타입은 `boolean`과 숫자 literal로 되돌아와요.
+- `config.base` (`EvStyle`): 모든 호출에 적용되는 스타일이에요. 호출할 때마다가 아니라 `ev()`가 실행될 때 한 번만 직렬화돼요.
+- `config.variants` (`Record<string, Record<string, EvStyle>>`): variant 축이에요. 각 축은 값과 그 값의 스타일을 짝지어요. 값이 객체 키라서 Boolean과 숫자 값은 `true`, `false`, `1`처럼 키로 쓰면 되고, 타입은 `boolean`과 숫자 literal로 되돌아와요.
 - `config.compoundVariants` (`Array<{ variants, style }>`): 나열한 variant 값이 모두 일치할 때만 적용되는 스타일이에요. 조건에 값의 배열을 쓰면 그중 어느 값이든 일치해요. 키 이름이 `style` 단수인 점을 눈여겨보세요.
 - `config.defaultVariants` (`Partial<Record<Axis, Value>>`): 호출하는 쪽에서 축을 생략했을 때 쓰이는 값이에요.
-- `config.slots` (`Record<string, CSSObject>`): 여러 요소로 이루어진 컴포넌트의 각 부분과 그 기본 스타일이에요. `base`를 대신하고, variant 값과 복합 variant의 `style`을 모두 slot 이름으로 나눠 적게 돼요. [Slots](#slots)를 참고하세요.
+- `config.slots` (`Record<string, EvStyle>`): 여러 요소로 이루어진 컴포넌트의 각 부분과 그 기본 스타일이에요. `base`를 대신하고, variant 값과 복합 variant의 `style`을 모두 slot 이름으로 나눠 적게 돼요. [Slots](#slots)를 참고하세요.
 - `config.compoundSlots` (`Array<{ slots, variants?, style }>`): 스타일 하나를 여러 slot에 적용해요. 항상 적용하거나, `variants`가 일치할 때만 적용할 수 있어요. `slots`가 있어야 쓸 수 있어요.
 - `config.extend` (`EvFunction | EvSlotsFunction`): 바탕으로 삼을 다른 `ev()` 결과예요. 그 스타일, variants, 복합 variant, 기본값을 물려받아요. [extend](#extend)를 참고하세요.
 

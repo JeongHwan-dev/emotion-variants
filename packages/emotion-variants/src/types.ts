@@ -8,11 +8,34 @@ import type { CSSObject, SerializedStyles } from '@emotion/react';
 export type VariantValue = string | number | boolean;
 
 /**
+ * A style accepted wherever `ev()` takes one: a style object, the result of Emotion's
+ * `css`, or an array of either. Later entries of an array win.
+ *
+ * @example
+ * ```typescript
+ * const truncate = css({
+ *   overflow: 'hidden',
+ *   textOverflow: 'ellipsis',
+ * });
+ *
+ * const label = ev({
+ *   base: [
+ *     truncate,
+ *     {
+ *       padding: '8px',
+ *     },
+ *   ],
+ * });
+ * ```
+ */
+export type EvStyle = CSSObject | SerializedStyles | ReadonlyArray<EvStyle>;
+
+/**
  * Configuration type for variants.
  *
  * Maps variant keys to their possible values and corresponding CSS styles.
  */
-export type VariantConfig<T extends Record<string, Record<string, CSSObject>>> = {
+export type VariantConfig<T extends Record<string, Record<string, EvStyle>>> = {
   [K in keyof T]: T[K];
 };
 
@@ -21,8 +44,7 @@ export type VariantConfig<T extends Record<string, Record<string, CSSObject>>> =
  *
  * Extracts the keys from a variant configuration type.
  */
-export type VariantKeys<T extends VariantConfig<Record<string, Record<string, CSSObject>>>> =
-  keyof T;
+export type VariantKeys<T extends VariantConfig<Record<string, Record<string, EvStyle>>>> = keyof T;
 
 /**
  * Helper type to convert string keys to their corresponding value types.
@@ -44,7 +66,7 @@ type KeyToValue<K> = K extends 'true' | 'false'
  * @typeParam K - The specific variant key
  */
 export type VariantValueFor<
-  T extends VariantConfig<Record<string, Record<string, CSSObject>>>,
+  T extends VariantConfig<Record<string, Record<string, EvStyle>>>,
   K extends VariantKeys<T>,
 > = KeyToValue<keyof T[K] & VariantValue>;
 
@@ -57,13 +79,13 @@ export type VariantValueFor<
  *
  * @typeParam T - The variant configuration type
  */
-export type CompoundVariant<T extends VariantConfig<Record<string, Record<string, CSSObject>>>> = {
+export type CompoundVariant<T extends VariantConfig<Record<string, Record<string, EvStyle>>>> = {
   /** Variant values that must match for this compound variant to apply */
   variants: Partial<{
     [K in VariantKeys<T>]: VariantValueFor<T, K> | ReadonlyArray<VariantValueFor<T, K>> | undefined;
   }>;
   /** CSS styles to apply when the variant conditions are met */
-  style: CSSObject;
+  style: EvStyle;
 };
 
 /**
@@ -76,7 +98,7 @@ type NoInfer_<T> = [T][T extends unknown ? 0 : never];
  * Style accepted by a compound variant: one style per slot when `slots` is declared,
  * a single style otherwise.
  */
-type SlotStyle<N extends string> = [N] extends [never] ? CSSObject : { [K in N]?: CSSObject };
+type SlotStyle<N extends string> = [N] extends [never] ? EvStyle : { [K in N]?: EvStyle };
 
 /**
  * Rejects variant styles keyed by anything other than a declared slot.
@@ -85,7 +107,7 @@ type OnlySlots<T, N extends string> = [N] extends [never]
   ? unknown
   : {
       [A in keyof T]: {
-        [V in keyof T[A]]: { [K in keyof T[A][V]]: K extends N ? CSSObject : never };
+        [V in keyof T[A]]: { [K in keyof T[A][V]]: K extends N ? EvStyle : never };
       };
     };
 
@@ -129,7 +151,7 @@ type Merged<T, E> = Extract<
               : unknown) &
               (K extends keyof T ? T[K] : unknown);
           },
-  VariantConfig<Record<string, Record<string, CSSObject>>>
+  VariantConfig<Record<string, Record<string, EvStyle>>>
 >;
 
 /**
@@ -140,7 +162,7 @@ type Merged<T, E> = Extract<
  * @typeParam E - The type of the ev() result passed as `extend`
  */
 export interface EvConfig<
-  T extends VariantConfig<Record<string, Record<string, CSSObject>>>,
+  T extends VariantConfig<Record<string, Record<string, EvStyle>>>,
   N extends string = never,
   E extends AnyEv | undefined = undefined,
 > {
@@ -152,9 +174,9 @@ export interface EvConfig<
   // oxlint-disable-next-line typescript/no-explicit-any -- matches a slot function of any config
   extend?: E & ([N] extends [never] ? unknown : EvSlotsFunction<any, any, any>);
   /** Base styles applied to all variants. Use `slots` instead when it is declared */
-  base?: [N | ParentSlots<E>] extends [never] ? CSSObject : never;
+  base?: [N | ParentSlots<E>] extends [never] ? EvStyle : never;
   /** Named parts of a component and their base styles */
-  slots?: Record<N, CSSObject>;
+  slots?: Record<N, EvStyle>;
   /** Variant-specific style definitions, keyed by slot when `slots` is declared */
   variants?: T & OnlySlots<T, NoInfer_<N> | ParentSlots<E>>;
   /** Styles for specific variant combinations */
@@ -173,7 +195,7 @@ export interface EvConfig<
         /** Variant values that must match. Always applies when omitted */
         variants?: CompoundVariant<Merged<T, E>>['variants'];
         /** CSS styles to apply to every listed slot */
-        style: CSSObject;
+        style: EvStyle;
       }>;
   /** Default values for variants. A default is a single value, never a responsive one */
   defaultVariants?: EvVariants<Merged<T, E>>;
@@ -196,7 +218,7 @@ type Responsive<V, B extends string> = [B] extends [never]
  * @typeParam B - The breakpoint names declared with `createEv`
  */
 export type EvVariants<
-  T extends VariantConfig<Record<string, Record<string, CSSObject>>>,
+  T extends VariantConfig<Record<string, Record<string, EvStyle>>>,
   B extends string = never,
 > = Partial<{
   [K in VariantKeys<T>]: Responsive<VariantValueFor<T, K>, B> | undefined;
@@ -240,7 +262,7 @@ export type RequiredVariantProps<T, K extends keyof VariantProps<T> = keyof Vari
  *
  * @typeParam T - The variant configuration type
  */
-export type EvClassNameMap<T extends VariantConfig<Record<string, Record<string, CSSObject>>>> = {
+export type EvClassNameMap<T extends VariantConfig<Record<string, Record<string, EvStyle>>>> = {
   /** Class name for the base style, or an empty string when no base style is defined */
   base: string;
   /** Class names for each variant value, keyed by variant name and the value's string form */
@@ -254,7 +276,7 @@ export type EvClassNameMap<T extends VariantConfig<Record<string, Record<string,
 /**
  * The declared values of each variant, in their string form.
  */
-type VariantMap<T extends VariantConfig<Record<string, Record<string, CSSObject>>>> = {
+type VariantMap<T extends VariantConfig<Record<string, Record<string, EvStyle>>>> = {
   [K in VariantKeys<T>]: Array<keyof EvClassNameMap<T>['variants'][K]>;
 };
 
@@ -280,7 +302,7 @@ type SplitVariantProps<T> = <P extends object>(
  * @typeParam B - The breakpoint names declared with `createEv`
  */
 export interface EvFunction<
-  T extends VariantConfig<Record<string, Record<string, CSSObject>>>,
+  T extends VariantConfig<Record<string, Record<string, EvStyle>>>,
   B extends string = never,
 > {
   /**
@@ -331,7 +353,7 @@ export interface EvFunction<
  */
 export interface EvSlotsFunction<
   N extends string,
-  T extends VariantConfig<Record<string, Record<string, CSSObject>>>,
+  T extends VariantConfig<Record<string, Record<string, EvStyle>>>,
   B extends string = never,
 > {
   /**
@@ -394,13 +416,13 @@ export interface ClassNameHelpers {
    * @returns Generated class name, or class names keyed by slot name
    */
   className: {
-    <T extends VariantConfig<Record<string, Record<string, CSSObject>>>, B extends string = never>(
+    <T extends VariantConfig<Record<string, Record<string, EvStyle>>>, B extends string = never>(
       fn: EvFunction<T, B>,
       variants?: EvVariants<T, B>,
     ): string;
     <
       N extends string,
-      T extends VariantConfig<Record<string, Record<string, CSSObject>>>,
+      T extends VariantConfig<Record<string, Record<string, EvStyle>>>,
       B extends string = never,
     >(
       fn: EvSlotsFunction<N, T, B>,
@@ -417,7 +439,7 @@ export interface ClassNameHelpers {
    * @returns Class names for the base style and each variant value
    */
   classNameMap: <
-    T extends VariantConfig<Record<string, Record<string, CSSObject>>>,
+    T extends VariantConfig<Record<string, Record<string, EvStyle>>>,
     B extends string = never,
   >(
     fn: EvFunction<T, B>,
@@ -495,7 +517,7 @@ export interface Ev<B extends string = never> {
    * ```
    */
   <
-    T extends VariantConfig<Record<string, Record<string, CSSObject>>>,
+    T extends VariantConfig<Record<string, Record<string, EvStyle>>>,
     N extends string = never,
     E extends AnyEv | undefined = undefined,
   >(

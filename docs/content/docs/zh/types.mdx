@@ -12,6 +12,7 @@ import type {
   EvConfig,
   EvFunction,
   EvSlotsFunction,
+  EvStyle,
   EvVariants,
   RequiredVariantProps,
   VariantConfig,
@@ -201,6 +202,14 @@ const compounds: Array<CompoundVariant<typeof variants>> = [
     },
   },
 ];
+```
+
+### EvStyle
+
+`ev()` 接收的样式：样式对象、Emotion `css` 的结果，或者二者组成的数组。
+
+```typescript
+type EvStyle = CSSObject | SerializedStyles | ReadonlyArray<EvStyle>;
 ```
 
 ### VariantValue

@@ -1,9 +1,10 @@
 import { css } from '@emotion/css';
 import createEmotion from '@emotion/css/create-instance';
 import type { CSSObject, SerializedStyles } from '@emotion/react';
+import { css as serialized } from '@emotion/react';
 import { describe, expect, expectTypeOf, it } from 'vite-plus/test';
 import { createClassName, createEv, ev } from '../src/ev';
-import type { EvFunction, RequiredVariantProps, VariantProps } from '../src/types';
+import type { EvFunction, EvStyle, RequiredVariantProps, VariantProps } from '../src/types';
 
 const { className, classNameMap } = createClassName(css);
 
@@ -1303,6 +1304,92 @@ describe('ev - Type Tests', () => {
         // @ts-expect-error - 'initial' is reserved for the value below every breakpoint
         initial: '@media (min-width: 0)',
         md: '@media (min-width: 768px)',
+      },
+    });
+  });
+
+  it('accepts serialized styles and arrays wherever a style goes', () => {
+    const truncate = serialized({
+      overflow: 'hidden',
+    });
+
+    const shared: EvStyle = [
+      truncate,
+      {
+        padding: '8px',
+      },
+    ];
+
+    const label = ev({
+      base: shared,
+      variants: {
+        size: {
+          small: truncate,
+          large: [
+            truncate,
+            {
+              fontSize: '16px',
+            },
+          ],
+        },
+      },
+      compoundVariants: [
+        {
+          variants: {
+            size: 'large',
+          },
+          style: [truncate],
+        },
+      ],
+      defaultVariants: {
+        size: 'small',
+      },
+    });
+
+    expectTypeOf(label).parameter(0).toEqualTypeOf<
+      | {
+          size?: 'small' | 'large' | undefined;
+        }
+      | undefined
+    >();
+
+    const card = ev({
+      slots: {
+        root: truncate,
+        title: [
+          truncate,
+          {
+            fontWeight: 'bold',
+          },
+        ],
+      },
+      variants: {
+        size: {
+          small: {
+            root: [truncate],
+            title: truncate,
+          },
+        },
+      },
+      compoundSlots: [
+        {
+          slots: ['root', 'title'],
+          style: [truncate],
+        },
+      ],
+    });
+
+    expectTypeOf(card().title).returns.toEqualTypeOf<SerializedStyles[]>();
+
+    ev({
+      slots: {
+        root: truncate,
+      },
+      variants: {
+        size: {
+          // @ts-expect-error - a slot-mode variant style is keyed by slot
+          small: [truncate],
+        },
       },
     });
   });
