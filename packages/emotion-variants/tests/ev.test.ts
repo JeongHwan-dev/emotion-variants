@@ -291,6 +291,66 @@ describe('ev - Style Inputs', () => {
       'margin:0;',
     ]);
   });
+
+  it('keeps serialized styles and arrays through extend and breakpoints', () => {
+    const { ev: responsiveEv } = createEv({
+      breakpoints: {
+        md: '@media (min-width: 768px)',
+      },
+    });
+
+    const parent = responsiveEv({
+      base: [
+        truncate,
+        {
+          padding: '8px',
+        },
+      ],
+      variants: {
+        size: {
+          small: truncate,
+          large: [
+            {
+              fontSize: '16px',
+            },
+          ],
+        },
+      },
+    });
+
+    const child = responsiveEv({
+      extend: parent,
+      base: serialized`
+        color: red;
+      `,
+      variants: {
+        size: {
+          large: [
+            truncate,
+            {
+              margin: '0',
+            },
+          ],
+        },
+      },
+    });
+
+    expect(
+      declarationsOf(
+        child({
+          size: {
+            initial: 'small',
+            md: 'large',
+          },
+        }),
+      ),
+    ).toEqual([
+      'overflow:hidden;padding:8px;',
+      'color:red;',
+      'overflow:hidden;',
+      '@media(min-width:768px){font-size:16px;overflow:hidden;margin:0;}',
+    ]);
+  });
 });
 
 describe('ev - Compound Variants', () => {

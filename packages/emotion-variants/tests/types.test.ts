@@ -1391,6 +1391,53 @@ describe('ev - Type Tests', () => {
           small: [truncate],
         },
       },
+      compoundVariants: [
+        {
+          variants: {
+            size: 'small',
+          },
+          // @ts-expect-error - a slot-mode compound style is keyed by slot
+          style: [truncate],
+        },
+        {
+          variants: {
+            size: 'small',
+          },
+          // @ts-expect-error - a slot-mode compound style is keyed by slot
+          style: truncate,
+        },
+      ],
+    });
+
+    const frozen = ev({
+      base: [
+        truncate,
+        {
+          padding: '8px',
+        },
+      ] as const,
+      variants: {
+        size: {
+          small: [truncate] as const,
+        },
+      },
+    });
+
+    expectTypeOf(frozen).parameter(0).toEqualTypeOf<
+      | {
+          size?: 'small' | undefined;
+        }
+      | undefined
+    >();
+
+    ev({
+      // @ts-expect-error - an array entry is a style, not a condition
+      base: [false, truncate],
+    });
+
+    ev({
+      // @ts-expect-error - a string is not a style
+      base: 'color: red;',
     });
   });
 
