@@ -388,4 +388,4 @@ export function createEv<B extends string = never>({
   };
 }
 
-export const ev: Ev = createEv().ev;
+export const ev: Ev = ((config: Config) => define(config, [])) as Ev;
