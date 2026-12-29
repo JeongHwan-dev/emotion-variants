@@ -47,6 +47,10 @@
       "groupName": "vite-plus toolchain"
     },
     {
+      "matchPackageNames": ["fumadocs-core", "fumadocs-ui"],
+      "groupName": "fumadocs"
+    },
+    {
       "matchManagers": ["github-actions"],
       "groupName": "github-actions",
       "semanticCommitType": "ci",
