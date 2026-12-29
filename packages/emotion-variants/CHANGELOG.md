@@ -1,5 +1,29 @@
 # emotion-variants
 
+## 3.4.0
+
+### Minor Changes
+
+- [#151](https://github.com/JeongHwan-dev/emotion-variants/pull/151) [`e037e0a`](https://github.com/JeongHwan-dev/emotion-variants/commit/e037e0a656f544b10ceea28a9586e06d4660a87f) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - feat(core): accept serialized styles and arrays as styles
+  
+  `base`, `slots`, variant values, and the `style` of `compoundVariants` and `compoundSlots` now take the result of Emotion's `css` and an array of styles as well as a style object. The new `EvStyle` type names what they accept.
+  
+  ```ts
+  const truncate = css`
+    overflow: hidden;
+    text-overflow: ellipsis;
+  `;
+  
+  const label = ev({
+    base: [
+      truncate,
+      {
+        padding: '8px',
+      },
+    ],
+  });
+  ```
+
 ## 3.3.1
 
 ### Patch Changes
