@@ -14,7 +14,8 @@
     "isolatedModules": true,
     "types": ["vite/client", "node"],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "emotion-variants": ["../packages/emotion-variants/src/index.ts"]
     }
   },
   "include": ["**/*.ts", "**/*.tsx"],

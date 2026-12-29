@@ -55,7 +55,6 @@
     "test": "vp test run",
     "test:watch": "vp test",
     "test:coverage": "vp test run --coverage",
-    "test:types": "tsc --noEmit",
     "prepublishOnly": "pnpm build"
   },
   "devDependencies": {

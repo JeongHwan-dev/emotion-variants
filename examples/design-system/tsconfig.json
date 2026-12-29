@@ -15,7 +15,8 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "emotion-variants": ["../../packages/emotion-variants/src/index.ts"]
     }
   },
   "include": ["src"]

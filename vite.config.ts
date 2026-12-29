@@ -28,6 +28,8 @@ export default defineConfig({
     ],
     options: {
       reportUnusedDisableDirectives: 'error',
+      typeAware: true,
+      typeCheck: true,
     },
     rules: {
       '@stylistic/padding-line-between-statements': [
@@ -133,6 +135,7 @@ export default defineConfig({
         files: ['packages/*/tests/**/*.ts', 'packages/*/tests/**/*.tsx'],
         rules: {
           'typescript/no-explicit-any': 'off',
+          'typescript/unbound-method': 'off',
         },
       },
     ],

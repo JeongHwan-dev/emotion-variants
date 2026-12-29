@@ -4,7 +4,6 @@
       "Bash(pnpm build)",
       "Bash(pnpm test)",
       "Bash(pnpm test *)",
-      "Bash(pnpm test:types)",
       "Bash(pnpm test:coverage)",
       "Bash(pnpm lint)",
       "Bash(pnpm lint:fix)",
@@ -34,7 +33,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "jq -e \".stop_hook_active\" >/dev/null && exit 0; cd \"$CLAUDE_PROJECT_DIR\" || exit 0; [ -z \"$(git status --porcelain -- \"packages/*/src/*.ts\" \"packages/*/tests/*.ts\")\" ] && exit 0; pnpm test:types >&2 || exit 2",
+            "command": "jq -e \".stop_hook_active\" >/dev/null && exit 0; cd \"$CLAUDE_PROJECT_DIR\" || exit 0; [ -z \"$(git status --porcelain -- \"packages/*/src/*.ts\" \"packages/*/tests/*.ts\")\" ] && exit 0; pnpm check >&2 || exit 2",
             "timeout": 60,
             "statusMessage": "Type checking"
           }
