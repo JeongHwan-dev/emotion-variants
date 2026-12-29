@@ -8,7 +8,7 @@
     "dev": "vp run --filter emotion-variants dev",
     "test": "vp run --filter \"./packages/*\" test",
     "test:watch": "vp run --filter emotion-variants test:watch",
-    "test:coverage": "vp run --filter emotion-variants test:coverage",
+    "test:coverage": "vp run --filter emotion-variants test:coverage && vp run --filter @emotion-variants/codemods test",
     "check": "vp check",
     "check:fix": "vp check --fix",
     "knip": "knip",
