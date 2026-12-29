@@ -1,0 +1,4 @@
+interface:
+  display_name: 'emotion-variants'
+  short_description: 'Write Emotion variant styles with ev() the way the library intends.'
+  default_prompt: 'Use the emotion-variants skill: follow its rules and read the installed type declarations before writing an ev() config.'

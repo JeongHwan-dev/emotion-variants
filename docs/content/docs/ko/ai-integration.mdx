@@ -1,0 +1,50 @@
+---
+title: AI Integration
+description: 'agent skill을 설치하거나, AI 어시스턴트에 llms.txt를 알려 주세요.'
+---
+
+emotion-variants는 AI 코딩 도구를 위한 agent skill과, 그 밖의 도구를 위한 [llms.txt](https://llmstxt.org/) 파일을 제공해요.
+
+## Agent Skills [#agent-skills]
+
+skill은 agent에게 라이브러리의 규칙을 알려 줘요. 결과를 `css` prop에 그대로 넘기고, 반응형 `ev`는 한 번만 만들고, class name은 helper에서 얻는다는 규칙이에요. Claude Code, Codex, Cursor를 비롯해 [skills.sh](https://skills.sh)가 지원하는 모든 도구에서 동작해요.
+
+### 설치 [#install]
+
+```sh tab="skills.sh"
+npx skills add JeongHwan-dev/emotion-variants --skill emotion-variants
+npx skills add JeongHwan-dev/emotion-variants --skill emotion-variants-codemod
+```
+
+```sh tab="Claude Code"
+claude plugin marketplace add JeongHwan-dev/emotion-variants
+claude plugin install emotion-variants@emotion-variants
+```
+
+```sh tab="Codex"
+codex plugin marketplace add JeongHwan-dev/emotion-variants
+```
+
+`skills.sh`에는 `--skill`이 필요해요. 저장소에 메인테이너가 쓰는 skill도 함께 들어 있기 때문이에요. Codex에서는 marketplace를 추가한 다음 plugin 목록에서 `emotion-variants`를 설치하세요.
+
+### 제공하는 skill [#available-skills]
+
+| Skill | 하는 일 |
+| --- | --- |
+| `emotion-variants` | `ev`, `createEv`, `createClassName`의 규칙, 필요한 상황을 API에 연결한 표, 그리고 설치한 버전의 타입 선언을 읽는 단계가 들어 있어요. |
+| `emotion-variants-codemod` | [codemod](./codemods.mdx)를 실행하는 방법, 출력을 읽는 방법, 실행한 뒤 직접 마무리할 일을 알려 줘요. |
+
+작업이 맞으면 agent가 skill을 알아서 불러와요. 예를 들어 size와 color variant가 있는 버튼을 요청할 때예요.
+
+## llms.txt [#llms-txt]
+
+- [`/llms.txt`](https://emotion-variants.org/llms.txt): 영어 문서의 목차예요. 각 페이지의 Markdown 링크가 들어 있어요.
+- [`/llms-full.txt`](https://emotion-variants.org/llms-full.txt): 영어 문서 전체를 파일 하나에 담았어요.
+
+각 페이지는 Markdown으로도 제공돼요. [`/md/docs/variants.md`](https://emotion-variants.org/md/docs/variants.md)처럼 경로 앞에 `/md`를, 뒤에 `.md`를 붙이세요.
+
+skill을 지원하지 않는 어시스턴트에는 URL을 알려 주세요.
+
+```text
+Use emotion-variants for component styles. Documentation: https://emotion-variants.org/llms-full.txt
+```

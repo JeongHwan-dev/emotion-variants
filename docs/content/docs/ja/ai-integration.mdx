@@ -1,0 +1,50 @@
+---
+title: AI Integration
+description: 'agent skill をインストールするか、AI アシスタントに llms.txt を渡します。'
+---
+
+emotion-variants は、AI コーディングツール向けの agent skill と、それ以外のツール向けの [llms.txt](https://llmstxt.org/) ファイルを提供します。
+
+## Agent Skills [#agent-skills]
+
+skill は agent にライブラリのルールを教えます。結果をそのまま `css` prop に渡すこと、レスポンシブ用の `ev` は一度だけ作ること、class name はヘルパーから取得することです。Claude Code、Codex、Cursor をはじめ、[skills.sh](https://skills.sh) が対応するすべてのツールで動作します。
+
+### インストール [#install]
+
+```sh tab="skills.sh"
+npx skills add JeongHwan-dev/emotion-variants --skill emotion-variants
+npx skills add JeongHwan-dev/emotion-variants --skill emotion-variants-codemod
+```
+
+```sh tab="Claude Code"
+claude plugin marketplace add JeongHwan-dev/emotion-variants
+claude plugin install emotion-variants@emotion-variants
+```
+
+```sh tab="Codex"
+codex plugin marketplace add JeongHwan-dev/emotion-variants
+```
+
+`skills.sh` には `--skill` が必要です。リポジトリにはメンテナーが使う skill も含まれているためです。Codex では marketplace を追加したあと、plugin の一覧から `emotion-variants` をインストールしてください。
+
+### 提供する skill [#available-skills]
+
+| Skill | 内容 |
+| --- | --- |
+| `emotion-variants` | `ev`、`createEv`、`createClassName` のルール、やりたいことと API を対応させた表、インストール済みバージョンの型定義を読む手順が入っています。 |
+| `emotion-variants-codemod` | [codemod](./codemods.mdx) の実行方法、出力の読み方、実行後に手作業で仕上げる項目を説明します。 |
+
+タスクが一致すると、agent が自動で skill を読み込みます。たとえば size と color の variant を持つボタンを頼んだときです。
+
+## llms.txt [#llms-txt]
+
+- [`/llms.txt`](https://emotion-variants.org/llms.txt): 英語ドキュメントの目次です。各ページの Markdown へのリンクが入っています。
+- [`/llms-full.txt`](https://emotion-variants.org/llms-full.txt): 英語ドキュメントの全ページをひとつのファイルにまとめたものです。
+
+各ページは Markdown でも配信されます。[`/md/docs/variants.md`](https://emotion-variants.org/md/docs/variants.md) のように、パスの前に `/md`、後ろに `.md` を付けてください。
+
+skill に対応していないアシスタントには URL を渡してください。
+
+```text
+Use emotion-variants for component styles. Documentation: https://emotion-variants.org/llms-full.txt
+```

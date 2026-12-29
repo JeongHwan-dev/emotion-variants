@@ -16,6 +16,7 @@
     "typescript",
     "migration",
     "codemods",
+    "ai-integration",
     "---参考---",
     "ev",
     "create-ev",

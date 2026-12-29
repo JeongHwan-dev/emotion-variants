@@ -208,10 +208,10 @@ Full docs live at **[emotion-variants.org](https://emotion-variants.org/)**.
 
 - **Getting Started** - [Introduction](https://emotion-variants.org/docs/introduction/) · [Installation](https://emotion-variants.org/docs/installation/) · [Quick Start](https://emotion-variants.org/docs/quick-start/)
 - **Concepts** - [Variants](https://emotion-variants.org/docs/variants/) · [Default Variants](https://emotion-variants.org/docs/default-variants/) · [Compound Variants](https://emotion-variants.org/docs/compound-variants/) · [Slots](https://emotion-variants.org/docs/slots/) · [Overrides](https://emotion-variants.org/docs/overrides/) · [Extend](https://emotion-variants.org/docs/extending/) · [Responsive](https://emotion-variants.org/docs/responsive/)
-- **Guides** - [TypeScript](https://emotion-variants.org/docs/typescript/) · [Migration](https://emotion-variants.org/docs/migration/) · [Codemods](https://emotion-variants.org/docs/codemods/)
+- **Guides** - [TypeScript](https://emotion-variants.org/docs/typescript/) · [Migration](https://emotion-variants.org/docs/migration/) · [Codemods](https://emotion-variants.org/docs/codemods/) · [AI Integration](https://emotion-variants.org/docs/ai-integration/)
 - **Reference** - [`ev`](https://emotion-variants.org/docs/ev/) · [`createEv`](https://emotion-variants.org/docs/create-ev/) · [Types](https://emotion-variants.org/docs/types/) · [Changelog](https://emotion-variants.org/docs/changelog/)
 
-Using an AI assistant? Point it at [`llms.txt`](https://emotion-variants.org/llms.txt) or [`llms-full.txt`](https://emotion-variants.org/llms-full.txt).
+Using an AI assistant? Install the [agent skills](https://emotion-variants.org/docs/ai-integration/), or point it at [`llms.txt`](https://emotion-variants.org/llms.txt) or [`llms-full.txt`](https://emotion-variants.org/llms-full.txt).
 
 ## Contributing
 

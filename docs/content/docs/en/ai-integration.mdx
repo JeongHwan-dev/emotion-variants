@@ -1,0 +1,50 @@
+---
+title: AI Integration
+description: 'Install the agent skills, or point an AI assistant at llms.txt.'
+---
+
+emotion-variants ships agent skills for AI coding tools and [llms.txt](https://llmstxt.org/) files for everything else.
+
+## Agent Skills [#agent-skills]
+
+The skills teach an agent the rules of the library: pass the result to the `css` prop, create the responsive `ev` once, and take class names from the helpers. They work in Claude Code, Codex, Cursor, and every other tool that [skills.sh](https://skills.sh) supports.
+
+### Install [#install]
+
+```sh tab="skills.sh"
+npx skills add JeongHwan-dev/emotion-variants --skill emotion-variants
+npx skills add JeongHwan-dev/emotion-variants --skill emotion-variants-codemod
+```
+
+```sh tab="Claude Code"
+claude plugin marketplace add JeongHwan-dev/emotion-variants
+claude plugin install emotion-variants@emotion-variants
+```
+
+```sh tab="Codex"
+codex plugin marketplace add JeongHwan-dev/emotion-variants
+```
+
+`skills.sh` needs `--skill`, because the repository also holds the skills its maintainers use. In Codex, add the marketplace and then install `emotion-variants` from the plugin list.
+
+### Available skills [#available-skills]
+
+| Skill | What it does |
+| --- | --- |
+| `emotion-variants` | The rules for `ev`, `createEv`, and `createClassName`, a table that maps a need to the API for it, and a step that reads the type declarations of the version you installed. |
+| `emotion-variants-codemod` | How to run the [codemods](./codemods.mdx), how to read their output, and what to finish by hand afterwards. |
+
+An agent loads a skill on its own when the task matches, for example when you ask for a button with size and color variants.
+
+## llms.txt [#llms-txt]
+
+- [`/llms.txt`](https://emotion-variants.org/llms.txt): An index of the English docs with a link to each page as Markdown.
+- [`/llms-full.txt`](https://emotion-variants.org/llms-full.txt): Every English page in one file.
+
+Each page is also served as Markdown. Add `/md` before the path and `.md` after it, as in [`/md/docs/variants.md`](https://emotion-variants.org/md/docs/variants.md).
+
+Give the URL to an assistant that has no skill support:
+
+```text
+Use emotion-variants for component styles. Documentation: https://emotion-variants.org/llms-full.txt
+```

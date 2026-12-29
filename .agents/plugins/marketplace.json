@@ -1,0 +1,20 @@
+{
+  "name": "emotion-variants",
+  "interface": {
+    "displayName": "emotion-variants"
+  },
+  "plugins": [
+    {
+      "name": "emotion-variants",
+      "source": {
+        "source": "local",
+        "path": "./plugin"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Development"
+    }
+  ]
+}

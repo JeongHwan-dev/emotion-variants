@@ -28,6 +28,7 @@ A change is done when `pnpm test:types`, `pnpm check`, `pnpm test`, `pnpm knip`,
 - Root scripts delegate to the packages, so every command above runs from the repo root.
 - The library has no runtime dependencies. Its only peer dependency is `@emotion/react ^11`.
 - In `packages/codemods/`, `src/cli.ts` is the `bin` entry and each file in `src/transforms/` is one jscodeshift transform, built to CJS because jscodeshift loads transforms with `require`. Transform tests are inline input and output strings in `tests/`.
+- `plugin/` is the agent plugin for Claude Code and Codex. It holds two hand-written skills in `plugin/skills/` and is not an npm package. `.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json` at the repo root list it.
 - Tests live in `packages/emotion-variants/tests/`, not next to the source: `ev.test.ts` for runtime behavior, `types.test.ts` for type inference.
 
 ## Conventions
@@ -36,6 +37,7 @@ A change is done when `pnpm test:types`, `pnpm check`, `pnpm test`, `pnpm knip`,
 - Named exports only. Import types with `import type`.
 - Change a public API in this order: `src/types.ts`, `src/ev.ts`, `src/index.ts`, `tests/` (all in `packages/emotion-variants/`), then `docs/`.
 - Prefix thrown error messages with `[emotion-variants]`.
+- A change to the flags, output, or exit codes of the `packages/codemods` CLI also updates `plugin/skills/emotion-variants-codemod/SKILL.md`. A public API change that adds or removes a rule or pattern also updates `plugin/skills/emotion-variants/SKILL.md`.
 - A change to a package's `src/` or the published fields of its `package.json` needs a changeset file (`pnpm changeset`) in the same PR. Changes to `README.md`, the docs site, examples, CI, and tooling do not. A `README.md` change reaches npm with the next release.
 - A changeset names the package it changes: `emotion-variants` or `@emotion-variants/codemods`.
 - The first line of a changeset is the commit header of the change (`type(scope): subject`, the same as the PR title). Details, lists, and code snippets go below it as a description, after a blank line. `CONTRIBUTING.md` has an example.
