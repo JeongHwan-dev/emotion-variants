@@ -40,8 +40,7 @@ Run these from the repository root.
 ```bash
 pnpm build          # build ESM, CJS, and type definitions to dist/
 pnpm test           # run the tests (Vitest)
-pnpm test:types     # type-check src and tests
-pnpm check          # format and lint check (check:fix to write)
+pnpm check          # format, lint, and type check (check:fix to write)
 pnpm knip           # find unused files, exports, and dependencies
 pnpm sherif         # check that package.json files agree across the workspace
 pnpm docs:dev       # build the library, then run the docs site
@@ -92,7 +91,6 @@ Name branches `type/short-topic`, such as `feat/slots` or `fix/boolean-default-v
 3. Make sure these pass locally. CI runs the same checks:
 
    ```bash
-   pnpm test:types
    pnpm check
    pnpm test
    pnpm knip

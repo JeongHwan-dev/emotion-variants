@@ -32,8 +32,6 @@ jobs:
         include:
           - name: Check
             script: check
-          - name: Type Check
-            script: test:types
           - name: Test (Node 22)
             script: test:coverage
           - name: Test (Node 24)

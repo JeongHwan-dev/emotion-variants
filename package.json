@@ -9,7 +9,6 @@
     "test": "pnpm --filter \"./packages/*\" run test",
     "test:watch": "pnpm --filter emotion-variants run test:watch",
     "test:coverage": "pnpm --filter emotion-variants run test:coverage",
-    "test:types": "pnpm --filter \"./packages/*\" run test:types",
     "check": "vp check",
     "check:fix": "vp check --fix",
     "knip": "knip",
