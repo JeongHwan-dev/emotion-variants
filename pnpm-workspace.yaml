@@ -23,8 +23,3 @@ catalog:
   vite-plus: 1.11.1
   '@vitest/coverage-v8': 5.1.2
   typescript: 7.1.2
-peerDependencyRules:
-  allowAny:
-    - vitest
-  allowedVersions:
-    vitest: '*'
