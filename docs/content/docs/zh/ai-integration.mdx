@@ -1,0 +1,50 @@
+---
+title: AI Integration
+description: '安装 agent skill，或者把 llms.txt 交给 AI 助手。'
+---
+
+emotion-variants 为 AI 编程工具提供 agent skill，也为其他工具提供 [llms.txt](https://llmstxt.org/) 文件。
+
+## Agent Skills [#agent-skills]
+
+skill 会把这个库的规则告诉 agent：把结果直接传给 `css` prop，响应式的 `ev` 只创建一次，class name 从辅助函数获取。它可以在 Claude Code、Codex、Cursor 以及 [skills.sh](https://skills.sh) 支持的所有工具中使用。
+
+### 安装 [#install]
+
+```sh tab="skills.sh"
+npx skills add JeongHwan-dev/emotion-variants --skill emotion-variants
+npx skills add JeongHwan-dev/emotion-variants --skill emotion-variants-codemod
+```
+
+```sh tab="Claude Code"
+claude plugin marketplace add JeongHwan-dev/emotion-variants
+claude plugin install emotion-variants@emotion-variants
+```
+
+```sh tab="Codex"
+codex plugin marketplace add JeongHwan-dev/emotion-variants
+```
+
+`skills.sh` 需要加上 `--skill`，因为仓库里还放着维护者自己使用的 skill。在 Codex 中，先添加 marketplace，再从 plugin 列表中安装 `emotion-variants`。
+
+### 提供的 skill [#available-skills]
+
+| Skill | 作用 |
+| --- | --- |
+| `emotion-variants` | 包含 `ev`、`createEv` 和 `createClassName` 的规则，一张把需求对应到 API 的表，以及读取已安装版本类型声明的步骤。 |
+| `emotion-variants-codemod` | 说明如何运行 [codemod](./codemods.mdx)、如何阅读输出，以及运行之后需要手动完成的事项。 |
+
+任务匹配时，agent 会自动加载 skill，例如当你要求做一个带 size 和 color variant 的按钮时。
+
+## llms.txt [#llms-txt]
+
+- [`/llms.txt`](https://emotion-variants.org/llms.txt): 英文文档的目录，包含每个页面的 Markdown 链接。
+- [`/llms-full.txt`](https://emotion-variants.org/llms-full.txt): 把所有英文页面合并成的单个文件。
+
+每个页面也以 Markdown 形式提供。在路径前加上 `/md`，在后面加上 `.md`，例如 [`/md/docs/variants.md`](https://emotion-variants.org/md/docs/variants.md)。
+
+对于不支持 skill 的助手，把 URL 交给它：
+
+```text
+Use emotion-variants for component styles. Documentation: https://emotion-variants.org/llms-full.txt
+```

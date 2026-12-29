@@ -1,0 +1,19 @@
+{
+  "name": "emotion-variants",
+  "description": "Usage rules for emotion-variants, the type-safe variant API for Emotion with slots, extend, and responsive variants, so an agent writes ev() configs correctly, plus the upgrade codemods.",
+  "author": {
+    "name": "Jeonghwan Park"
+  },
+  "homepage": "https://emotion-variants.org",
+  "repository": "https://github.com/JeongHwan-dev/emotion-variants",
+  "license": "MIT",
+  "keywords": [
+    "emotion",
+    "emotion-variants",
+    "css-in-js",
+    "variants",
+    "design-system",
+    "typescript",
+    "codemod"
+  ]
+}

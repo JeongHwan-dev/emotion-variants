@@ -1,0 +1,15 @@
+{
+  "name": "emotion-variants",
+  "owner": {
+    "name": "Jeonghwan Park"
+  },
+  "metadata": {
+    "description": "Agent skills for emotion-variants: usage rules for ev, createEv, and createClassName, and the upgrade codemods."
+  },
+  "plugins": [
+    {
+      "name": "emotion-variants",
+      "source": "./plugin"
+    }
+  ]
+}
