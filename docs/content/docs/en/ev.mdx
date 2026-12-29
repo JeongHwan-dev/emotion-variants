@@ -53,11 +53,11 @@ The configuration object is required. Pass `ev({})` if you have nothing to decla
 
 #### Parameters
 
-- `config.base` (`CSSObject`): Styles applied on every call. Serialized once when `ev()` runs, not per call.
-- `config.variants` (`Record<string, Record<string, CSSObject>>`): The variant axes. Each axis maps a value to its styles. Because values are object keys, write Boolean and number values as keys — `true`, `false`, `1` — and they are typed back to `boolean` and number literals.
+- `config.base` (`EvStyle`): Styles applied on every call. Serialized once when `ev()` runs, not per call.
+- `config.variants` (`Record<string, Record<string, EvStyle>>`): The variant axes. Each axis maps a value to its styles. Because values are object keys, write Boolean and number values as keys — `true`, `false`, `1` — and they are typed back to `boolean` and number literals.
 - `config.compoundVariants` (`Array<{ variants, style }>`): Styles applied only when every listed variant value matches. A condition can also be an array of values, which matches any of them. Note the key is `style`, singular.
 - `config.defaultVariants` (`Partial<Record<Axis, Value>>`): Values used when the caller omits an axis.
-- `config.slots` (`Record<string, CSSObject>`): The parts of a multi-element component and their base styles. Replaces `base`, and keys every variant value and compound `style` by slot name. See [Slots](#slots).
+- `config.slots` (`Record<string, EvStyle>`): The parts of a multi-element component and their base styles. Replaces `base`, and keys every variant value and compound `style` by slot name. See [Slots](#slots).
 - `config.compoundSlots` (`Array<{ slots, variants?, style }>`): One style applied to several slots, always or only when `variants` match. Requires `slots`.
 - `config.extend` (`EvFunction | EvSlotsFunction`): Another `ev()` result to build on. Its styles, variants, compound variants, and default variants are inherited. See [extend](#extend).
 

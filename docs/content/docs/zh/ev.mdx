@@ -53,11 +53,11 @@ const button = ev({
 
 #### 参数
 
-- `config.base` (`CSSObject`)：每次调用都会应用的样式。在 `ev()` 运行时序列化一次，而不是每次调用都序列化。
-- `config.variants` (`Record<string, Record<string, CSSObject>>`)：variant 维度。每个维度把值映射到对应的样式。由于值是对象的键，Boolean 和数字值要写成键，如 `true`、`false`、`1`，它们的类型会还原为 `boolean` 和数字字面量。
+- `config.base` (`EvStyle`)：每次调用都会应用的样式。在 `ev()` 运行时序列化一次，而不是每次调用都序列化。
+- `config.variants` (`Record<string, Record<string, EvStyle>>`)：variant 维度。每个维度把值映射到对应的样式。由于值是对象的键，Boolean 和数字值要写成键，如 `true`、`false`、`1`，它们的类型会还原为 `boolean` 和数字字面量。
 - `config.compoundVariants` (`Array<{ variants, style }>`)：只在列出的所有 variant 值都匹配时才应用的样式。条件也可以是一个值数组，匹配其中任意一个即可。注意键名是单数形式的 `style`。
 - `config.defaultVariants` (`Partial<Record<Axis, Value>>`)：调用方省略某个维度时使用的值。
-- `config.slots` (`Record<string, CSSObject>`)：多元素组件的各个部分及其 base 样式。它替代 `base`，并让每个 variant 值和 compound 的 `style` 都以 slot 名为键。参阅 [Slots](#slots)。
+- `config.slots` (`Record<string, EvStyle>`)：多元素组件的各个部分及其 base 样式。它替代 `base`，并让每个 variant 值和 compound 的 `style` 都以 slot 名为键。参阅 [Slots](#slots)。
 - `config.compoundSlots` (`Array<{ slots, variants?, style }>`)：应用到多个 slot 的同一样式，可以始终生效，也可以只在 `variants` 匹配时生效。必须配合 `slots` 使用。
 - `config.extend` (`EvFunction | EvSlotsFunction`)：作为基础的另一个 `ev()` 结果。它的样式、variants、compound variants 和 default variants 都会被继承。参阅 [extend](#extend)。
 

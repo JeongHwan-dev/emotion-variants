@@ -1,4 +1,4 @@
-import type { CSSObject, SerializedStyles } from '@emotion/react';
+import type { SerializedStyles } from '@emotion/react';
 import { css } from '@emotion/react';
 import type {
   ClassNameHelpers,
@@ -6,11 +6,12 @@ import type {
   EvClassNameMap,
   EvFunction,
   EvSlotsFunction,
+  EvStyle,
   VariantConfig,
   VariantValue,
 } from './types';
 
-type Plain = VariantConfig<Record<string, Record<string, CSSObject>>>;
+type Plain = VariantConfig<Record<string, Record<string, EvStyle>>>;
 
 type Values = Record<string, VariantValue | undefined>;
 
@@ -22,17 +23,17 @@ type SlotStyles = Record<string, SerializedStyles>;
 
 interface Config {
   extend?: object;
-  base?: CSSObject;
-  slots?: Record<string, CSSObject>;
-  variants?: Record<string, Record<string, CSSObject>>;
+  base?: EvStyle;
+  slots?: Record<string, EvStyle>;
+  variants?: Record<string, Record<string, EvStyle>>;
   compoundVariants?: Array<{
     variants: Condition;
-    style: CSSObject;
+    style: EvStyle;
   }>;
   compoundSlots?: Array<{
     slots: ReadonlyArray<string>;
     variants?: Condition;
-    style: CSSObject;
+    style: EvStyle;
   }>;
   defaultVariants?: Values;
 }
@@ -120,12 +121,12 @@ function define(
     ...ownDefaultVariants,
   };
 
-  const serialize = (styles: Record<string, CSSObject>): SlotStyles =>
+  const serialize = (styles: Record<string, EvStyle>): SlotStyles =>
     mapTable(styles, (style) => css(style));
 
-  const bySlot = (style: CSSObject) =>
+  const bySlot = (style: EvStyle) =>
     slotNames
-      ? (style as Record<string, CSSObject>)
+      ? (style as Record<string, EvStyle>)
       : {
           [ROOT]: style,
         };

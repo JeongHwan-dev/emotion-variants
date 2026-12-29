@@ -12,6 +12,7 @@ import type {
   EvConfig,
   EvFunction,
   EvSlotsFunction,
+  EvStyle,
   EvVariants,
   RequiredVariantProps,
   VariantConfig,
@@ -201,6 +202,14 @@ const compounds: Array<CompoundVariant<typeof variants>> = [
     },
   },
 ];
+```
+
+### EvStyle
+
+`ev()` が受け取るスタイルです。スタイルオブジェクト、Emotion の `css` の結果、またはそれらの配列です。
+
+```typescript
+type EvStyle = CSSObject | SerializedStyles | ReadonlyArray<EvStyle>;
 ```
 
 ### VariantValue

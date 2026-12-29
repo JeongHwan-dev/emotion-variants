@@ -176,6 +176,41 @@ Boolean の variant は、設定では文字列キー `'true'` と `'false'` で
 
 </Callout>
 
+## スタイルの再利用 [#style-inputs]
+
+スタイルを受け取るすべての場所で、Emotion の `css` の結果やスタイルの配列も指定できます。複数の config でスタイルを共有したいときや、template literal で書いた既存のスタイルをそのまま使いたいときに便利です。
+
+```ts
+import { css } from '@emotion/react';
+
+const truncate = css`
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+`;
+
+const label = ev({
+  base: [
+    truncate,
+    {
+      padding: '8px',
+    },
+  ],
+  variants: {
+    size: {
+      small: css`
+        font-size: 12px;
+      `,
+      large: {
+        fontSize: '16px',
+      },
+    },
+  },
+});
+```
+
+配列の要素は順番に適用されるので、後ろの要素が優先されます。[`slots`](./slots.mdx) を使う場合は、各 slot のスタイルに同じことが当てはまります。
+
 ## スタイルの適用順 [#style-precedence]
 
 1 回の呼び出しで、スタイルは次の順に追加されます（CSS が競合した場合は後のものが優先されます）。
