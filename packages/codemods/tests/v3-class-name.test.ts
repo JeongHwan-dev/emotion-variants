@@ -1,3 +1,4 @@
+import path from 'node:path';
 import jscodeshift from 'jscodeshift';
 import { describe, expect, it } from 'vite-plus/test';
 import transform from '../src/transforms/v3-class-name';
@@ -461,6 +462,74 @@ import { className, classNameMap } from '@/class-name';
 className(a, className(b), classNameMap(b).base);
 `,
   },
+  {
+    name: 'treats the result of a member ev() call as an ev() result',
+    input: `import { theme } from './theme';
+
+const button = theme.ev({});
+
+button.className();
+`,
+    output: `import { theme } from './theme';
+
+import { className } from '@/class-name';
+
+const button = theme.ev({});
+
+className(button);
+`,
+  },
+  {
+    name: 'follows ev() through satisfies and a non-null assertion',
+    input: `import { ev } from 'emotion-variants';
+
+const a = ev({}) satisfies Recipe;
+const b = ev({})!;
+
+a.className();
+b.classNames.base;
+`,
+    output: `import { ev } from 'emotion-variants';
+
+import { className, classNameMap } from '@/class-name';
+
+const a = ev({}) satisfies Recipe;
+const b = ev({})!;
+
+className(a);
+classNameMap(b).base;
+`,
+  },
+  {
+    name: 'adds a value import next to a type-only helpers import',
+    input: `import type { Helpers } from '@/class-name';
+import { button } from './button.styles';
+
+button.className();
+`,
+    output: `import type { Helpers } from '@/class-name';
+import { button } from './button.styles';
+
+import { className } from '@/class-name';
+
+className(button);
+`,
+  },
+  {
+    name: 'computes a relative import for an absolute helpers path',
+    path: 'src/components/button/Button.tsx',
+    helpers: path.resolve('src/lib/class-name.ts'),
+    input: `import { button } from './button.styles';
+
+button.className();
+`,
+    output: `import { button } from './button.styles';
+
+import { className } from '../../lib/class-name';
+
+className(button);
+`,
+  },
 ];
 
 describe('v3-class-name', () => {
@@ -470,15 +539,31 @@ describe('v3-class-name', () => {
     expect(reports).toHaveLength(testCase.reports ?? 0);
   });
 
-  it('changes nothing when run on its own output', () => {
-    const first = run(cases[0]!).output!;
+  it.each(cases.filter((testCase) => testCase.output !== undefined))(
+    'changes nothing when run on the output of: $name',
+    (testCase) => {
+      expect(
+        run({
+          ...testCase,
+          input: testCase.output!,
+        }).output,
+      ).toBeUndefined();
+    },
+  );
 
-    expect(
-      run({
-        name: 'again',
-        input: first,
-      }).output,
-    ).toBeUndefined();
+  it('reports the line and the member it left unchanged', () => {
+    const { reports } = run({
+      name: 'reports',
+      input: `import type { VariantProps } from 'emotion-variants';
+
+export const use = (recipe: Recipe) => [recipe.className(), recipe.classNames.base];
+`,
+    });
+
+    expect(reports).toEqual([
+      'line 3: left .className() unchanged because its receiver is not a known ev() result',
+      'line 3: left .classNames unchanged because its receiver is not a known ev() result',
+    ]);
   });
 
   it('throws when a rewrite needs helpers and none is given', () => {
