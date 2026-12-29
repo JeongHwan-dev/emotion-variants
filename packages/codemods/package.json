@@ -34,7 +34,7 @@
   "scripts": {
     "build": "vp pack",
     "test": "vp pack && vp test run",
-    "prepublishOnly": "pnpm build"
+    "prepublishOnly": "vp run build"
   },
   "dependencies": {
     "jscodeshift": "^17.4.1"

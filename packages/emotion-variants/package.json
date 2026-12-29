@@ -53,9 +53,9 @@
     "build": "vp pack",
     "dev": "vp pack --watch",
     "test": "vp test run",
-    "test:watch": "vp test",
+    "test:watch": "vp test watch",
     "test:coverage": "vp test run --coverage",
-    "prepublishOnly": "pnpm build"
+    "prepublishOnly": "vp run build"
   },
   "devDependencies": {
     "@emotion/css": "^11.13.5",
