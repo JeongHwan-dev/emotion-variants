@@ -12,12 +12,12 @@ interface Case {
   reports?: number;
 }
 
-const run = ({ path = 'src/Button.tsx', helpers = '@/class-name', input }: Case) => {
+const run = ({ path: file = 'src/Button.tsx', helpers = '@/class-name', input }: Case) => {
   const reports: string[] = [];
 
   const output = transform(
     {
-      path,
+      path: file,
       source: input,
     },
     {
@@ -539,17 +539,18 @@ describe('v3-class-name', () => {
     expect(reports).toHaveLength(testCase.reports ?? 0);
   });
 
-  it.each(cases.filter((testCase) => testCase.output !== undefined))(
-    'changes nothing when run on the output of: $name',
-    (testCase) => {
-      expect(
-        run({
-          ...testCase,
-          input: testCase.output!,
-        }).output,
-      ).toBeUndefined();
-    },
-  );
+  it.each(
+    cases.filter(
+      (testCase): testCase is Case & { output: string } => testCase.output !== undefined,
+    ),
+  )('changes nothing when run on the output of: $name', (testCase) => {
+    expect(
+      run({
+        ...testCase,
+        input: testCase.output,
+      }).output,
+    ).toBeUndefined();
+  });
 
   it('reports the line and the member it left unchanged', () => {
     const { reports } = run({
@@ -571,7 +572,7 @@ export const use = (recipe: Recipe) => [recipe.className(), recipe.classNames.ba
       transform(
         {
           path: 'src/Button.tsx',
-          source: cases[0]!.input,
+          source: cases[0].input,
         },
         {
           jscodeshift,

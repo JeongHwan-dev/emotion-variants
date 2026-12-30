@@ -11,7 +11,7 @@ function llms() {
 
   // The tree is flat: `meta.json` separators followed by their pages.
   for (const node of source.getPageTree('en').children) {
-    if (node.type === 'separator') {
+    if (node.type === 'separator' && typeof node.name === 'string') {
       lines.push('', `## ${node.name}`, '');
     }
 
