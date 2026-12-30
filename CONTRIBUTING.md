@@ -110,7 +110,7 @@ Once approved, CI runs these:
 | Check                        | What it does                                                                   |
 | ---------------------------- | ------------------------------------------------------------------------------ |
 | `Check`                      | `pnpm check`, tests with coverage, build, `pnpm knip`, and `pnpm sherif`       |
-| `TypeScript 5.0 / 5.3 / 5.9` | Type checks the built type definitions with older TypeScript versions          |
+| `TypeScript 5.0 to 6.0`      | Type checks the built type definitions with older TypeScript versions          |
 | `Lowest @emotion/react`      | Runs the library tests against `@emotion/react@11.0.0`                         |
 | `Codemods on Node 22 / 24`   | Runs the codemods tests on the supported Node.js versions                      |
 | `Lint PR Title`              | Checks the pull request title with commitlint                                  |
