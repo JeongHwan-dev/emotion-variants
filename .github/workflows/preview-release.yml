@@ -1,0 +1,45 @@
+name: Preview Release
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'packages/**'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - '.github/workflows/preview-release.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  preview-release:
+    name: Preview Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@4cbb64a53e7dfdd97c7d96a8ba859a70b38ed060 # v1.23.3
+        with:
+          node-version-file: .nvmrc
+          cache: true
+          cache-toolchain: true
+          run-install: |
+            - args: ['--frozen-lockfile']
+        env:
+          VP_GIT_HOOKS: 0
+
+      - name: Build
+        run: pnpm run build
+
+      - name: Publish preview packages
+        run: pnpm dlx pkg-pr-new@0.0.96 publish ./packages/emotion-variants ./packages/codemods --compact

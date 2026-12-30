@@ -11,6 +11,8 @@ export default defineConfig({
     sourcemap: true,
     fixedExtension: false,
     minify: true,
+    publint: true,
+    attw: true,
   },
   test: {
     globals: true,

@@ -58,12 +58,14 @@
     "prepublishOnly": "vp run build"
   },
   "devDependencies": {
+    "@arethetypeswrong/core": "^0.18.5",
     "@emotion/css": "^11.13.5",
     "@emotion/react": "^11.14.0",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
     "@vitest/coverage-v8": "catalog:",
     "happy-dom": "^21.0.4",
+    "publint": "^0.3.25",
     "react": "^19.3.1",
     "typescript": "catalog:",
     "vite-plus": "catalog:",

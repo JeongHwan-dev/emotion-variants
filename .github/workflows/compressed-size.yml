@@ -16,10 +16,15 @@ permissions:
   contents: read
   pull-requests: write
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   compressed-size:
     name: Compressed Size
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     env:
       VP_GIT_HOOKS: '0'
