@@ -1,5 +1,5 @@
 import type { SerializedStyles } from '@emotion/react';
-import { css } from '@emotion/react';
+import { css as emotionCss } from '@emotion/react';
 import type {
   ClassNameHelpers,
   Ev,
@@ -122,7 +122,7 @@ function define(
   };
 
   const serialize = (styles: Record<string, EvStyle>): SlotStyles =>
-    mapTable(styles, (style) => css(style));
+    mapTable(styles, (style) => emotionCss(style));
 
   const bySlot = (style: EvStyle) =>
     slotNames
@@ -148,7 +148,7 @@ function define(
       styles: serialize(bySlot(compoundVariant.style)),
     })),
     ...compoundSlots.map((compoundSlot) => {
-      const style = css(compoundSlot.style);
+      const style = emotionCss(compoundSlot.style);
 
       return {
         condition: toCondition(compoundSlot.variants),
@@ -169,7 +169,7 @@ function define(
     if (cells.length && !breakpointStyles.has(cacheKey)) {
       breakpointStyles.set(
         cacheKey,
-        css({
+        emotionCss({
           [query]: cells,
         }),
       );
@@ -204,7 +204,7 @@ function define(
 
     const resolved: Record<string, string> = Object.fromEntries(
       values
-        .filter(([, value]) => typeof value !== 'object')
+        .filter((entry): entry is [string, VariantValue] => typeof entry[1] !== 'object')
         .map(([key, value]) => [key, String(value)]),
     );
 

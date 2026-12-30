@@ -215,7 +215,7 @@ describe('ev - Type Tests', () => {
     expectTypeOf(_test3).not.toBeNever();
   });
 
-  it('EvFunction type', () => {
+  it('ev() returns an EvFunction', () => {
     const button = ev({
       variants: {
         size: {
@@ -236,7 +236,7 @@ describe('ev - Type Tests', () => {
       };
     };
 
-    expectTypeOf(button).toMatchTypeOf<EvFunction<ButtonConfig>>();
+    expectTypeOf(button).toExtend<EvFunction<ButtonConfig>>();
     expectTypeOf(button.variants).toBeFunction();
     expectTypeOf(button()).toEqualTypeOf<SerializedStyles[]>();
   });
@@ -428,7 +428,9 @@ describe('ev - Type Tests', () => {
 
     type Variants = VariantProps<typeof iconButton>;
 
-    const [variantProps, rest] = iconButton.splitVariantProps({} as { title?: string } & Variants);
+    const titled: { title?: string } & Variants = {};
+
+    const [variantProps, rest] = iconButton.splitVariantProps(titled);
 
     expectTypeOf(variantProps).branded.toEqualTypeOf<{
       color?: Color | { initial?: Color; md?: Color };
@@ -502,7 +504,7 @@ describe('ev - Type Tests', () => {
     expectTypeOf(className(button)).toBeString();
   });
 
-  it('VariantProps extracts the call props', () => {
+  it('extracts the call props with VariantProps', () => {
     const button = ev({
       variants: {
         size: {
@@ -611,7 +613,7 @@ describe('ev - Type Tests', () => {
     }>();
   });
 
-  it('RequiredVariantProps requires the named keys, or every key when none is named', () => {
+  it('requires the named keys with RequiredVariantProps, or every key when none is named', () => {
     const button = ev({
       variants: {
         size: {
@@ -645,7 +647,7 @@ describe('ev - Type Tests', () => {
     expectTypeOf<RequiredVariantProps<string>>().toBeNever();
   });
 
-  it('RequiredVariantProps reads slot, extended and responsive functions', () => {
+  it('reads slot, extended and responsive functions with RequiredVariantProps', () => {
     const { ev: responsiveEv } = createEv({
       breakpoints: {
         md: '@media (min-width: 768px)',
@@ -831,7 +833,7 @@ describe('ev - Type Tests', () => {
 
     expectTypeOf<VariantProps<typeof card>>().toEqualTypeOf<Variants>();
     // @ts-expect-error - classNameMap() does not accept a function with slots
-    expect(() => classNameMap(card)).toThrow();
+    expect(() => classNameMap(card)).toThrow('[emotion-variants]');
 
     card().title({
       // @ts-expect-error - 'medium' is not a size value
@@ -1106,7 +1108,7 @@ describe('ev - Type Tests', () => {
     }>();
 
     // @ts-expect-error - classNameMap() does not accept a function with slots
-    expect(() => classNameMap(mediaCard)).toThrow();
+    expect(() => classNameMap(mediaCard)).toThrow('[emotion-variants]');
 
     const toneCard = ev({
       extend: card,
@@ -1156,7 +1158,7 @@ describe('ev - Type Tests', () => {
           },
         },
       }),
-    ).toThrow();
+    ).toThrow('[emotion-variants]');
 
     ev({
       extend: card,
@@ -1171,7 +1173,7 @@ describe('ev - Type Tests', () => {
         // @ts-expect-error - extend takes an ev() result
         extend: {},
       }),
-    ).toThrow();
+    ).toThrow('[emotion-variants]');
   });
 
   it('createEv accepts responsive values for its breakpoints', () => {

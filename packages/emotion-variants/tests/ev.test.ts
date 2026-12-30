@@ -1356,11 +1356,11 @@ describe('ev - classNameMap', () => {
       },
     });
 
-    expect(Object.keys(cache.inserted).length).toBe(before);
+    expect(Object.keys(cache.inserted)).toHaveLength(before);
 
     expect(classNameMap(box)).toBeDefined();
 
-    expect(Object.keys(cache.inserted).length).toBe(before + 2);
+    expect(Object.keys(cache.inserted)).toHaveLength(before + 2);
   });
 
   it('generates injected class names for base and variants', () => {

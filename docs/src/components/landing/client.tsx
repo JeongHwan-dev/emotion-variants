@@ -141,33 +141,33 @@ function useIndicator<K extends PropertyKey>(active: K) {
   const [style, setStyle] = useState<CSSProperties>();
 
   useLayoutEffect(() => {
-    const button = buttons.current.get(active);
+    const element = buttons.current.get(active);
 
-    if (!button?.parentElement) {
+    if (!element?.parentElement) {
       return;
     }
 
     const measure = () =>
       setStyle({
-        width: button.offsetWidth,
-        height: button.offsetHeight,
-        translate: `${button.offsetLeft}px ${button.offsetTop}px`,
+        width: element.offsetWidth,
+        height: element.offsetHeight,
+        translate: `${element.offsetLeft}px ${element.offsetTop}px`,
       });
 
     measure();
 
     // Wrapping or a layout switch moves the button without changing `active`.
     const observer = new ResizeObserver(measure);
-    observer.observe(button.parentElement);
+    observer.observe(element.parentElement);
 
     return () => observer.disconnect();
   }, [active]);
 
   return {
     style,
-    ref: (key: K) => (button: HTMLButtonElement | null) => {
-      if (button) {
-        buttons.current.set(key, button);
+    ref: (key: K) => (element: HTMLButtonElement | null) => {
+      if (element) {
+        buttons.current.set(key, element);
       } else {
         buttons.current.delete(key);
       }

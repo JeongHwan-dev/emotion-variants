@@ -26,6 +26,9 @@ export default defineConfig({
         specifier: '@stylistic/eslint-plugin',
       },
     ],
+    categories: {
+      correctness: 'error',
+    },
     options: {
       reportUnusedDisableDirectives: 'error',
       typeAware: true,
@@ -70,11 +73,19 @@ export default defineConfig({
           ],
         },
       ],
-      '@stylistic/object-curly-newline': [
+      '@stylistic/list-style': [
         'error',
         {
-          ObjectExpression: {
-            minProperties: 1,
+          overrides: {
+            '()': 'off',
+            '[]': 'off',
+            '<>': 'off',
+            '{}': 'off',
+            ObjectExpression: {
+              singleLine: {
+                maxItems: 0,
+              },
+            },
           },
         },
       ],
@@ -91,6 +102,7 @@ export default defineConfig({
       'no-implicit-coercion': 'error',
       'no-nested-ternary': 'error',
       'no-param-reassign': 'error',
+      'no-shadow': 'error',
       'no-var': 'error',
       'object-shorthand': 'error',
       'prefer-const': 'error',
@@ -104,7 +116,10 @@ export default defineConfig({
           fixStyle: 'separate-type-imports',
         },
       ],
+      'typescript/no-deprecated': 'error',
       'typescript/no-explicit-any': 'error',
+      'typescript/no-non-null-assertion': 'error',
+      'typescript/no-unnecessary-type-assertion': 'error',
       'unicorn/no-array-for-each': 'error',
       'unicorn/prefer-object-from-entries': 'error',
       'vite-plus/prefer-vite-plus-imports': 'error',
@@ -138,6 +153,13 @@ export default defineConfig({
         },
       },
       {
+        files: ['packages/*/src/**/*.ts'],
+        excludeFiles: ['packages/codemods/src/transforms/**'],
+        rules: {
+          'import/no-default-export': 'error',
+        },
+      },
+      {
         files: ['docs/scripts/**', 'packages/codemods/src/cli.ts'],
         rules: {
           'no-console': 'off',
@@ -145,9 +167,45 @@ export default defineConfig({
       },
       {
         files: ['packages/*/tests/**/*.ts', 'packages/*/tests/**/*.tsx'],
+        plugins: ['vitest'],
         rules: {
           'typescript/no-explicit-any': 'off',
           'typescript/unbound-method': 'off',
+          'vitest/consistent-test-it': [
+            'error',
+            {
+              fn: 'it',
+              withinDescribe: 'it',
+            },
+          ],
+          'vitest/expect-expect': [
+            'error',
+            {
+              assertFunctionNames: ['expect', 'expectTypeOf', 'assertType'],
+            },
+          ],
+          'vitest/no-focused-tests': 'error',
+          'vitest/prefer-lowercase-title': [
+            'error',
+            {
+              ignore: ['describe'],
+            },
+          ],
+          'vitest/prefer-to-have-length': 'error',
+        },
+      },
+      {
+        files: ['docs/src/**/*.tsx', 'examples/**/*.tsx'],
+        plugins: ['react', 'jsx-a11y'],
+        rules: {
+          'react/jsx-key': 'off',
+        },
+      },
+      {
+        files: ['packages/emotion-variants/tests/types.test.ts'],
+        plugins: ['vitest'],
+        rules: {
+          'vitest/expect-expect': 'off',
         },
       },
     ],
