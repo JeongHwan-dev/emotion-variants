@@ -101,6 +101,24 @@ Name branches `type/short-topic`, such as `feat/slots` or `fix/boolean-default-v
 
 Pull requests are squash-merged, so the title becomes the commit on `main`. Use the same `type(scope): subject` format for it.
 
+### CI on your pull request
+
+Workflows on a pull request from a fork do not start by themselves. A maintainer looks over the diff and approves the run, and this happens again for each new push. Until then the checks show as waiting for approval, so there is nothing you need to fix.
+
+Once approved, CI runs these:
+
+| Check                        | What it does                                                                   |
+| ---------------------------- | ------------------------------------------------------------------------------ |
+| `Check`                      | `pnpm check`, tests with coverage, build, `pnpm knip`, and `pnpm sherif`       |
+| `TypeScript 5.0 / 5.3 / 5.9` | Type checks the built type definitions with older TypeScript versions          |
+| `Lowest @emotion/react`      | Runs the library tests against `@emotion/react@11.0.0`                         |
+| `Codemods on Node 22 / 24`   | Runs the codemods tests on the supported Node.js versions                      |
+| `Lint PR Title`              | Checks the pull request title with commitlint                                  |
+| `Preview Release`            | Publishes a preview of both packages, so the change can be installed and tried |
+| `Compressed Size`, `Docs`    | Run only when the library or the docs change                                   |
+
+`Check` must pass before a pull request can be merged. A maintainer merges it, and that merge is the approval.
+
 ## Changesets and releases
 
 This project uses [changesets](https://github.com/changesets/changesets) for versioning and the changelog.
@@ -110,7 +128,7 @@ A change to a package's `src/` or the published fields of its `package.json` nee
 1. Run `pnpm changeset`, then pick the package and a bump type.
 2. Write the summary in the format below.
 3. Commit the generated file in `.changeset/` along with your change.
-4. Once merged into `main`, a `release: version packages` pull request is opened automatically, carrying the version bump and the changelog entry.
+4. Once merged into `main`, a `chore(package): version packages` pull request is opened automatically, carrying the version bump and the changelog entry.
 5. Merging that pull request publishes the new version to npm and creates the git tag and GitHub release.
 
 ### Changeset format
