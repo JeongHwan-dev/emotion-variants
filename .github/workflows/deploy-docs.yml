@@ -22,7 +22,9 @@ on:
       - '.github/workflows/deploy-docs.yml'
   workflow_dispatch:
 
-concurrency: ${{ github.workflow }}-${{ github.ref }}
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -31,6 +33,7 @@ jobs:
   build:
     name: Build Docs
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     outputs:
       unreleased: ${{ steps.changesets.outputs.unreleased }}
 
@@ -77,6 +80,7 @@ jobs:
     needs: build
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && needs.build.outputs.unreleased == 'false')
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     permissions:
       pages: write

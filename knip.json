@@ -5,13 +5,12 @@
     "pnpm-workspace.yaml": ["catalog"]
   },
   "workspaces": {
-    ".": {
-      "ignoreDependencies": ["@commitlint/cli"]
-    },
     "packages/emotion-variants": {
+      "ignoreDependencies": ["publint", "@arethetypeswrong/core"],
       "project": ["src/**/*.ts", "tests/**/*.ts"]
     },
     "packages/codemods": {
+      "ignoreDependencies": ["publint"],
       "entry": ["src/transforms/*.ts"],
       "project": ["src/**/*.ts", "tests/**/*.ts"]
     }

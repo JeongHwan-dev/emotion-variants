@@ -9,10 +9,6 @@ on:
       - '.claude/**'
   pull_request:
     branches: [main]
-    paths-ignore:
-      - '**/*.md'
-      - '**/*.mdx'
-      - '.claude/**'
 
 permissions:
   contents: read
@@ -98,3 +94,96 @@ jobs:
         with:
           use_oidc: ${{ !github.event.pull_request.head.repo.fork }}
           files: ./coverage/lcov.info
+
+  typescript:
+    name: TypeScript ${{ matrix.typescript }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        typescript: ['5.0', '5.3', '5.9']
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@4cbb64a53e7dfdd97c7d96a8ba859a70b38ed060 # v1.23.3
+        with:
+          node-version-file: .nvmrc
+          cache: true
+          cache-toolchain: true
+          run-install: |
+            - args: ['--frozen-lockfile']
+        env:
+          VP_GIT_HOOKS: 0
+
+      - name: Build
+        run: pnpm run build
+
+      - name: Check published types
+        env:
+          TYPESCRIPT_VERSION: ${{ matrix.typescript }}
+        run: >
+          pnpm --package="typescript@${TYPESCRIPT_VERSION}" dlx tsc
+          --noEmit --strict --skipLibCheck false
+          --target es2020 --lib es2020,dom --module esnext --moduleResolution bundler
+          packages/emotion-variants/dist/index.d.ts
+          packages/emotion-variants/dist/index.d.cts
+
+  emotion-lowest:
+    name: Lowest @emotion/react
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@4cbb64a53e7dfdd97c7d96a8ba859a70b38ed060 # v1.23.3
+        with:
+          node-version-file: .nvmrc
+          cache: true
+          cache-toolchain: true
+          run-install: |
+            - args: ['--frozen-lockfile']
+        env:
+          VP_GIT_HOOKS: 0
+
+      - name: Install the lowest supported @emotion/react
+        run: pnpm --filter emotion-variants add -D @emotion/react@11.0.0
+
+      - name: Test
+        run: vp run --filter emotion-variants test
+
+  codemods-node:
+    name: Codemods on Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22', '24']
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@4cbb64a53e7dfdd97c7d96a8ba859a70b38ed060 # v1.23.3
+        with:
+          node-version: ${{ matrix.node }}
+          cache: true
+          cache-toolchain: true
+          run-install: |
+            - args: ['--frozen-lockfile']
+        env:
+          VP_GIT_HOOKS: 0
+
+      - name: Test
+        run: vp run --filter @emotion-variants/codemods test

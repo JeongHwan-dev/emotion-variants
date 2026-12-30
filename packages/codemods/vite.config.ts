@@ -6,6 +6,7 @@ export default defineConfig({
     format: ['cjs'],
     platform: 'node',
     dts: false,
+    publint: true,
   },
   test: {
     environment: 'node',
