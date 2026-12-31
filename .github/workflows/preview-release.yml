@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   preview-release:
-    name: Preview Release
+    name: Publish Preview Packages
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
