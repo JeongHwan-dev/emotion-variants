@@ -10,7 +10,7 @@ on:
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
-      - '.github/workflows/deploy-docs.yml'
+      - '.github/workflows/docs.yml'
   pull_request:
     branches: [main]
     paths:
@@ -19,7 +19,7 @@ on:
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
-      - '.github/workflows/deploy-docs.yml'
+      - '.github/workflows/docs.yml'
   workflow_dispatch:
 
 concurrency:
