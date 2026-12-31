@@ -1,29 +1,19 @@
-<p align="center">
-  <a href="https://emotion-variants.org/">
-    <img src="https://raw.githubusercontent.com/JeongHwan-dev/emotion-variants/main/docs/public/banner.png" alt="emotion-variants" />
-  </a>
-</p>
+[![emotion-variants](https://raw.githubusercontent.com/JeongHwan-dev/emotion-variants/main/docs/public/banner.png)](https://emotion-variants.org/)
 
-<h1 align="center">emotion-variants</h1>
+# emotion-variants
 
-<p align="center">
-  Type-safe variant API for <a href="https://emotion.sh/">Emotion</a>.<br />
-  Compose component styles with multiple variants — no repetitive <code>css()</code> calls.
-</p>
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?logo=opensourceinitiative&logoColor=white)](https://opensource.org/licenses/MIT) [![npm version](https://img.shields.io/npm/v/emotion-variants.svg?logo=npm)](https://www.npmjs.com/package/emotion-variants) [![npm downloads](https://img.shields.io/npm/dm/emotion-variants.svg?logo=npm&label=Downloads)](https://www.npmjs.com/package/emotion-variants) [![codecov](https://img.shields.io/codecov/c/github/JeongHwan-dev/emotion-variants.svg?logo=codecov&label=Codecov)](https://codecov.io/gh/JeongHwan-dev/emotion-variants)
 
-<p align="center">
-  <a href="https://www.npmjs.com/package/emotion-variants"><img src="https://img.shields.io/npm/v/emotion-variants.svg" alt="npm version" /></a>
-  <a href="https://www.npmjs.com/package/emotion-variants"><img src="https://img.shields.io/npm/dm/emotion-variants.svg" alt="npm downloads" /></a>
-  <a href="https://codecov.io/gh/JeongHwan-dev/emotion-variants"><img src="https://codecov.io/gh/JeongHwan-dev/emotion-variants/graph/badge.svg" alt="codecov" /></a>
-  <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
-</p>
+[**Documentation**](https://emotion-variants.org/) · [한국어](https://emotion-variants.org/ko/) · [日本語](https://emotion-variants.org/ja/) · [简体中文](https://emotion-variants.org/zh/)
 
-<p align="center">
-  <a href="https://emotion-variants.org/"><strong>Documentation</strong></a> ·
-  <a href="https://emotion-variants.org/ko/">한국어</a> ·
-  <a href="https://emotion-variants.org/ja/">日本語</a> ·
-  <a href="https://emotion-variants.org/zh/">简体中文</a>
-</p>
+Type-safe variant API for [Emotion](https://emotion.sh/). Compose component styles with multiple variants — no repetitive `css()` calls.
+
+## Packages
+
+| Package | Description | Version |
+| --- | --- | --- |
+| [emotion-variants](https://github.com/JeongHwan-dev/emotion-variants/tree/main/packages/emotion-variants) | Type-safe variant API for Emotion, with slots, extend, and responsive variants | [![npm](https://img.shields.io/npm/v/emotion-variants.svg?logo=npm)](https://www.npmjs.com/package/emotion-variants) |
+| [@emotion-variants/codemods](https://github.com/JeongHwan-dev/emotion-variants/tree/main/packages/codemods) | Codemods that migrate code between emotion-variants versions | [![npm](https://img.shields.io/npm/v/@emotion-variants/codemods.svg?logo=npm)](https://www.npmjs.com/package/@emotion-variants/codemods) |
 
 ## Features
 
@@ -40,20 +30,10 @@
 ## Installation
 
 ```bash
-# npm
 npm install emotion-variants @emotion/react
-
-# pnpm
-pnpm add emotion-variants @emotion/react
-
-# yarn
-yarn add emotion-variants @emotion/react
-
-# bun
-bun add emotion-variants @emotion/react
 ```
 
-`@emotion/react` is the only peer dependency. Add `@emotion/css` if you use the [class-name helpers](https://emotion-variants.org/docs/ev/#createclassname). See [Installation](https://emotion-variants.org/docs/installation/) for setting up the `css` prop.
+`@emotion/react` is the only peer dependency. Add `@emotion/css` if you use the [class-name helpers](https://emotion-variants.org/docs/ev/#createclassname). See [Installation](https://emotion-variants.org/docs/installation/) for other package managers and setting up the `css` prop.
 
 ## Quick Start
 
