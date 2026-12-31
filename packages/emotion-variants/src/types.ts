@@ -140,22 +140,32 @@ type ParentVariants<E> = [E] extends [EvFunction<infer P, any>]
     : never;
 
 /**
+ * Whether a variant configuration declares no keys, which is what an omitted `variants`
+ * infers as.
+ */
+type IsUndeclared<T> = string extends keyof T ? true : false;
+
+/**
+ * Every axis of a config and its parent. An axis declared on both sides accepts the
+ * values of either.
+ */
+type MergedAxes<T, P> = {
+  [K in keyof P | keyof T]: (K extends keyof P ? P[K] : unknown) &
+    (K extends keyof T ? T[K] : unknown);
+};
+
+/**
+ * The variants of a config and its parent `P`: the side that declares variants when only
+ * one does, and the axes of both otherwise.
+ */
+type MergedWith<T, P> =
+  IsUndeclared<T> extends true ? P : IsUndeclared<P> extends true ? T : MergedAxes<T, P>;
+
+/**
  * The variants of a config together with the ones it inherits through `extend`.
- * An axis declared on both sides accepts the values of either.
  */
 type Merged<T, E> = Extract<
-  [E] extends [undefined]
-    ? T
-    : string extends keyof T
-      ? ParentVariants<E>
-      : string extends keyof ParentVariants<E>
-        ? T
-        : {
-            [K in keyof ParentVariants<E> | keyof T]: (K extends keyof ParentVariants<E>
-              ? ParentVariants<E>[K]
-              : unknown) &
-              (K extends keyof T ? T[K] : unknown);
-          },
+  [E] extends [undefined] ? T : MergedWith<T, ParentVariants<E>>,
   AnyVariantConfig
 >;
 
@@ -285,7 +295,7 @@ type VariantMap<T extends AnyVariantConfig> = {
 /**
  * The declared variant keys, or `never` for a config without variants.
  */
-type DeclaredKeys<T> = string extends keyof T ? never : keyof T;
+type DeclaredKeys<T> = IsUndeclared<T> extends true ? never : keyof T;
 
 /**
  * Splits props into the variant props and everything else. Distributes over a union of
