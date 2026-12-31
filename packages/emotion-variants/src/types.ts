@@ -40,11 +40,16 @@ export type VariantConfig<T extends Record<string, Record<string, EvStyle>>> = {
 };
 
 /**
+ * A variant configuration of any shape, used as the constraint of a config type parameter.
+ */
+export type AnyVariantConfig = VariantConfig<Record<string, Record<string, EvStyle>>>;
+
+/**
  * Type representing all variant keys.
  *
  * Extracts the keys from a variant configuration type.
  */
-export type VariantKeys<T extends VariantConfig<Record<string, Record<string, EvStyle>>>> = keyof T;
+export type VariantKeys<T extends AnyVariantConfig> = keyof T;
 
 /**
  * Helper type to convert string keys to their corresponding value types.
@@ -65,10 +70,9 @@ type KeyToValue<K> = K extends 'true' | 'false'
  * @typeParam T - The variant configuration type
  * @typeParam K - The specific variant key
  */
-export type VariantValueFor<
-  T extends VariantConfig<Record<string, Record<string, EvStyle>>>,
-  K extends VariantKeys<T>,
-> = KeyToValue<keyof T[K] & VariantValue>;
+export type VariantValueFor<T extends AnyVariantConfig, K extends VariantKeys<T>> = KeyToValue<
+  keyof T[K] & VariantValue
+>;
 
 /**
  * Configuration type for compound variants.
@@ -76,10 +80,11 @@ export type VariantValueFor<
  * Compound variants allow you to apply styles when multiple variants have specific values.
  * For example, you can style a button differently when it's both "large" and "primary".
  * A condition can also be an array of values, which matches when the variant has any of them.
+ * A variant that received a responsive value matches no compound variant in that call.
  *
  * @typeParam T - The variant configuration type
  */
-export type CompoundVariant<T extends VariantConfig<Record<string, Record<string, EvStyle>>>> = {
+export type CompoundVariant<T extends AnyVariantConfig> = {
   /** Variant values that must match for this compound variant to apply */
   variants: Partial<{
     [K in VariantKeys<T>]: VariantValueFor<T, K> | ReadonlyArray<VariantValueFor<T, K>> | undefined;
@@ -92,7 +97,7 @@ export type CompoundVariant<T extends VariantConfig<Record<string, Record<string
  * Stops a type parameter from being inferred from the position it wraps, so slot names
  * are inferred from `slots` alone. The built-in `NoInfer` would require TypeScript 5.4.
  */
-type NoInfer_<T> = [T][T extends unknown ? 0 : never];
+type Uninferred<T> = [T][T extends unknown ? 0 : never];
 
 /**
  * Style accepted by a compound variant: one style per slot when `slots` is declared,
@@ -151,7 +156,7 @@ type Merged<T, E> = Extract<
               : unknown) &
               (K extends keyof T ? T[K] : unknown);
           },
-  VariantConfig<Record<string, Record<string, EvStyle>>>
+  AnyVariantConfig
 >;
 
 /**
@@ -162,7 +167,7 @@ type Merged<T, E> = Extract<
  * @typeParam E - The type of the ev() result passed as `extend`
  */
 export interface EvConfig<
-  T extends VariantConfig<Record<string, Record<string, EvStyle>>>,
+  T extends AnyVariantConfig,
   N extends string = never,
   E extends AnyEv | undefined = undefined,
 > {
@@ -178,20 +183,20 @@ export interface EvConfig<
   /** Named parts of a component and their base styles */
   slots?: Record<N, EvStyle>;
   /** Variant-specific style definitions, keyed by slot when `slots` is declared */
-  variants?: T & OnlySlots<T, NoInfer_<N> | ParentSlots<E>>;
+  variants?: T & OnlySlots<T, Uninferred<N> | ParentSlots<E>>;
   /** Styles for specific variant combinations */
   compoundVariants?: Array<{
     /** Variant values that must match for this compound variant to apply */
     variants: CompoundVariant<Merged<T, E>>['variants'];
     /** CSS styles to apply, keyed by slot when `slots` is declared */
-    style: SlotStyle<NoInfer_<N> | ParentSlots<E>>;
+    style: SlotStyle<Uninferred<N> | ParentSlots<E>>;
   }>;
   /** Styles applied to several slots at once, optionally only for a variant combination */
   compoundSlots?: [N | ParentSlots<E>] extends [never]
     ? never
     : Array<{
         /** Slots that receive the style */
-        slots: ReadonlyArray<NoInfer_<N> | ParentSlots<E>>;
+        slots: ReadonlyArray<Uninferred<N> | ParentSlots<E>>;
         /** Variant values that must match. Always applies when omitted */
         variants?: CompoundVariant<Merged<T, E>>['variants'];
         /** CSS styles to apply to every listed slot */
@@ -217,10 +222,7 @@ type Responsive<V, B extends string> = [B] extends [never]
  * @typeParam T - The variant configuration type
  * @typeParam B - The breakpoint names declared with `createEv`
  */
-export type EvVariants<
-  T extends VariantConfig<Record<string, Record<string, EvStyle>>>,
-  B extends string = never,
-> = Partial<{
+export type EvVariants<T extends AnyVariantConfig, B extends string = never> = Partial<{
   [K in VariantKeys<T>]: Responsive<VariantValueFor<T, K>, B> | undefined;
 }>;
 
@@ -262,7 +264,7 @@ export type RequiredVariantProps<T, K extends keyof VariantProps<T> = keyof Vari
  *
  * @typeParam T - The variant configuration type
  */
-export type EvClassNameMap<T extends VariantConfig<Record<string, Record<string, EvStyle>>>> = {
+export type EvClassNameMap<T extends AnyVariantConfig> = {
   /** Class name for the base style, or an empty string when no base style is defined */
   base: string;
   /** Class names for each variant value, keyed by variant name and the value's string form */
@@ -276,7 +278,7 @@ export type EvClassNameMap<T extends VariantConfig<Record<string, Record<string,
 /**
  * The declared values of each variant, in their string form.
  */
-type VariantMap<T extends VariantConfig<Record<string, Record<string, EvStyle>>>> = {
+type VariantMap<T extends AnyVariantConfig> = {
   [K in VariantKeys<T>]: Array<keyof EvClassNameMap<T>['variants'][K]>;
 };
 
@@ -294,25 +296,9 @@ type SplitVariantProps<T> = <P extends object>(
 ) => P extends unknown ? [Pick<P, keyof P & DeclaredKeys<T>>, Omit<P, DeclaredKeys<T>>] : never;
 
 /**
- * Function type returned by the ev function.
- *
- * This is a callable object that also exposes the available variant keys.
- *
- * @typeParam T - The variant configuration type
- * @typeParam B - The breakpoint names declared with `createEv`
+ * The methods every `ev()` result exposes, with or without `slots`.
  */
-export interface EvFunction<
-  T extends VariantConfig<Record<string, Record<string, EvStyle>>>,
-  B extends string = never,
-> {
-  /**
-   * Main function that accepts variant values and returns the matching styles.
-   *
-   * @param variants - Optional variant values to apply
-   * @returns Array of SerializedStyles that can be passed to the css prop or `css()`
-   */
-  (variants?: EvVariants<T, B>): SerializedStyles[];
-
+interface EvMethods<T extends AnyVariantConfig> {
   /**
    * Returns an array of all available variant keys.
    *
@@ -345,6 +331,27 @@ export interface EvFunction<
 }
 
 /**
+ * Function type returned by the ev function.
+ *
+ * This is a callable object that also exposes the available variant keys.
+ *
+ * @typeParam T - The variant configuration type
+ * @typeParam B - The breakpoint names declared with `createEv`
+ */
+export interface EvFunction<
+  T extends AnyVariantConfig,
+  B extends string = never,
+> extends EvMethods<T> {
+  /**
+   * Main function that accepts variant values and returns the matching styles.
+   *
+   * @param variants - Optional variant values to apply
+   * @returns Array of SerializedStyles that can be passed to the css prop or `css()`
+   */
+  (variants?: EvVariants<T, B>): SerializedStyles[];
+}
+
+/**
  * Function type returned by the ev function when `slots` is declared.
  *
  * @typeParam N - The slot names
@@ -353,9 +360,9 @@ export interface EvFunction<
  */
 export interface EvSlotsFunction<
   N extends string,
-  T extends VariantConfig<Record<string, Record<string, EvStyle>>>,
+  T extends AnyVariantConfig,
   B extends string = never,
-> {
+> extends EvMethods<T> {
   /**
    * Main function that accepts variant values and returns one style function per slot.
    *
@@ -368,36 +375,6 @@ export interface EvSlotsFunction<
   (variants?: EvVariants<T, B>): {
     [K in N]: (slotVariants?: EvVariants<T, B>) => SerializedStyles[];
   };
-
-  /**
-   * Returns an array of all available variant keys.
-   *
-   * @returns Array of variant key names
-   */
-  variants: () => Array<VariantKeys<T>>;
-
-  /**
-   * Returns the declared values of each variant, including the ones inherited through
-   * `extend`. Boolean and number values are listed in their string form.
-   *
-   * @returns Arrays of variant values keyed by variant name
-   */
-  variantMap: () => VariantMap<T>;
-
-  /**
-   * Returns the default variant values, including the ones inherited through `extend`.
-   *
-   * @returns Default values keyed by variant name
-   */
-  defaultVariants: () => EvVariants<T>;
-
-  /**
-   * Splits props into the variant props and the rest, without changing the input.
-   *
-   * @param props - Props that mix variant values with other props
-   * @returns A tuple of the variant props and the remaining props
-   */
-  splitVariantProps: SplitVariantProps<T>;
 }
 
 /**
@@ -416,15 +393,11 @@ export interface ClassNameHelpers {
    * @returns Generated class name, or class names keyed by slot name
    */
   className: {
-    <T extends VariantConfig<Record<string, Record<string, EvStyle>>>, B extends string = never>(
+    <T extends AnyVariantConfig, B extends string = never>(
       fn: EvFunction<T, B>,
       variants?: EvVariants<T, B>,
     ): string;
-    <
-      N extends string,
-      T extends VariantConfig<Record<string, Record<string, EvStyle>>>,
-      B extends string = never,
-    >(
+    <N extends string, T extends AnyVariantConfig, B extends string = never>(
       fn: EvSlotsFunction<N, T, B>,
       variants?: EvVariants<T, B>,
     ): { [K in N]: string };
@@ -438,10 +411,7 @@ export interface ClassNameHelpers {
    * @param fn - A function returned by `ev()` without `slots`
    * @returns Class names for the base style and each variant value
    */
-  classNameMap: <
-    T extends VariantConfig<Record<string, Record<string, EvStyle>>>,
-    B extends string = never,
-  >(
+  classNameMap: <T extends AnyVariantConfig, B extends string = never>(
     fn: EvFunction<T, B>,
   ) => EvClassNameMap<T>;
 }
@@ -516,13 +486,9 @@ export interface Ev<B extends string = never> {
    * <button className={className(button, { size: 'large', color: 'primary' })}>Click me</button>
    * ```
    */
-  <
-    T extends VariantConfig<Record<string, Record<string, EvStyle>>>,
-    N extends string = never,
-    E extends AnyEv | undefined = undefined,
-  >(
+  <T extends AnyVariantConfig, N extends string = never, E extends AnyEv | undefined = undefined>(
     config: EvConfig<T, N, E>,
   ): [N | ParentSlots<E>] extends [never]
     ? EvFunction<Merged<T, E>, B>
-    : EvSlotsFunction<NoInfer_<N> | ParentSlots<E>, Merged<T, E>, B>;
+    : EvSlotsFunction<Uninferred<N> | ParentSlots<E>, Merged<T, E>, B>;
 }

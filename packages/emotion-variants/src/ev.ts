@@ -1,21 +1,21 @@
 import type { SerializedStyles } from '@emotion/react';
 import { css as emotionCss } from '@emotion/react';
 import type {
+  AnyVariantConfig,
   ClassNameHelpers,
   Ev,
   EvClassNameMap,
   EvFunction,
   EvSlotsFunction,
   EvStyle,
-  VariantConfig,
   VariantValue,
 } from './types';
 
-type Plain = VariantConfig<Record<string, Record<string, EvStyle>>>;
+type Defaults = Record<string, VariantValue | undefined>;
 
-type Values = Record<string, VariantValue | undefined>;
+type ResponsiveValue = Record<string, VariantValue | undefined>;
 
-type Props = Record<string, VariantValue | Values | undefined>;
+type VariantInput = Record<string, VariantValue | ResponsiveValue | undefined>;
 
 type Condition = Record<string, VariantValue | ReadonlyArray<VariantValue> | undefined>;
 
@@ -35,7 +35,7 @@ interface Config {
     variants?: Condition;
     style: EvStyle;
   }>;
-  defaultVariants?: Values;
+  defaultVariants?: Defaults;
 }
 
 interface Internals {
@@ -49,10 +49,10 @@ interface Internals {
     condition: Record<string, string[]>;
     styles: SlotStyles;
   }>;
-  defaultVariants: Values;
+  defaultVariants: Defaults;
 }
 
-const ROOT = '';
+const ROOT_SLOT = '';
 
 const ROOT_INTERNALS: Internals = {
   variantKeys: [],
@@ -97,7 +97,7 @@ function define(
     defaultVariants: ownDefaultVariants = {},
   }: Config,
   breakpoints: Array<[name: string, query: string]>,
-): EvFunction<Plain> | EvSlotsFunction<string, Plain> {
+): EvFunction<AnyVariantConfig> | EvSlotsFunction<string, AnyVariantConfig> {
   const parent = extend ? registry.get(extend) : ROOT_INTERNALS;
 
   if (!parent) {
@@ -110,9 +110,11 @@ function define(
     throw new Error('[emotion-variants] A config with `slots` cannot extend one without `slots`.');
   }
 
-  const slotNames =
-    (slots ?? parent.slotNames) &&
-    unique([...(parent.slotNames ?? []), ...Object.keys(slots ?? {})]);
+  const hasSlots = slots !== undefined || parent.slotNames !== undefined;
+
+  const slotNames = hasSlots
+    ? unique([...(parent.slotNames ?? []), ...Object.keys(slots ?? {})])
+    : undefined;
 
   const variantKeys = unique([...parent.variantKeys, ...Object.keys(variants)]);
 
@@ -128,7 +130,7 @@ function define(
     slotNames
       ? (style as Record<string, EvStyle>)
       : {
-          [ROOT]: style,
+          [ROOT_SLOT]: style,
         };
 
   const layers = [
@@ -178,7 +180,7 @@ function define(
     return breakpointStyles.get(cacheKey);
   };
 
-  const stylesOf = (key: string, value: VariantValue | Values, slot: string) => {
+  const stylesOf = (key: string, value: VariantValue | ResponsiveValue, slot: string) => {
     if (typeof value !== 'object') {
       return cellsOf(key, String(value), slot);
     }
@@ -194,18 +196,22 @@ function define(
     ];
   };
 
-  const resolve = (slot: string, props: Props, slotProps: Props = {}): SerializedStyles[] => {
+  const resolve = (
+    slot: string,
+    props: VariantInput,
+    slotProps: VariantInput = {},
+  ): SerializedStyles[] => {
     const values = variantKeys
       .map(
         (key) =>
           [key, own(slotProps, key) ?? own(props, key) ?? own(defaultVariants, key)] as const,
       )
-      .filter((entry): entry is [string, VariantValue | Values] => entry[1] !== undefined);
+      .filter((entry): entry is [string, VariantValue | ResponsiveValue] => entry[1] !== undefined);
 
-    const resolved: Record<string, string> = Object.fromEntries(
+    const resolved = table(
       values
         .filter((entry): entry is [string, VariantValue] => typeof entry[1] !== 'object')
-        .map(([key, value]) => [key, String(value)]),
+        .map(([key, value]) => [key, String(value)] as const),
     );
 
     return [
@@ -238,30 +244,33 @@ function define(
       Object.fromEntries(entries.filter(([key]) => variantKeys.includes(key))),
       Object.fromEntries(entries.filter(([key]) => !variantKeys.includes(key))),
     ];
-  }) as EvFunction<Plain>['splitVariantProps'];
+  }) as EvFunction<AnyVariantConfig>['splitVariantProps'];
 
   const methods = {
     variants: () => [...variantKeys],
     variantMap: () => Object.fromEntries(variantKeys.map((key) => [key, valuesOf(layers, key)])),
     defaultVariants: (() => ({
       ...defaultVariants,
-    })) as EvFunction<Plain>['defaultVariants'],
+    })) as EvFunction<AnyVariantConfig>['defaultVariants'],
     splitVariantProps,
   };
 
   if (slotNames) {
     return register(
       Object.assign(
-        (props: Props = {}) =>
+        (props: VariantInput = {}) =>
           Object.fromEntries(
-            slotNames.map((slot) => [slot, (slotProps?: Props) => resolve(slot, props, slotProps)]),
+            slotNames.map((slot) => [
+              slot,
+              (slotProps?: VariantInput) => resolve(slot, props, slotProps),
+            ]),
           ),
         methods,
       ),
     );
   }
 
-  return register(Object.assign((props: Props = {}) => resolve(ROOT, props), methods));
+  return register(Object.assign((props: VariantInput = {}) => resolve(ROOT_SLOT, props), methods));
 }
 
 /**
@@ -283,7 +292,7 @@ function define(
  * ```
  */
 export function createClassName(css: (...styles: SerializedStyles[]) => string): ClassNameHelpers {
-  const built = new WeakMap<object, EvClassNameMap<Plain>>();
+  const built = new WeakMap<object, EvClassNameMap<AnyVariantConfig>>();
 
   const classNameOf = (styles: Array<SerializedStyles | undefined>) => {
     const defined = styles.filter(isDefined);
@@ -291,8 +300,8 @@ export function createClassName(css: (...styles: SerializedStyles[]) => string):
     return defined.length ? css(...defined) : '';
   };
 
-  const build = ({ layers, variantKeys }: Internals): EvClassNameMap<Plain> => {
-    const base = classNameOf(layers.map((layer) => layer.base[ROOT]));
+  const build = ({ layers, variantKeys }: Internals): EvClassNameMap<AnyVariantConfig> => {
+    const base = classNameOf(layers.map((layer) => layer.base[ROOT_SLOT]));
 
     const variants = Object.fromEntries(
       variantKeys.map((key) => [
@@ -300,7 +309,7 @@ export function createClassName(css: (...styles: SerializedStyles[]) => string):
         Object.fromEntries(
           valuesOf(layers, key).map((value) => [
             value,
-            classNameOf(layers.map((layer) => layer.variants[key]?.[value]?.[ROOT])),
+            classNameOf(layers.map((layer) => layer.variants[key]?.[value]?.[ROOT_SLOT])),
           ]),
         ),
       ]),
@@ -313,8 +322,8 @@ export function createClassName(css: (...styles: SerializedStyles[]) => string):
   };
 
   const className = (
-    fn: (props?: Props) => SerializedStyles[] | Record<string, () => SerializedStyles[]>,
-    props?: Props,
+    fn: (props?: VariantInput) => SerializedStyles[] | Record<string, () => SerializedStyles[]>,
+    props?: VariantInput,
   ) => {
     const result = fn(props);
 
