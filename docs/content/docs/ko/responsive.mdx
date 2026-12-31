@@ -125,7 +125,7 @@ button({
 import type { ComponentPropsWithoutRef } from 'react';
 import type { VariantProps } from 'emotion-variants';
 
-type ButtonProps = ComponentPropsWithoutRef<'button'> & VariantProps<typeof button>;
+type ButtonProps = Omit<ComponentPropsWithoutRef<'button'>, 'color'> & VariantProps<typeof button>;
 
 function Button({ variant, size, color, ...rest }: ButtonProps) {
   return <button css={button({ variant, size, color })} {...rest} />;
