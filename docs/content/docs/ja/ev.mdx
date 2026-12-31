@@ -227,7 +227,7 @@ button.variants(); // ['size', 'color']
 
 ### variant の値を一覧する [#variantmap]
 
-軸ごとに宣言した値を、宣言した順に返します。Storybook の `argTypes` に値を手で書き直す必要がなくなります。
+軸ごとに宣言した値を、宣言した順に返します。整数の値は、宣言した順に関係なく昇順で先頭に並びます。Storybook の `argTypes` に値を手で書き直す必要がなくなります。
 
 ```typescript
 const button = ev({
