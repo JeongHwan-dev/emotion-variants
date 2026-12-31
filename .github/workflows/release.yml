@@ -11,6 +11,13 @@ on:
       - '!**/*.md'
       - '!**/*.mdx'
       - '!.claude/**'
+      - '!**/.gitignore'
+      - '!.vite-hooks/**'
+      - '!.github/renovate.json'
+      - '!.github/CODEOWNERS'
+      - '!.agents/**'
+      - '!.claude-plugin/**'
+      - '!plugin/**'
       - '.changeset/**'
   workflow_dispatch:
 
