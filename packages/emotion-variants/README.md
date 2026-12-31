@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://emotion-variants.org/">
-    <img src="https://emotion-variants.org/logo.svg" alt="emotion-variants logo" width="96" height="96" />
+    <img src="https://raw.githubusercontent.com/JeongHwan-dev/emotion-variants/main/docs/public/banner.png" alt="emotion-variants" />
   </a>
 </p>
 
