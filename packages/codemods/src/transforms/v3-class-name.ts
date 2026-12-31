@@ -83,7 +83,7 @@ const specifierFor = (helpers: string, file: string): string => {
     .split(path.sep)
     .join('/');
 
-  return relative.startsWith('.') ? relative : `./${relative}`;
+  return /^\.\.?\//.test(relative) ? relative : `./${relative}`;
 };
 
 export default function transform(file: FileInfo, api: API, options: Options): string | undefined {

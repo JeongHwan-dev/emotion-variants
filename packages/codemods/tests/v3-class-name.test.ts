@@ -290,6 +290,21 @@ className(button);
 `,
   },
   {
+    name: 'computes a relative import for a helpers path in a dot directory',
+    path: 'src/Button.tsx',
+    helpers: './src/.config/class-name.ts',
+    input: `import { button } from './button.styles';
+
+button.className();
+`,
+    output: `import { button } from './button.styles';
+
+import { className } from './.config/class-name';
+
+className(button);
+`,
+  },
+  {
     name: 'leaves the helpers file itself alone',
     path: 'src/lib/class-name.ts',
     helpers: './src/lib/class-name.ts',
