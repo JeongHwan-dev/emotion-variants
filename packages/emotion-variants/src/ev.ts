@@ -50,6 +50,8 @@ interface Internals {
     styles: SlotStyles;
   }>;
   defaultVariants: Defaults;
+  breakpoints: Array<[name: string, query: string]>;
+  breakpointStyles: Map<string, SerializedStyles>;
 }
 
 const ROOT_SLOT = '';
@@ -59,6 +61,8 @@ const ROOT_INTERNALS: Internals = {
   layers: [],
   compoundStyles: [],
   defaultVariants: {},
+  breakpoints: [],
+  breakpointStyles: new Map(),
 };
 
 const registry = new WeakMap<object, Internals>();
@@ -85,6 +89,85 @@ const toCondition = (condition: Condition = {}): Record<string, string[]> =>
       .filter(([, value]) => value !== undefined)
       .map(([key, value]) => [key, [value].flat().map(String)]),
   );
+
+const cellsOf = (layers: Internals['layers'], key: string, valueKey: string, slot: string) =>
+  layers.map((layer) => layer.variants[key]?.[valueKey]?.[slot]).filter(isDefined);
+
+const atBreakpoint = (
+  { layers, breakpointStyles }: Internals,
+  query: string,
+  key: string,
+  valueKey: string,
+  slot: string,
+) => {
+  const cacheKey = JSON.stringify([query, key, valueKey, slot]);
+  const cells = cellsOf(layers, key, valueKey, slot);
+
+  if (cells.length && !breakpointStyles.has(cacheKey)) {
+    breakpointStyles.set(
+      cacheKey,
+      emotionCss({
+        [query]: cells,
+      }),
+    );
+  }
+
+  return breakpointStyles.get(cacheKey);
+};
+
+const stylesOf = (
+  internals: Internals,
+  key: string,
+  value: VariantValue | ResponsiveValue,
+  slot: string,
+) => {
+  const { layers, defaultVariants, breakpoints } = internals;
+
+  if (typeof value !== 'object') {
+    return cellsOf(layers, key, String(value), slot);
+  }
+
+  const initial = value.initial ?? own(defaultVariants, key);
+
+  return [
+    ...(initial === undefined ? [] : cellsOf(layers, key, String(initial), slot)),
+    ...breakpoints
+      .filter(([name]) => value[name] !== undefined)
+      .map(([name, query]) => atBreakpoint(internals, query, key, String(value[name]), slot))
+      .filter(isDefined),
+  ];
+};
+
+const resolve = (
+  internals: Internals,
+  slot: string,
+  props: VariantInput,
+  slotProps: VariantInput = {},
+): SerializedStyles[] => {
+  const { variantKeys, layers, compoundStyles, defaultVariants } = internals;
+
+  const values = variantKeys
+    .map(
+      (key) => [key, own(slotProps, key) ?? own(props, key) ?? own(defaultVariants, key)] as const,
+    )
+    .filter((entry): entry is [string, VariantValue | ResponsiveValue] => entry[1] !== undefined);
+
+  const resolved = table(
+    values
+      .filter((entry): entry is [string, VariantValue] => typeof entry[1] !== 'object')
+      .map(([key, value]) => [key, String(value)] as const),
+  );
+
+  return [
+    ...layers.map((layer) => layer.base[slot]),
+    ...values.flatMap(([key, value]) => stylesOf(internals, key, value, slot)),
+    ...compoundStyles
+      .filter(({ condition }) =>
+        Object.entries(condition).every(([key, matches]) => matches.includes(resolved[key])),
+      )
+      .map(({ styles }) => styles[slot]),
+  ].filter(isDefined);
+};
 
 function define(
   {
@@ -159,82 +242,14 @@ function define(
     }),
   ];
 
-  const cellsOf = (key: string, valueKey: string, slot: string) =>
-    layers.map((layer) => layer.variants[key]?.[valueKey]?.[slot]).filter(isDefined);
-
-  const breakpointStyles = new Map<string, SerializedStyles>();
-
-  const atBreakpoint = (query: string, key: string, valueKey: string, slot: string) => {
-    const cacheKey = JSON.stringify([query, key, valueKey, slot]);
-    const cells = cellsOf(key, valueKey, slot);
-
-    if (cells.length && !breakpointStyles.has(cacheKey)) {
-      breakpointStyles.set(
-        cacheKey,
-        emotionCss({
-          [query]: cells,
-        }),
-      );
-    }
-
-    return breakpointStyles.get(cacheKey);
-  };
-
-  const stylesOf = (key: string, value: VariantValue | ResponsiveValue, slot: string) => {
-    if (typeof value !== 'object') {
-      return cellsOf(key, String(value), slot);
-    }
-
-    const initial = value.initial ?? own(defaultVariants, key);
-
-    return [
-      ...(initial === undefined ? [] : cellsOf(key, String(initial), slot)),
-      ...breakpoints
-        .filter(([name]) => value[name] !== undefined)
-        .map(([name, query]) => atBreakpoint(query, key, String(value[name]), slot))
-        .filter(isDefined),
-    ];
-  };
-
-  const resolve = (
-    slot: string,
-    props: VariantInput,
-    slotProps: VariantInput = {},
-  ): SerializedStyles[] => {
-    const values = variantKeys
-      .map(
-        (key) =>
-          [key, own(slotProps, key) ?? own(props, key) ?? own(defaultVariants, key)] as const,
-      )
-      .filter((entry): entry is [string, VariantValue | ResponsiveValue] => entry[1] !== undefined);
-
-    const resolved = table(
-      values
-        .filter((entry): entry is [string, VariantValue] => typeof entry[1] !== 'object')
-        .map(([key, value]) => [key, String(value)] as const),
-    );
-
-    return [
-      ...layers.map((layer) => layer.base[slot]),
-      ...values.flatMap(([key, value]) => stylesOf(key, value, slot)),
-      ...compoundStyles
-        .filter(({ condition }) =>
-          Object.entries(condition).every(([key, matches]) => matches.includes(resolved[key])),
-        )
-        .map(({ styles }) => styles[slot]),
-    ].filter(isDefined);
-  };
-
-  const register = <F extends object>(result: F): F => {
-    registry.set(result, {
-      slotNames,
-      variantKeys,
-      layers,
-      compoundStyles,
-      defaultVariants,
-    });
-
-    return result;
+  const internals: Internals = {
+    slotNames,
+    variantKeys,
+    layers,
+    compoundStyles,
+    defaultVariants,
+    breakpoints,
+    breakpointStyles: new Map(),
   };
 
   const splitVariantProps = ((props: object) => {
@@ -255,22 +270,22 @@ function define(
     splitVariantProps,
   };
 
-  if (slotNames) {
-    return register(
-      Object.assign(
+  const result = slotNames
+    ? Object.assign(
         (props: VariantInput = {}) =>
           Object.fromEntries(
             slotNames.map((slot) => [
               slot,
-              (slotProps?: VariantInput) => resolve(slot, props, slotProps),
+              (slotProps?: VariantInput) => resolve(internals, slot, props, slotProps),
             ]),
           ),
         methods,
-      ),
-    );
-  }
+      )
+    : Object.assign((props: VariantInput = {}) => resolve(internals, ROOT_SLOT, props), methods);
 
-  return register(Object.assign((props: VariantInput = {}) => resolve(ROOT_SLOT, props), methods));
+  registry.set(result, internals);
+
+  return result;
 }
 
 /**
