@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   compressed-size:
-    name: Compressed Size
+    name: Report Compressed Size
     runs-on: ubuntu-latest
     timeout-minutes: 10
 

@@ -107,15 +107,15 @@ Workflows on a pull request from a fork do not start by themselves. A maintainer
 
 Once approved, CI runs these:
 
-| Check                        | What it does                                                                   |
-| ---------------------------- | ------------------------------------------------------------------------------ |
-| `Check`                      | `pnpm check`, tests with coverage, build, `pnpm knip`, and `pnpm sherif`       |
-| `TypeScript 5.0 to 6.0`      | Type checks the built type definitions with older TypeScript versions          |
-| `Lowest @emotion/react`      | Runs the library tests against `@emotion/react@11.0.0`                         |
-| `Codemods on Node 22 / 24`   | Runs the codemods tests on the supported Node.js versions                      |
-| `Lint PR Title`              | Checks the pull request title with commitlint                                  |
-| `Preview Release`            | Publishes a preview of both packages, so the change can be installed and tried |
-| `Compressed Size`, `Docs`    | Run only when the library or the docs change                                   |
+| Check                            | What it does                                                                   |
+| -------------------------------- | ------------------------------------------------------------------------------ |
+| `Check`                          | `pnpm check`, tests with coverage, build, `pnpm knip`, and `pnpm sherif`       |
+| `TypeScript 5.0 to 6.0`          | Type checks the built type definitions with older TypeScript versions          |
+| `Lowest @emotion/react`          | Runs the library tests against `@emotion/react@11.0.0`                         |
+| `Codemods on Node 22 / 24`       | Runs the codemods tests on the supported Node.js versions                      |
+| `Lint PR Title`                  | Checks the pull request title with commitlint                                  |
+| `Publish Preview Packages`       | Publishes a preview of both packages, so the change can be installed and tried |
+| `Report Compressed Size`, `Docs` | Run only when the library or the docs change                                   |
 
 A pull request that only changes files the build and tests do not read, such as Markdown or the agent plugin, shows the CI jobs as skipped and can still be merged.
 
