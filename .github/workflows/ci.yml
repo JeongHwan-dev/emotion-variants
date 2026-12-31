@@ -230,3 +230,14 @@ jobs:
 
       - name: Test
         run: vp run --filter @emotion-variants/codemods test
+
+  done:
+    name: Done
+    if: ${{ always() }}
+    needs: [changes, check, typescript, emotion-lowest, codemods-node]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fail when a job failed or was cancelled
+        if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+        run: exit 1

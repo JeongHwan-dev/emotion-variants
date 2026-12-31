@@ -119,7 +119,7 @@ Once approved, CI runs these:
 
 A pull request that only changes files the build and tests do not read, such as Markdown or the agent plugin, shows the CI jobs as skipped and can still be merged.
 
-`Check` must pass before a pull request can be merged. A maintainer merges it, and that merge is the approval.
+`Done` must pass before a pull request can be merged. It fails when `Check`, a `TypeScript` job, `Lowest @emotion/react`, or a `Codemods` job fails. A maintainer merges it, and that merge is the approval.
 
 ## Changesets and releases
 
