@@ -80,6 +80,9 @@ const table = <V>(entries: Array<readonly [string, V]>): Record<string, V> =>
 const mapTable = <T, V>(source: Record<string, T>, transform: (value: T) => V): Record<string, V> =>
   table(Object.entries(source).map(([key, value]) => [key, transform(value)] as const));
 
+const fromKeys = <V>(keys: string[], valueOf: (key: string) => V): Record<string, V> =>
+  Object.fromEntries(keys.map((key) => [key, valueOf(key)]));
+
 const valuesOf = (layers: Internals['layers'], key: string): string[] =>
   unique(layers.flatMap((layer) => Object.keys(layer.variants[key] ?? {})));
 
@@ -263,7 +266,7 @@ function define(
 
   const methods = {
     variants: () => [...variantKeys],
-    variantMap: () => Object.fromEntries(variantKeys.map((key) => [key, valuesOf(layers, key)])),
+    variantMap: () => fromKeys(variantKeys, (key) => valuesOf(layers, key)),
     defaultVariants: (() => ({
       ...defaultVariants,
     })) as EvFunction<AnyVariantConfig>['defaultVariants'],
@@ -273,11 +276,9 @@ function define(
   const result = slotNames
     ? Object.assign(
         (props: VariantInput = {}) =>
-          Object.fromEntries(
-            slotNames.map((slot) => [
-              slot,
-              (slotProps?: VariantInput) => resolve(internals, slot, props, slotProps),
-            ]),
+          fromKeys(
+            slotNames,
+            (slot) => (slotProps?: VariantInput) => resolve(internals, slot, props, slotProps),
           ),
         methods,
       )
@@ -318,16 +319,10 @@ export function createClassName(css: (...styles: SerializedStyles[]) => string):
   const build = ({ layers, variantKeys }: Internals): EvClassNameMap<AnyVariantConfig> => {
     const base = classNameOf(layers.map((layer) => layer.base[ROOT_SLOT]));
 
-    const variants = Object.fromEntries(
-      variantKeys.map((key) => [
-        key,
-        Object.fromEntries(
-          valuesOf(layers, key).map((value) => [
-            value,
-            classNameOf(layers.map((layer) => layer.variants[key]?.[value]?.[ROOT_SLOT])),
-          ]),
-        ),
-      ]),
+    const variants = fromKeys(variantKeys, (key) =>
+      fromKeys(valuesOf(layers, key), (value) =>
+        classNameOf(layers.map((layer) => layer.variants[key]?.[value]?.[ROOT_SLOT])),
+      ),
     );
 
     return {
