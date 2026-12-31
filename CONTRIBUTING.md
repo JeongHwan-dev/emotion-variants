@@ -6,7 +6,7 @@ For anything bigger than a small fix, please [open an issue](https://github.com/
 
 ## Getting started
 
-You need Node.js and pnpm. CI runs on the Node.js version in `.nvmrc`, and `nvm install` picks the same one. The published packages still support Node.js 22, so do not use newer Node.js APIs in them. Install pnpm with `npm install -g pnpm`. It switches to the version pinned in the `packageManager` field of the root `package.json` by itself.
+You need Node.js, pnpm, and [gitleaks](https://github.com/gitleaks/gitleaks#installation). CI runs on the Node.js version in `.nvmrc`, and `nvm install` picks the same one. The published packages still support Node.js 22, so do not use newer Node.js APIs in them. Install pnpm with `npm install -g pnpm`. It switches to the version pinned in the `packageManager` field of the root `package.json` by itself.
 
 ```bash
 git clone https://github.com/<your-username>/emotion-variants.git
@@ -14,7 +14,7 @@ cd emotion-variants
 pnpm install
 ```
 
-`pnpm install` also sets up the git hooks in `.vite-hooks/`, which format staged files and lint commit messages.
+`pnpm install` also sets up the git hooks in `.vite-hooks/`. Before a commit they scan the staged changes for secrets with gitleaks, format the staged files, and lint the commit message. A commit fails when gitleaks is not installed. Before a push they run `pnpm audit --audit-level high`, and a high-risk vulnerability in the dependencies blocks the push.
 
 ## Project layout
 
