@@ -336,28 +336,6 @@ export const buttonStyles = ev({
   },
 });
 
-type ButtonVariants = Required<VariantProps<typeof buttonStyles>>;
-
-/**
- * Button style variant.
- */
-export type ButtonVariant = ButtonVariants['variant'];
-
-/**
- * Button display mode.
- */
-export type ButtonDisplay = ButtonVariants['display'];
-
-/**
- * Button size.
- */
-export type ButtonSize = ButtonVariants['size'];
-
-/**
- * Button color variant.
- */
-export type ButtonColor = ButtonVariants['color'];
-
 /**
  * Button component props.
  */
