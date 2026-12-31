@@ -43,6 +43,8 @@ npx @emotion-variants/codemods v3-class-name src --helpers ./src/class-name.ts
 
 The [Codemods guide](https://emotion-variants.org/docs/codemods) lists what each transform rewrites and what it leaves to you.
 
+Using an AI assistant? Install the [`emotion-variants-codemod` agent skill](https://emotion-variants.org/docs/ai-integration/). It covers how to run the codemods, how to read their output, and what to finish by hand afterwards.
+
 ## License
 
 MIT © [Jeonghwan Park](https://github.com/JeongHwan-dev/emotion-variants/blob/main/LICENSE.md)
