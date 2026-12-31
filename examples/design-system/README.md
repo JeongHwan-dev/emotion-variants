@@ -2,7 +2,7 @@
 
 This example demonstrates how to build a design system using `emotion-variants`.
 
-**Note**: This example is not a complete design system, but rather a **partial implementation of the Button component only**. It is a minimal implementation to understand the core features of `emotion-variants`.
+**Note**: This example is not a complete design system, but rather a **partial implementation with only the Button and Card components**. It is a minimal implementation to understand the core features of `emotion-variants`.
 
 
 ## Project Structure
@@ -11,6 +11,7 @@ This example demonstrates how to build a design system using `emotion-variants`.
 src/
   components/         # Components
     button/           # Button component
+    card/             # Card component, built with slots
     index.ts          # Component exports
   theme/              # Design theme
     tokens/           # Design tokens
