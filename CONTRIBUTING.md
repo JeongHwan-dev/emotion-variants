@@ -117,7 +117,9 @@ Once approved, CI runs these:
 | `Preview Release`            | Publishes a preview of both packages, so the change can be installed and tried |
 | `Compressed Size`, `Docs`    | Run only when the library or the docs change                                   |
 
-`Check` must pass before a pull request can be merged. A maintainer merges it, and that merge is the approval.
+A pull request that only changes files the build and tests do not read, such as Markdown or the agent plugin, shows the CI jobs as skipped and can still be merged.
+
+`Done` must pass before a pull request can be merged. It fails when `Check`, a `TypeScript` job, `Lowest @emotion/react`, or a `Codemods` job fails. A maintainer merges it, and that merge is the approval.
 
 ## Changesets and releases
 

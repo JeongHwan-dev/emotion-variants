@@ -7,6 +7,13 @@ on:
       - '**/*.md'
       - '**/*.mdx'
       - '.claude/**'
+      - '**/.gitignore'
+      - '.vite-hooks/**'
+      - '.github/renovate.json'
+      - '.github/CODEOWNERS'
+      - '.agents/**'
+      - '.claude-plugin/**'
+      - 'plugin/**'
   pull_request:
     branches: [main]
 
@@ -18,8 +25,38 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  changes:
+    name: Detect Changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    outputs:
+      code: ${{ steps.filter.outputs.code }}
+    steps:
+      - name: Detect code changes
+        id: filter
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          NON_CODE: '\.mdx?$|^\.claude/|(^|/)\.gitignore$|^\.vite-hooks/|^\.github/(renovate\.json|CODEOWNERS)$|^\.agents/|^\.claude-plugin/|^plugin/'
+        run: |
+          code=true
+
+          if [ -n "$PR_NUMBER" ]; then
+            files=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files" --paginate --jq '.[] | .filename, (.previous_filename // empty)')
+
+            if ! echo "$files" | grep -qvE "$NON_CODE"; then
+              code=false
+            fi
+          fi
+
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+
   check:
     name: Check
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -97,6 +134,8 @@ jobs:
 
   typescript:
     name: TypeScript ${{ matrix.typescript }}
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
@@ -135,6 +174,8 @@ jobs:
 
   emotion-lowest:
     name: Lowest @emotion/react
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -162,6 +203,8 @@ jobs:
 
   codemods-node:
     name: Codemods on Node ${{ matrix.node }}
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
@@ -187,3 +230,14 @@ jobs:
 
       - name: Test
         run: vp run --filter @emotion-variants/codemods test
+
+  done:
+    name: Done
+    if: ${{ always() }}
+    needs: [changes, check, typescript, emotion-lowest, codemods-node]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fail when a job failed or was cancelled
+        if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+        run: exit 1
