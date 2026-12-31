@@ -1,5 +1,25 @@
 # emotion-variants
 
+## 3.4.2
+
+### Patch Changes
+
+- [#183](https://github.com/JeongHwan-dev/emotion-variants/pull/183) [`0c00e21`](https://github.com/JeongHwan-dev/emotion-variants/commit/0c00e21b6e6fcfd2eb08c13454b5fc41b937c7f5) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - refactor(core): build keyed records with one helper
+  
+  Records built from a list of keys now go through one internal `fromKeys` helper. Behavior and the public API are unchanged.
+
+- [#181](https://github.com/JeongHwan-dev/emotion-variants/pull/181) [`12fda76`](https://github.com/JeongHwan-dev/emotion-variants/commit/12fda76b07211b7f860bad790d9fdb91d0fcd85d) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - refactor(core): name the branches of the merged variants type
+  
+  No behavior or public API change. The internal `Merged` type is split into `IsUndeclared`, `MergedAxes`, and `MergedWith`.
+
+- [#182](https://github.com/JeongHwan-dev/emotion-variants/pull/182) [`2721060`](https://github.com/JeongHwan-dev/emotion-variants/commit/2721060587f943561fda1f0abb12d85522b42fb3) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - refactor(core): move variant resolution out of define
+  
+  No behavior or public API change. `resolve`, `stylesOf`, `atBreakpoint`, and `cellsOf` are now module-level functions that take the stored internals of an `ev()` result.
+
+- [#179](https://github.com/JeongHwan-dev/emotion-variants/pull/179) [`9aa3d86`](https://github.com/JeongHwan-dev/emotion-variants/commit/9aa3d86ed7f7c6b9736be03a74eb7474efeb0ac4) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - refactor(core): tidy internal types and names
+  
+  No behavior or public API change. `EvFunction` and `EvSlotsFunction` now share their methods through one internal interface, and the `CompoundVariant` docs say that a variant given a responsive value matches no compound variant.
+
 ## 3.4.1
 
 ### Patch Changes
