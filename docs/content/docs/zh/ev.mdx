@@ -227,7 +227,7 @@ button.variants(); // ['size', 'color']
 
 ### 列出 variant 的值 [#variantmap]
 
-按声明顺序返回每个维度声明的值。用它填写 Storybook 的 `argTypes`，就不必手动重复这些值。
+按声明顺序返回每个维度声明的值。整数值不论声明顺序如何，都会按升序排在最前面。用它填写 Storybook 的 `argTypes`，就不必手动重复这些值。
 
 ```typescript
 const button = ev({

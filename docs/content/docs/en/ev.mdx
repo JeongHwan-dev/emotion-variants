@@ -227,7 +227,7 @@ A config without `variants` returns `[]`.
 
 ### Listing variant values [#variantmap]
 
-Returns the values declared for each axis, in the order they were declared. Use it to fill in Storybook `argTypes` without repeating the values by hand.
+Returns the values declared for each axis, in the order they were declared. Whole-number values come first in ascending order, whatever order you declared them in. Use it to fill in Storybook `argTypes` without repeating the values by hand.
 
 ```typescript
 const button = ev({
