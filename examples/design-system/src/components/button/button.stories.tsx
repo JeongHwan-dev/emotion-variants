@@ -1,8 +1,7 @@
 /** @jsxImportSource @emotion/react */
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ComponentProps } from 'react';
-import { Button } from './button';
-import { buttonStyles } from './button.styles';
+import { Button, buttonStyles } from './button';
 
 const variantMap = buttonStyles.variantMap();
 
