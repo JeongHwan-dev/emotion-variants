@@ -1,5 +1,17 @@
 # emotion-variants
 
+## 3.4.1
+
+### Patch Changes
+
+- [#166](https://github.com/JeongHwan-dev/emotion-variants/pull/166) [`bf2c92c`](https://github.com/JeongHwan-dev/emotion-variants/commit/bf2c92c0be911fdcf420c11e0c6377447a771794) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - refactor(core): narrow resolved variant values with a type guard
+  
+  No behavior change. The import of Emotion's `css` is aliased so it no longer shadows the `createClassName(css)` parameter.
+
+- [#161](https://github.com/JeongHwan-dev/emotion-variants/pull/161) [`c07348f`](https://github.com/JeongHwan-dev/emotion-variants/commit/c07348fcad69b14021067ccf977081cd9eba6cc1) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - perf(core): let bundlers drop `ev` when it is not imported
+  
+  A bundle that imports only `createClassName` no longer includes the `ev` implementation.
+
 ## 3.4.0
 
 ### Minor Changes

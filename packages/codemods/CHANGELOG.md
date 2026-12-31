@@ -1,5 +1,13 @@
 # @emotion-variants/codemods
 
+## 0.1.1
+
+### Patch Changes
+
+- [#171](https://github.com/JeongHwan-dev/emotion-variants/pull/171) [`4b50a06`](https://github.com/JeongHwan-dev/emotion-variants/commit/4b50a068ce3bcc5186f26d6c1a5254a60f7e0970) Thanks [@JeongHwan-dev](https://github.com/JeongHwan-dev)! - fix(codemods): keep ./ on a helpers path inside a dot directory
+  
+  A `--helpers` path that reaches a directory whose name starts with a dot, such as `./src/.config/class-name.ts`, was imported as `.config/class-name`, which resolves as a package name. It is now imported as `./.config/class-name`.
+
 ## 0.1.0
 
 ### Minor Changes
