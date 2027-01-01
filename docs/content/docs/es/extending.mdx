@@ -1,0 +1,236 @@
+---
+title: Extend
+description: 'Algunos componentes son otro componente y un poco más: un botón de icono es un botón con un ancho fijo, una tarjeta de peligro es una tarjeta con un tono más.'
+---
+
+`extend` construye un resultado de `ev()` sobre otro, de modo que los estilos y las variantes compartidos se declaran una sola vez.
+
+## Construye sobre otra función
+
+Pasa un resultado de `ev()` como `extend`. La nueva función hereda todo lo que declaró el padre.
+
+<Preview name="extending">
+
+```tsx
+import { ev } from 'emotion-variants';
+
+const button = ev({
+  base: {
+    border: '1px solid transparent',
+    borderRadius: 8,
+    cursor: 'pointer',
+    fontWeight: 600,
+    transition: 'all 0.2s ease',
+  },
+  variants: {
+    variant: {
+      filled: {
+        background: 'var(--button-color)',
+        color: 'white',
+      },
+      outlined: {
+        background: 'white',
+        borderColor: 'var(--button-color)',
+        color: 'var(--button-color)',
+      },
+      text: {
+        background: 'transparent',
+        color: 'var(--button-color)',
+      },
+    },
+    size: {
+      small: {
+        padding: '8px 16px',
+        fontSize: 12,
+      },
+      medium: {
+        padding: '10px 20px',
+        fontSize: 14,
+      },
+      large: {
+        padding: '12px 24px',
+        fontSize: 16,
+      },
+    },
+    color: {
+      primary: {
+        '--button-color': '#d36ac2',
+      },
+      secondary: {
+        '--button-color': '#475569',
+      },
+    },
+  },
+  defaultVariants: {
+    variant: 'filled',
+    size: 'medium',
+    color: 'primary',
+  },
+});
+
+const iconButton = ev({
+  extend: button,
+  base: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: 44,
+    height: 44,
+  },
+});
+
+<button css={button()}>Button</button>
+<button aria-label="Close" css={iconButton()}>
+  ✕
+</button>
+```
+
+</Preview>
+
+`iconButton` acepta `variant`, `size` y `color`, aplica los valores predeterminados del padre y añade su propio `base` después del `base` del padre. `button` en sí no cambia.
+
+## Añade valores y ejes
+
+Un hijo puede añadir valores a un eje heredado, añadir estilos a un valor heredado y declarar ejes nuevos.
+
+```ts
+const iconButton = ev({
+  extend: button,
+  variants: {
+    size: {
+      large: {
+        width: 48,
+      },
+      huge: {
+        fontSize: 24,
+      },
+    },
+    round: {
+      true: {
+        borderRadius: '50%',
+      },
+    },
+  },
+});
+
+iconButton.variants(); // ['variant', 'size', 'color', 'round']
+```
+
+- `size: 'small'` se hereda tal cual.
+- `size: 'large'` recibe el tamaño de fuente del padre y luego el ancho del hijo.
+- `size: 'huge'` y el eje `round` existen solo en `iconButton`.
+
+Los ejes heredados conservan su posición, y los ejes nuevos van después de ellos.
+
+## Valores predeterminados y variantes compuestas
+
+Los `defaultVariants` se combinan por eje, y gana el valor del hijo. Los `compoundVariants` y `defaultVariants` del hijo pueden hacer referencia a ejes y valores heredados.
+
+```ts
+const iconButton = ev({
+  extend: button,
+  variants: {
+    round: {
+      true: {
+        borderRadius: '50%',
+      },
+    },
+  },
+  compoundVariants: [
+    {
+      variants: {
+        variant: 'outlined',
+        round: true,
+      },
+      style: {
+        borderWidth: 2,
+      },
+    },
+  ],
+  defaultVariants: {
+    size: 'large',
+  },
+});
+```
+
+Las variantes compuestas del padre también se heredan, y se comprueban con los valores que resolvió el hijo.
+
+## Orden
+
+En cada paso, los estilos del padre van antes que los del hijo. Las entradas posteriores ganan en los conflictos de CSS.
+
+1. `base`, primero el padre y luego el hijo
+2. Las entradas de `variants` que coinciden, eje por eje; para cada valor, primero el padre y luego el hijo
+3. Las entradas de `compoundVariants` que coinciden, primero el padre y luego el hijo
+
+<Callout type="warn">
+
+Todas las variantes compuestas van después de todos los estilos de variante. Por eso, una variante compuesta del padre sigue ganando a un estilo que el hijo declara para el mismo valor de variante. Para sobrescribirla, añade al hijo una variante compuesta con la misma condición.
+
+</Callout>
+
+La cadena puede ser tan larga como quieras. Extender `iconButton` de nuevo pone `button` primero, `iconButton` segundo y la nueva configuración al final.
+
+## Con slots
+
+Una función con [slots](./slots.mdx) extiende otra función con slots. El hijo puede añadir slots y añadir estilos a los slots heredados.
+
+```ts
+const card = ev({
+  slots: {
+    root: {
+      padding: 16,
+    },
+    title: {
+      fontWeight: 600,
+    },
+  },
+});
+
+const mediaCard = ev({
+  extend: card,
+  slots: {
+    root: {
+      overflow: 'hidden',
+    },
+    footer: {
+      display: 'flex',
+    },
+  },
+});
+
+const { root, title, footer } = mediaCard();
+```
+
+Un hijo que no declara `slots` conserva los slots del padre, y las claves de sus valores de variante siguen siendo los nombres de los slots.
+
+## Nombres de clase
+
+[`className()`](./ev.mdx#classname) incluye los estilos heredados. En `classNameMap()`, cada entrada combina los estilos del padre y del hijo para esa clave, y un valor que el hijo no tocó conserva el nombre de clase del padre.
+
+## Reglas
+
+- `extend` recibe un único resultado de `ev()`. Cualquier otra cosa lanza un error cuando se ejecuta `ev()`. Si el valor sí vino de `ev()`, probablemente hay dos copias de `emotion-variants` instaladas.
+- Una configuración con `slots` solo puede extender otra con `slots`. Extender una función simple lanza un error y es un error de tipos.
+- Cuando el padre tiene `slots`, el hijo no puede usar `base`. Pon los estilos en un slot. Esto es un error de tipos.
+
+## Props
+
+[`VariantProps`](./typescript.mdx) en una función extendida te da las variantes combinadas.
+
+```ts
+import type { VariantProps } from 'emotion-variants';
+
+type IconButtonVariants = VariantProps<typeof iconButton>;
+// {
+//   variant?: 'filled' | 'outlined' | 'text';
+//   size?: 'small' | 'medium' | 'large';
+//   color?: 'primary' | 'secondary';
+//   round?: boolean;
+// }
+```
+
+## Consulta también
+
+- [Slots](./slots.mdx)
+- [Referencia de la API → extend](./ev.mdx#extend)

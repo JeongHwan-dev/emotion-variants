@@ -1,0 +1,253 @@
+---
+title: Tipos
+description: 'Todos los tipos que exporta emotion-variants y cuándo te conviene usar cada uno.'
+---
+
+```typescript
+import type {
+  ClassNameHelpers,
+  CompoundVariant,
+  Ev,
+  EvClassNameMap,
+  EvConfig,
+  EvFunction,
+  EvSlotsFunction,
+  EvStyle,
+  EvVariants,
+  RequiredVariantProps,
+  VariantConfig,
+  VariantKeys,
+  VariantProps,
+  VariantValue,
+  VariantValueFor,
+} from 'emotion-variants';
+```
+
+La mayoría de las veces no necesitas ninguno. Los tipos de las variantes se infieren del objeto de configuración, así que leer las props de la función que ya tienes es más corto que nombrar el genérico:
+
+```typescript
+type ButtonVariants = VariantProps<typeof button>;
+```
+
+Consulta [TypeScript](./typescript.mdx) para ver ese patrón completo.
+
+## Uso
+
+### EvConfig
+
+La forma del objeto que pasas a [`ev()`](./ev.mdx). Es útil para extraer una configuración a su propia variable o a una función fábrica.
+
+```typescript
+import type { EvConfig } from 'emotion-variants';
+
+const config: EvConfig<{ size: { small: { fontSize: number } } }> = {
+  variants: {
+    size: {
+      small: {
+        fontSize: 12,
+      },
+    },
+  },
+};
+```
+
+Todos los campos son opcionales: `base`, `variants`, `compoundVariants`, `defaultVariants`, [`extend`](./ev.mdx#extend) y, para [slots](./ev.mdx#slots), `slots` y `compoundSlots`.
+
+`N` es la unión de los nombres de slot. Su valor predeterminado es `never`, que corresponde a la forma simple sin `slots`.
+
+`E` es el tipo del resultado de `ev()` que se pasa como `extend`. Su valor predeterminado es `undefined`, que corresponde a una configuración que no extiende nada.
+
+### EvFunction
+
+El tipo del valor que devuelve [`ev()`](./ev.mdx): invocable, y además con `variants()`, `variantMap()`, `defaultVariants()` y `splitVariantProps()`.
+
+```typescript
+interface EvFunction<T, B extends string = never> {
+  (variants?: EvVariants<T, B>): SerializedStyles[];
+  variants: () => Array<VariantKeys<T>>;
+  variantMap: () => { [K in keyof T]: Array<`${keyof T[K]}`> };
+  defaultVariants: () => EvVariants<T>;
+  splitVariantProps: <P extends object>(props: P) => [Pick<P, keyof P & keyof T>, Omit<P, keyof T>];
+}
+```
+
+`B` es la unión de los nombres de breakpoint declarados con [`createEv`](./create-ev.mdx). Su valor predeterminado es `never`, que corresponde a una función que solo acepta valores simples. `EvSlotsFunction` y `EvVariants` reciben el mismo parámetro.
+
+### EvSlotsFunction
+
+El tipo que devuelve [`ev()`](./ev.mdx#slots) cuando la configuración declara `slots`. `N` es la unión de los nombres de slot.
+
+```typescript
+interface EvSlotsFunction<N extends string, T, B extends string = never> {
+  (variants?: EvVariants<T, B>): { [K in N]: (slotVariants?: EvVariants<T, B>) => SerializedStyles[] };
+  variants: () => Array<VariantKeys<T>>;
+  variantMap: () => { [K in keyof T]: Array<`${keyof T[K]}`> };
+  defaultVariants: () => EvVariants<T>;
+  splitVariantProps: <P extends object>(props: P) => [Pick<P, keyof P & keyof T>, Omit<P, keyof T>];
+}
+```
+
+### Ev
+
+El tipo de la propia función `ev`. [`createEv`](./create-ev.mdx) devuelve un `Ev<B>` cuyos resultados aceptan valores responsive para los breakpoints `B`, y el `ev` que exporta el paquete es un `Ev<never>`.
+
+```typescript
+import { createEv } from 'emotion-variants';
+import type { Ev } from 'emotion-variants';
+
+const { ev }: { ev: Ev<'md' | 'lg'> } = createEv({
+  breakpoints: {
+    md: '@media (min-width: 768px)',
+    lg: '@media (min-width: 1024px)',
+  },
+});
+```
+
+### EvVariants
+
+El tipo del argumento de la función de variantes: todos los ejes, opcionales y acotados a sus valores declarados. Es lo que necesitas cuando escribes a mano las props de un componente.
+
+```typescript
+import type { EvVariants } from 'emotion-variants';
+
+type Variants = EvVariants<{
+  size: { small: {}; large: {} };
+}>;
+// { size?: 'small' | 'large' }
+
+// Con nombres de breakpoint, cada valor también se puede indicar por breakpoint.
+type ResponsiveVariants = EvVariants<
+  {
+    size: { small: {}; large: {} };
+  },
+  'md' | 'lg'
+>;
+// { size?: 'small' | 'large' | { initial?: 'small' | 'large'; md?: 'small' | 'large'; lg?: 'small' | 'large' } }
+```
+
+### VariantProps
+
+Las props de variantes que acepta un resultado de `ev()`. Pásale el tipo de la función, no el de la configuración.
+
+```typescript
+import type { VariantProps } from 'emotion-variants';
+
+type ButtonVariants = VariantProps<typeof button>;
+// { size?: 'small' | 'large'; color?: 'primary' | 'secondary' }
+```
+
+Se resuelve al mismo tipo que `EvVariants<T, B>` sin que tengas que nombrar `T` ni `B`.
+
+### RequiredVariantProps
+
+`VariantProps<T>` con las claves `K` convertidas en obligatorias. El valor predeterminado de `K` son todas las claves.
+
+```typescript
+import type { RequiredVariantProps } from 'emotion-variants';
+
+type ButtonVariants = RequiredVariantProps<typeof button, 'size'>;
+// { color?: 'primary' | 'secondary' } & { size: 'small' | 'large' }
+```
+
+Solo cambia el tipo. La función en sí sigue aceptando todas las variantes como opcionales.
+
+### EvClassNameMap
+
+El tipo de retorno de [`classNameMap()`](./ev.mdx#classnamemap): `base` más un nombre de clase por cada valor de variante. Las claves son la forma de cadena de cada valor.
+
+```typescript
+type ClassNameMap = EvClassNameMap<{
+  outlined: { true: {}; false: {} };
+}>;
+// { base: string; variants: { outlined: { true: string; false: string } } }
+```
+
+### ClassNameHelpers
+
+El tipo que devuelve [`createClassName`](./ev.mdx#createclassname): los helpers `className` y `classNameMap`. Recurre a él cuando pases los helpers de un lugar a otro o los envuelvas.
+
+```typescript
+import { css } from '@emotion/css';
+import { type ClassNameHelpers, createClassName } from 'emotion-variants';
+
+const helpers: ClassNameHelpers = createClassName(css);
+```
+
+### CompoundVariant
+
+Una entrada de `compoundVariants`. Recurre a este tipo cuando construyas reglas compuestas en un array aparte. Cada condición es un solo valor o [un array de valores](./compound-variants.mdx#matching-several-values).
+
+```typescript
+import type { CompoundVariant } from 'emotion-variants';
+
+const variants = {
+  size: {
+    small: {},
+    large: {},
+  },
+  color: {
+    primary: {},
+    danger: {},
+  },
+};
+
+const compounds: Array<CompoundVariant<typeof variants>> = [
+  {
+    variants: {
+      size: 'large',
+      color: 'primary',
+    },
+    style: {
+      fontWeight: 'bold',
+    },
+  },
+];
+```
+
+### EvStyle
+
+Un estilo que acepta `ev()`: un objeto de estilos, el resultado del `css` de Emotion o un array de cualquiera de los dos.
+
+```typescript
+type EvStyle = CSSObject | SerializedStyles | ReadonlyArray<EvStyle>;
+```
+
+### VariantValue
+
+Los tipos de valor que acepta un eje de variantes.
+
+```typescript
+type VariantValue = string | number | boolean;
+```
+
+### VariantConfig
+
+La restricción que se aplica al campo `variants`. Rara vez escribes este tipo a mano: aparece en la firma de `ev()` y en los demás tipos genéricos.
+
+### VariantKeys
+
+La unión de los nombres de los ejes de una configuración de variantes.
+
+```typescript
+type Keys = VariantKeys<{ size: {}; color: {} }>; // 'size' | 'color'
+```
+
+### VariantValueFor
+
+Los valores válidos de un eje, obtenidos a partir de las claves de su objeto de estilos. Las claves de cadena siguen siendo cadenas, `'true'` y `'false'` se convierten en `boolean` y las claves numéricas se convierten en literales numéricos.
+
+```typescript
+type Size = VariantValueFor<{ size: { small: {}; large: {} } }, 'size'>;
+// 'small' | 'large'
+
+type Outlined = VariantValueFor<{ outlined: { true: {}; false: {} } }, 'outlined'>;
+// boolean
+```
+
+## Tipos de Emotion
+
+`CSSObject` y `SerializedStyles` provienen de `@emotion/react` y no se reexportan. Impórtalos directamente desde Emotion cuando los necesites.
+
+```typescript
+import type { CSSObject, SerializedStyles } from '@emotion/react';
+```

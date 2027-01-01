@@ -1,0 +1,109 @@
+---
+title: Inicio rápido
+description: 'Esta página te guía paso a paso para crear desde cero un componente Button con emotion-variants.'
+---
+
+Se da por hecho que ya tienes [instalado](./installation.mdx) el paquete y habilitada la prop `css` de Emotion.
+
+## 1. Define el estilo
+
+Llama a `ev()` con un único objeto de configuración que describa los estilos de tu componente:
+
+```tsx
+import { ev } from 'emotion-variants';
+
+const button = ev({
+  base: {
+    padding: '10px 20px',
+    borderRadius: '8px',
+    border: 'none',
+    cursor: 'pointer',
+    fontWeight: 600,
+  },
+  variants: {
+    size: {
+      small: {
+        padding: '8px 16px',
+        fontSize: 12,
+      },
+      medium: {
+        padding: '10px 20px',
+        fontSize: 14,
+      },
+      large: {
+        padding: '12px 24px',
+        fontSize: 16,
+      },
+    },
+    color: {
+      primary: {
+        background: '#d36ac2',
+        color: 'white',
+      },
+      secondary: {
+        background: '#475569',
+        color: 'white',
+      },
+    },
+  },
+  defaultVariants: {
+    size: 'medium',
+    color: 'primary',
+  },
+});
+```
+
+`ev()` devuelve una función. Llámala con valores de variantes y pasa el resultado a la prop `css` de Emotion.
+
+## 2. Úsalo en un componente
+
+```tsx
+import type { ComponentPropsWithoutRef } from 'react';
+
+type ButtonProps = ComponentPropsWithoutRef<'button'> & {
+  size?: 'small' | 'medium' | 'large';
+  color?: 'primary' | 'secondary';
+};
+
+export function Button({ size, color, ...rest }: ButtonProps) {
+  return <button css={button({ size, color })} {...rest} />;
+}
+```
+
+```tsx
+<Button>Default</Button>
+<Button size="large">Large primary</Button>
+<Button size="small" color="secondary">Small secondary</Button>
+```
+
+Como `defaultVariants` está definido, `<Button>Default</Button>` se renderiza como `medium` + `primary`.
+
+## 3. Deriva las props a partir de la función de variantes
+
+No tienes que escribir a mano los tipos de las props. Extráelos de la función de variantes con el tipo `VariantProps`:
+
+```tsx
+import { ev, type VariantProps } from 'emotion-variants';
+
+const button = ev({
+  /* ... */
+});
+
+type ButtonVariants = VariantProps<typeof button>;
+
+type ButtonProps = ComponentPropsWithoutRef<'button'> & ButtonVariants;
+```
+
+<Callout type="idea">
+
+Así, los tipos de las props de tu componente y sus estilos se mantienen sincronizados. Añade un nuevo valor de variante y `ButtonProps` se actualiza automáticamente.
+
+</Callout>
+
+Consulta [TypeScript](./typescript.mdx) para ver más patrones, como reenviar una ref.
+
+## Qué sigue
+
+- [Variants](./variants.mdx): `base` y `variants` en profundidad.
+- [Referencia de la API](./ev.mdx): documentación exhaustiva de `ev()`.
+- [Compound Variants](./compound-variants.mdx): estilos que se aplican solo a una combinación.

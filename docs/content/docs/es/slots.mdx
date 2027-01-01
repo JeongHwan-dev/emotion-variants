@@ -1,0 +1,260 @@
+---
+title: Slots
+description: 'Un componente rara vez es un único elemento.'
+---
+
+Una tarjeta tiene una raíz, un título y un pie, y una variante como `size` suele cambiar el estilo de varios de ellos a la vez. `slots` permite que una sola llamada a `ev()` aplique estilos a todas las partes, de modo que las partes comparten las mismas variantes y no pueden desincronizarse.
+
+## Declara las partes
+
+Usa `slots` en lugar de `base`. Cada clave da nombre a una parte del componente y contiene sus estilos base.
+
+```ts
+import { ev } from 'emotion-variants';
+
+const card = ev({
+  slots: {
+    root: {
+      borderRadius: 12,
+      padding: 16,
+    },
+    title: {
+      fontWeight: 600,
+    },
+    footer: {
+      display: 'flex',
+      gap: 8,
+    },
+  },
+});
+```
+
+Ahora, llamar a `card()` devuelve una función de estilos por slot. Llama a cada una donde se renderiza su elemento:
+
+```tsx
+import type { ComponentPropsWithoutRef, ReactNode } from 'react';
+
+type CardProps = ComponentPropsWithoutRef<'section'> & {
+  heading: ReactNode;
+};
+
+function Card({ heading, children, ...rest }: CardProps) {
+  const { root, title, footer } = card();
+
+  return (
+    <section css={root()} {...rest}>
+      <h3 css={title()}>{heading}</h3>
+      <div css={footer()}>{children}</div>
+    </section>
+  );
+}
+```
+
+<Callout type="warn">
+
+Un slot es una función, no un estilo. Escribe `css={root()}`. Emotion llama con el tema a cualquier función que se pase a `css`, así que `css={root}` lee el objeto del tema como las variantes del slot.
+
+</Callout>
+
+## Variantes por slot
+
+Con `slots`, un valor de variante asocia nombres de slot con estilos. Un valor solo incluye los slots que cambia.
+
+<Preview name="slots">
+
+```tsx
+const card = ev({
+  slots: {
+    root: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 6,
+      width: 320,
+      border: '1px solid #e4e4e7',
+      borderRadius: 12,
+      background: 'white',
+      color: '#09090b',
+      boxShadow: '0 1px 2px rgba(0, 0, 0, 0.05)',
+    },
+    title: {
+      fontWeight: 600,
+    },
+    footer: {
+      display: 'flex',
+      gap: 8,
+      fontSize: 14,
+      color: '#71717a',
+    },
+  },
+  variants: {
+    size: {
+      small: {
+        root: {
+          padding: 16,
+        },
+        title: {
+          fontSize: 16,
+        },
+      },
+      large: {
+        root: {
+          padding: 24,
+        },
+        title: {
+          fontSize: 18,
+        },
+      },
+    },
+    tone: {
+      neutral: {},
+      accent: {
+        title: {
+          color: '#d36ac2',
+        },
+      },
+    },
+  },
+  defaultVariants: {
+    size: 'small',
+    tone: 'neutral',
+  },
+});
+
+const { root, title, footer } = card({
+  size: 'large',
+  tone: 'accent',
+});
+
+<div css={root()}>
+  <h3 css={title()}>Weekly report</h3>
+  <div css={footer()}>Updated 2 hours ago</div>
+</div>
+```
+
+</Preview>
+
+Una sola llamada resuelve las variantes de todos los slots. `root()` recibe el padding grande, `title()` recibe el tamaño de fuente grande y el color de acento, y `footer()` recibe solo sus estilos base porque ninguna variante lo menciona.
+
+## Sobrescribe una variante en un solo slot
+
+Cada función de slot acepta las mismas props de variantes que la llamada. Una prop del slot gana a las props de la llamada, que a su vez ganan a `defaultVariants`.
+
+```tsx
+const { root, title } = card({
+  size: 'large',
+});
+
+root(); // large
+title({
+  size: 'small',
+}); // small, solo para el título
+```
+
+Como en todos los demás casos, `undefined` pasa al siguiente nivel, así que pasar una prop opcional a un slot es seguro.
+
+## Variantes compuestas
+
+`compoundVariants` funciona igual, salvo que las claves de `style` son los slots.
+
+```ts
+compoundVariants: [
+  {
+    variants: {
+      size: 'large',
+      tone: 'accent',
+    },
+    style: {
+      title: {
+        textTransform: 'uppercase',
+      },
+    },
+  },
+],
+```
+
+Las variantes compuestas se comprueban por slot, con los valores que resolvió ese slot. Por eso, sobrescribir una variante en un slot puede activar o desactivar una variante compuesta solo para ese slot:
+
+```ts
+const { title } = card({
+  tone: 'accent',
+});
+
+title(); // small + accent: sin variante compuesta
+title({
+  size: 'large',
+}); // large + accent: mayúsculas
+```
+
+## El mismo estilo en varios slots
+
+`compoundSlots` aplica un estilo a una lista de slots. Evita repetir el estilo bajo el nombre de cada slot.
+
+```ts
+compoundSlots: [
+  {
+    slots: ['title', 'footer'],
+    style: {
+      paddingInline: 4,
+    },
+  },
+  {
+    slots: ['root', 'footer'],
+    variants: {
+      size: 'large',
+    },
+    style: {
+      gap: 16,
+    },
+  },
+],
+```
+
+`variants` es opcional. Sin él, la entrada se aplica siempre; con él, la entrada sigue las mismas reglas de coincidencia que `compoundVariants`, incluidas las condiciones con arrays.
+
+## Orden
+
+En cada slot, los estilos se añaden en este orden, y las entradas posteriores ganan en los conflictos de CSS:
+
+1. Los estilos base del slot, definidos en `slots`
+2. Las entradas de `variants` que coinciden, en el orden en que se declararon los ejes
+3. Las entradas de `compoundVariants` que coinciden, en el orden del array
+4. Las entradas de `compoundSlots` que coinciden, en el orden del array
+
+## Nombres de clase
+
+[`className()`](./ev.mdx#classname) devuelve un nombre de clase por slot.
+
+```tsx
+const slots = className(card, {
+  size: 'large',
+});
+
+<section className={slots.root}>
+  <h3 className={slots.title}>Title</h3>
+</section>;
+```
+
+`classNameMap()` no acepta una función que declare `slots`.
+
+## Reglas
+
+- `base` y `slots` no se pueden combinar. Pon los estilos en un slot, normalmente uno llamado `root`.
+- Un valor de variante, el `style` de una variante compuesta y una entrada de `compoundSlots` solo pueden nombrar slots declarados. Cualquier otra cosa es un error de tipos, lo que detecta errores tipográficos.
+- Los selectores como `'&:hover'` van dentro del estilo de un slot, no junto a los nombres de los slots.
+- `compoundSlots` requiere `slots`.
+
+## Props
+
+[`VariantProps`](./typescript.mdx) también funciona con una función con slots y te da las props de variantes que comparten todos los slots.
+
+```ts
+import type { VariantProps } from 'emotion-variants';
+
+type CardVariants = VariantProps<typeof card>;
+// { size?: 'small' | 'large'; tone?: 'neutral' | 'accent' }
+```
+
+## Consulta también
+
+- [Compound Variants](./compound-variants.mdx)
+- [Referencia de la API → slots](./ev.mdx#slots)

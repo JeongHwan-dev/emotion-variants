@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?logo=opensourceinitiative&logoColor=white)](https://opensource.org/licenses/MIT) [![npm version](https://img.shields.io/npm/v/emotion-variants.svg?logo=npm)](https://www.npmjs.com/package/emotion-variants) [![npm downloads](https://img.shields.io/npm/dm/emotion-variants.svg?logo=npm&label=Downloads)](https://www.npmjs.com/package/emotion-variants) [![codecov](https://img.shields.io/codecov/c/github/JeongHwan-dev/emotion-variants.svg?logo=codecov&label=Codecov)](https://codecov.io/gh/JeongHwan-dev/emotion-variants)
 
-[**Documentation**](https://emotion-variants.org/) · [한국어](https://emotion-variants.org/ko/) · [日本語](https://emotion-variants.org/ja/) · [简体中文](https://emotion-variants.org/zh/)
+[**Documentation**](https://emotion-variants.org/) · [한국어](https://emotion-variants.org/ko/) · [日本語](https://emotion-variants.org/ja/) · [简体中文](https://emotion-variants.org/zh/) · [Español](https://emotion-variants.org/es/)
 
 Type-safe variant API for [Emotion](https://emotion.sh/). Compose component styles with multiple variants — no repetitive `css()` calls.
 

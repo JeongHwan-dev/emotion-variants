@@ -1,0 +1,77 @@
+---
+title: createEv
+description: 'Crea una función ev cuyas props de variantes aceptan un valor por breakpoint.'
+---
+
+```typescript
+const { ev } = createEv(options);
+```
+
+## Uso
+
+### Declarar breakpoints [#create-ev-options]
+
+Usa `createEv` cuando una variante deba cambiar según el ancho de la pantalla. Declara los breakpoints una vez, exporta el `ev` que devuelve y usa ese `ev` en toda tu aplicación.
+
+```typescript
+import { createEv } from 'emotion-variants';
+
+export const { ev } = createEv({
+  breakpoints: {
+    md: '@media (min-width: 768px)',
+    lg: '@media (min-width: 1024px)',
+  },
+});
+```
+
+#### Parámetros
+
+- `options.breakpoints` (`Record<string, string>`, opcional): Media queries indexadas por nombre de breakpoint, del ancho más pequeño al más grande. `initial` no puede ser un nombre, y un nombre no debe parecer un número.
+
+#### Devuelve
+
+(`{ ev: Ev<B> }`): Un objeto que contiene una función `ev`. Recibe la misma configuración que [`ev`](./ev.mdx), y las funciones que devuelve aceptan [valores responsive](#responsive-values). Sin `breakpoints` se comporta como el `ev` que exporta el paquete, que es `createEv().ev`.
+
+### Valores responsive [#responsive-values]
+
+Cada prop de variante de una función creada con este `ev` recibe un valor, o un objeto con un valor por breakpoint.
+
+```typescript
+const button = ev({
+  variants: {
+    size: {
+      small: {
+        fontSize: 12,
+      },
+      large: {
+        fontSize: 16,
+      },
+    },
+  },
+  defaultVariants: {
+    size: 'small',
+  },
+});
+
+button({
+  size: {
+    initial: 'small',
+    md: 'large',
+  },
+});
+```
+
+- `initial`: El valor fuera de cualquier media query. Cuando se omite, se usa la variante predeterminada del eje.
+- Un nombre de breakpoint: El valor dentro de la media query de ese breakpoint. Un breakpoint omitido no añade nada.
+
+Los estilos se añaden en el lugar que ocupa el eje en el orden habitual: primero los estilos de `initial` y luego un estilo por breakpoint, en el orden en que se declararon los breakpoints. El estilo de un breakpoint se serializa la primera vez que se usa su valor y se reutiliza después.
+
+Un eje que recibió un valor responsive no coincide con ninguna variante compuesta en esa llamada, ni siquiera cuando el objeto solo tiene `initial`.
+
+[`className()`](./ev.mdx#classname) y, con [slots](./ev.mdx#slots), cada función de slot aceptan los mismos valores. `defaultVariants` no.
+
+Consulta [Responsive](./responsive.mdx) para ver las reglas de orden y los límites.
+
+## Tipos
+
+Consulta [Tipos](./types.mdx) para ver `Ev`, `EvFunction` y `EvVariants`, que llevan los nombres de los breakpoints como su último parámetro de tipo.

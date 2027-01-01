@@ -1,0 +1,156 @@
+---
+title: Introducción
+description: 'emotion-variants es una capa fina sobre @emotion/react que te permite definir todas las permutaciones visuales de un componente (estilos base, variantes, combinaciones compuestas y valores predeterminados) en un único objeto de configuración, con inferencia completa de TypeScript.'
+---
+
+## El problema
+
+Un botón del mundo real tiene varios ejes visuales: tamaño, color, estilo de relleno, estado. Con Emotion a secas, esos ejes reparten tus estilos por varios lugares: una tabla de búsqueda aquí, un spread condicional allá y tipos de props escritos a mano en otra parte.
+
+```tsx
+// Solo @emotion/react
+import { css } from '@emotion/react';
+
+// 1. Tablas de búsqueda, separadas del componente
+const sizeStyles = {
+  small: {
+    padding: '8px 16px',
+    fontSize: 12,
+  },
+  medium: {
+    padding: '10px 20px',
+    fontSize: 14,
+  },
+  large: {
+    padding: '12px 24px',
+    fontSize: 16,
+  },
+};
+
+const colorStyles = {
+  primary: {
+    background: 'blue',
+    color: 'white',
+  },
+  danger: {
+    background: 'red',
+    color: 'white',
+  },
+};
+
+// 2. Tipos de props mantenidos a mano
+type ButtonProps = {
+  size?: 'small' | 'medium' | 'large';
+  color?: 'primary' | 'danger';
+};
+
+// 3. El componente se encarga de los valores predeterminados, la composición y la lógica compuesta
+function Button({ size = 'medium', color = 'primary' }: ButtonProps) {
+  return (
+    <button
+      css={css({
+        borderRadius: 8,
+        cursor: 'pointer',
+        ...sizeStyles[size],
+        ...colorStyles[color],
+        // La regla compuesta se filtra al componente
+        ...(size === 'large' && color === 'primary' && {
+          fontWeight: 'bold',
+        }),
+      })}
+    >
+      Click
+    </button>
+  );
+}
+```
+
+Añadir un nuevo valor de `size` implica tocar la tabla de búsqueda, la unión de tipos de la prop y, si participa en una regla compuesta, el propio componente.
+
+## La solución
+
+`emotion-variants` reúne todo eso en un único objeto de configuración.
+
+```tsx
+// Con emotion-variants
+import { ev, type VariantProps } from 'emotion-variants';
+
+const button = ev({
+  base: {
+    borderRadius: 8,
+    cursor: 'pointer',
+  },
+  variants: {
+    size: {
+      small: {
+        padding: '8px 16px',
+        fontSize: 12,
+      },
+      medium: {
+        padding: '10px 20px',
+        fontSize: 14,
+      },
+      large: {
+        padding: '12px 24px',
+        fontSize: 16,
+      },
+    },
+    color: {
+      primary: {
+        background: 'blue',
+        color: 'white',
+      },
+      danger: {
+        background: 'red',
+        color: 'white',
+      },
+    },
+  },
+  compoundVariants: [
+    {
+      variants: {
+        size: 'large',
+        color: 'primary',
+      },
+      style: {
+        fontWeight: 'bold',
+      },
+    },
+  ],
+  defaultVariants: {
+    size: 'medium',
+    color: 'primary',
+  },
+});
+
+type ButtonProps = VariantProps<typeof button>;
+
+function Button({ size, color }: ButtonProps) {
+  return <button css={button({ size, color })}>Click</button>;
+}
+```
+
+¿Vas a añadir un nuevo valor de `size`? Una línea, un solo lugar: `variants.size`. Los tipos de las props se actualizan automáticamente.
+
+## Comparación
+
+| | Sin `emotion-variants` | Con `emotion-variants` |
+|---|---|---|
+| Definición de estilos | Tablas de búsqueda, archivos dispersos | Un único objeto de configuración |
+| Tipos de las props de variantes | Unión escrita a mano | Inferidos de la configuración |
+| Reglas compuestas | Condicional en línea dentro del componente | Array `compoundVariants` |
+| Valores predeterminados | Valores predeterminados en los argumentos de la función | `defaultVariants` |
+| Añadir un nuevo valor de variante | Tocar la tabla de búsqueda, el tipo y el componente | Tocar `variants` |
+| Nombres de clase generados | No se exponen | `classNameMap(button)` |
+| Alguien nuevo que lee el código | Lee 3 archivos para entender los estilos | Lee 1 objeto |
+
+## Cuándo no usarlo
+
+- Si tu componente tiene una sola variante o ninguna, `css()` a secas es más simple.
+- Si necesitas aplicar temas en runtime con variables CSS arbitrarias que se resuelven en cada renderizado, `emotion-variants` funciona, pero quizá te convenga apoyarte más directamente en el `theme` de Emotion.
+
+## Próximos pasos
+
+- [Instala](./installation.mdx) el paquete y las peer dependencies.
+- Sigue el [Inicio rápido](./quick-start.mdx) para crear tu primer componente.
+- Lee [Variants](./variants.mdx) para entender `base` y `variants` en profundidad.

@@ -1,0 +1,223 @@
+---
+title: Responsive
+description: 'Una variante suele necesitar un valor distinto en un ancho distinto: un botón pequeño en un teléfono, uno grande en un escritorio.'
+---
+
+`createEv` declara tus breakpoints una sola vez, y a partir de ahí cada prop de variante acepta un valor por breakpoint.
+
+## Declara los breakpoints
+
+Llama a `createEv` una vez y exporta el `ev` que devuelve. Importa `ev` desde este archivo en lugar de hacerlo desde `emotion-variants`.
+
+```ts
+// ev.ts
+import { createEv } from 'emotion-variants';
+
+export const { ev } = createEv({
+  breakpoints: {
+    md: '@media (min-width: 768px)',
+    lg: '@media (min-width: 1024px)',
+  },
+});
+```
+
+Cada clave es un nombre que tú eliges, y cada valor es la media query que representa. Ordénalas del ancho más pequeño al más grande.
+
+Las configuraciones siguen igual. No hay que cambiar nada en los estilos de un componente.
+
+```ts
+import { ev } from './ev';
+
+const button = ev({
+  base: {
+    border: '1px solid transparent',
+    borderRadius: 8,
+    cursor: 'pointer',
+    fontWeight: 600,
+    transition: 'all 0.2s ease',
+  },
+  variants: {
+    variant: {
+      filled: {
+        background: 'var(--button-color)',
+        color: 'white',
+      },
+      outlined: {
+        background: 'white',
+        borderColor: 'var(--button-color)',
+        color: 'var(--button-color)',
+      },
+      text: {
+        background: 'transparent',
+        color: 'var(--button-color)',
+      },
+    },
+    size: {
+      small: {
+        padding: '8px 16px',
+        fontSize: 12,
+      },
+      medium: {
+        padding: '10px 20px',
+        fontSize: 14,
+      },
+      large: {
+        padding: '12px 24px',
+        fontSize: 16,
+      },
+    },
+    color: {
+      primary: {
+        '--button-color': '#d36ac2',
+      },
+      secondary: {
+        '--button-color': '#475569',
+      },
+    },
+  },
+  defaultVariants: {
+    variant: 'filled',
+    size: 'medium',
+    color: 'primary',
+  },
+});
+```
+
+## Pasa un valor por breakpoint
+
+Una prop de variante recibe un valor, como antes, o un objeto cuyas claves son `initial` y los nombres de los breakpoints.
+
+<Preview name="responsive">
+
+```tsx
+<button
+  css={button({
+    size: {
+      initial: 'small',
+      md: 'large',
+    },
+  })}
+>
+  Small below 768px, large above
+</button>
+```
+
+</Preview>
+
+`initial` se aplica en todos los anchos, fuera de cualquier media query. `md` pone los estilos de `large` dentro de la media query `md`, así que toman el relevo a partir de 768px. El resultado sigue siendo un array de estilos para la prop `css`.
+
+- Un breakpoint que omites no añade nada, así que el anterior sigue vigente.
+- Cuando se omite `initial`, la variante predeterminada del eje ocupa su lugar. Sin un valor predeterminado, el eje no tiene estilos por debajo del primer breakpoint que pasas.
+
+```ts
+button({
+  size: {
+    lg: 'large',
+  },
+}); // medium (el valor predeterminado) hasta 1024px, large a partir de ahí
+```
+
+## En un componente
+
+[`VariantProps`](./typescript.mdx) incluye la forma responsive, así que basta con pasar la prop.
+
+```tsx
+import type { ComponentPropsWithoutRef } from 'react';
+import type { VariantProps } from 'emotion-variants';
+
+type ButtonProps = Omit<ComponentPropsWithoutRef<'button'>, 'color'> & VariantProps<typeof button>;
+
+function Button({ variant, size, color, ...rest }: ButtonProps) {
+  return <button css={button({ variant, size, color })} {...rest} />;
+}
+```
+
+```tsx
+<Button
+  size={{
+    initial: 'small',
+    md: 'large',
+  }}
+>
+  Save
+</Button>
+```
+
+## Orden
+
+Los estilos de los breakpoints se añaden en el orden en que se declararon los breakpoints, sea cual sea el orden de las claves que pases. Por eso se declaran del más pequeño al más grande: cuando dos media queries coinciden, gana la última.
+
+<Callout type="warn">
+
+En la hoja de estilos, una regla dentro de una media query va después de la regla que contiene los estilos simples. Por eso, dentro de su breakpoint, un estilo de breakpoint gana a cualquier estilo simple para la misma propiedad, incluido uno de un eje declarado después y uno de una variante compuesta.
+
+Cuando dos ejes definen la misma propiedad dentro de media queries, el eje declarado después gana allí donde ambas media queries coinciden.
+
+</Callout>
+
+## Variantes compuestas
+
+Una variante compuesta necesita un valor por eje, y un valor responsive son varios. Por eso, un eje que recibió un valor responsive no coincide con ninguna variante compuesta en esa llamada. Las variantes compuestas que no mencionan ese eje se siguen aplicando.
+
+```ts
+button({
+  size: 'large',
+  color: 'primary',
+}); // se aplica una variante compuesta de large + primary
+
+button({
+  size: {
+    initial: 'large',
+  },
+  color: 'primary',
+}); // no se aplica, pero una variante compuesta solo de primary sí
+```
+
+Esto es así incluso cuando el objeto solo tiene `initial`. Pasa un valor simple cuando solo hay uno.
+
+## Con slots
+
+Con [slots](./slots.mdx), la llamada y cada función de slot aceptan valores responsive. Una prop del slot reemplaza por completo el valor de la llamada para ese eje. Los dos no se combinan por breakpoint.
+
+```ts
+const { root, title } = card({
+  size: {
+    initial: 'small',
+    md: 'large',
+  },
+});
+
+root(); // small, large a partir de md
+title({
+  size: 'small',
+}); // small en todos los anchos
+```
+
+## Nombres de clase
+
+[`className()`](./ev.mdx#classname) acepta valores responsive, y la clase que devuelve incluye las reglas de media.
+
+```ts
+className(button, {
+  size: {
+    initial: 'small',
+    md: 'large',
+  },
+});
+```
+
+`classNameMap()` contiene una clase por valor de variante y no tiene entradas para los breakpoints.
+
+## Reglas
+
+- `defaultVariants` recibe valores únicos. Un valor predeterminado responsive es un error de tipos.
+- `initial` está reservado, así que no puede ser el nombre de un breakpoint. Esto es un error de tipos.
+- Una clave que no es un breakpoint declarado es un error de tipos y se ignora en runtime.
+- El nombre de un breakpoint no debe parecer un número, como `'768'`. JavaScript mueve esas claves al principio de un objeto, así que no se conserva el orden que declaraste.
+- El `ev` exportado desde `emotion-variants` no tiene breakpoints y solo acepta valores simples.
+- Una función creada por un `ev` puede ser [extendida](./extending.mdx) por otro. Los breakpoints que se aplican son los del `ev` que creó la función a la que llamas.
+
+## Consulta también
+
+- [TypeScript](./typescript.mdx)
+- [Referencia de la API → createEv](./create-ev.mdx)

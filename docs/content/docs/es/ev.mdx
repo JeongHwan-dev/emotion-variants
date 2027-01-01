@@ -1,0 +1,534 @@
+---
+title: ev
+description: 'Crea una función de estilos con seguridad de tipos a partir de un único objeto de configuración.'
+---
+
+```typescript
+const button = ev(config);
+```
+
+## Uso
+
+### Definir variantes [#ev-config]
+
+Usa `ev` cuando un componente tiene más de un eje visual (tamaño, color, relleno, estado) y quieres declararlos todos en un solo lugar. Devuelve una función a la que llamas con los valores de las variantes; el resultado va directo a la prop `css` de Emotion.
+
+```typescript
+import { ev } from 'emotion-variants';
+
+const button = ev({
+  base: {
+    padding: '10px 20px',
+    borderRadius: 8,
+    cursor: 'pointer',
+  },
+  variants: {
+    size: {
+      small: {
+        fontSize: 12,
+      },
+      large: {
+        fontSize: 16,
+      },
+    },
+    color: {
+      primary: {
+        background: 'blue',
+        color: 'white',
+      },
+      secondary: {
+        background: 'gray',
+        color: 'white',
+      },
+    },
+  },
+  defaultVariants: {
+    size: 'small',
+    color: 'primary',
+  },
+});
+```
+
+El objeto de configuración es obligatorio. Pasa `ev({})` si todavía no tienes nada que declarar.
+
+#### Parámetros
+
+- `config.base` (`EvStyle`): Estilos que se aplican en cada llamada. Se serializan una sola vez, cuando se ejecuta `ev()`, no en cada llamada.
+- `config.variants` (`Record<string, Record<string, EvStyle>>`): Los ejes de variantes. Cada eje asocia un valor con sus estilos. Como los valores son claves de objeto, escribe los valores booleanos y numéricos como claves (`true`, `false`, `1`); su tipo vuelve a ser `boolean` y literales numéricos.
+- `config.compoundVariants` (`Array<{ variants, style }>`): Estilos que se aplican solo cuando coinciden todos los valores de variantes indicados. Una condición también puede ser un array de valores, que coincide con cualquiera de ellos. Ten en cuenta que la clave es `style`, en singular.
+- `config.defaultVariants` (`Partial<Record<Axis, Value>>`): Valores que se usan cuando quien llama omite un eje.
+- `config.slots` (`Record<string, EvStyle>`): Las partes de un componente de varios elementos y sus estilos base. Reemplaza a `base`, y hace que cada valor de variante y cada `style` compuesto se indexen por nombre de slot. Consulta [Slots](#slots).
+- `config.compoundSlots` (`Array<{ slots, variants?, style }>`): Un estilo que se aplica a varios slots, siempre o solo cuando `variants` coincide. Requiere `slots`.
+- `config.extend` (`EvFunction | EvSlotsFunction`): Otro resultado de `ev()` sobre el que construir. Se heredan sus estilos, variantes, variantes compuestas y variantes predeterminadas. Consulta [extend](#extend).
+
+#### Devuelve
+
+(`EvFunction<T>`): Un objeto invocable. Llámalo para obtener estilos o accede a su [`variants()`](#variants). Para obtener nombres de clase, pásalo a los helpers de [`createClassName`](#createclassname). Con `config.slots` es, en cambio, un `EvSlotsFunction<N, T>`, que se describe en [Slots](#slots).
+
+### Llamar a la función de variantes [#call]
+
+Llama a la función de variantes para obtener los estilos de una combinación. Pasa el resultado a la prop `css` o al `css()` de Emotion.
+
+```tsx
+import type { ComponentPropsWithoutRef } from 'react';
+import type { VariantProps } from 'emotion-variants';
+
+type ButtonProps = ComponentPropsWithoutRef<'button'> & VariantProps<typeof button>;
+
+function Button({ size, color, ...rest }: ButtonProps) {
+  return <button css={button({ size, color })} {...rest} />;
+}
+```
+
+```tsx
+<Button>Uses defaultVariants</Button>
+<Button size="large" color="primary">Large primary</Button>
+```
+
+Los valores se resuelven clave por clave con `??`, así que un valor omitido o `undefined` usa `defaultVariants` como valor de respaldo. Eso es lo que permite que el `Button` de arriba reenvíe sus props opcionales directamente, sin comprobarlas antes. `false` y `0` son valores reales y se usan tal cual.
+
+`null` también recurre al valor de respaldo en runtime, pero `EvVariants` no lo incluye: con `strictNullChecks`, `button({ size: null })` es un error de tipos. Convierte `null` en `undefined` antes de la llamada.
+
+```typescript
+button({ size: undefined }); // idéntico a button()
+```
+
+Un eje que no tiene ni prop ni valor predeterminado se omite por completo.
+
+#### Parámetros
+
+- `variants` (`EvVariants<T>`, opcional): Valores de las variantes. Todas las claves son opcionales. Con un `ev` de [`createEv`](./create-ev.mdx), un valor también puede ser [responsive](./create-ev.mdx#responsive-values).
+
+#### Devuelve
+
+(`SerializedStyles[]`): Siempre un array, incluso cuando coincide un solo estilo. Los estilos se ordenan así: `base`, luego las entradas de `variants` que coinciden, en el orden en que se declararon los ejes, y luego las entradas de `compoundVariants` que coinciden, en el orden del array. Las entradas posteriores ganan en los conflictos de CSS, y el orden de las claves que pases no cambia nada.
+
+### Crear helpers de nombres de clase [#createclassname]
+
+Los helpers de nombres de clase que aparecen a continuación provienen de `createClassName`. Recibe la función `css` de Emotion que debe inyectar los estilos, así que configúralo una vez y exporta los helpers:
+
+```ts
+import { css } from '@emotion/css';
+import { createClassName } from 'emotion-variants';
+
+export const { className, classNameMap } = createClassName(css);
+```
+
+`emotion-variants` nunca importa `@emotion/css` por su cuenta. Instálalo solo si usas estos helpers, y consulta [Cachés y renderizado en el servidor](#caches) para saber qué `css` pasar.
+
+### Obtener un nombre de clase [#classname]
+
+Usa `className()` cuando necesites una cadena de clase simple en lugar de la prop `css`: una superficie que no es React, un componente de terceros que solo acepta `className` o una aserción en una prueba. Combina `base`, las variantes que coinciden **y** las variantes compuestas que coinciden en una sola clase.
+
+```tsx
+<button className={className(button, { size: 'large', color: 'primary' })}>Click me</button>;
+
+// defaultVariants se aplica exactamente igual que en button().
+className(button);
+```
+
+#### Parámetros
+
+- `button` (`EvFunction<T>`): Una función devuelta por `ev()`.
+- `variants` (`EvVariants<T>`, opcional): Valores de las variantes. Todas las claves son opcionales.
+
+#### Devuelve
+
+(`string`): Un nombre de clase que cubre toda la combinación.
+
+### Consultar nombres de clase [#classnamemap]
+
+Una tabla de búsqueda con los nombres de clase individuales: uno para `base` y uno por cada valor de variante. Es útil para combinarla con código que construye sus propias listas de clases o para inspeccionar lo que se generó.
+
+```typescript
+const button = ev({
+  base: {
+    padding: 10,
+  },
+  variants: {
+    size: {
+      small: {
+        fontSize: 12,
+      },
+      large: {
+        fontSize: 16,
+      },
+    },
+    outlined: {
+      true: {
+        border: '1px solid',
+      },
+    },
+    level: {
+      1: {
+        zIndex: 1,
+      },
+    },
+  },
+});
+
+classNameMap(button).base; // 'css-abc123'
+classNameMap(button).variants.size.small; // 'css-def456'
+```
+
+Las claves usan la forma de cadena del valor, así que los ejes booleanos y numéricos se leen como `true` y `1`:
+
+```typescript
+classNameMap(button).variants.outlined.true;
+classNameMap(button).variants.level[1];
+```
+
+No se inyecta nada en el documento hasta la primera llamada a `classNameMap(button)`, y el resultado se memoiza: el código que solo usa la prop `css` no paga ningún costo por ello.
+
+```typescript
+classNameMap(button) === classNameMap(button); // true
+```
+
+<Callout type="warn">
+
+`classNameMap()` solo cubre `base` y los valores de variante individuales. **Las variantes compuestas no están representadas aquí**: no existe una clave para una combinación. Usa [`className()`](#classname) cuando los estilos compuestos importen.
+
+Concatenar estas clases se parece a llamar a la función, pero no es lo mismo. `classNameMap()` inyecta primero `base` y después cada variante en el orden en que se declararon los ejes, así que una variante suele ganarle a `base` y un eje posterior suele ganarle a uno anterior, sin importar el orden en que enumeres las clases. Eso no está garantizado. Dos entradas con exactamente los mismos estilos comparten una clase, y una clase se inyecta una sola vez, en su primera posición. Con un `base` rojo, una variante azul en el primer eje y una variante roja en el segundo, el segundo eje reutiliza la clase de `base` y gana el azul. Lo mismo ocurre cuando otro `ev()` inyectó antes esos estilos. Usa [`className()`](#classname) cuando el resultado tenga que coincidir con el de la función.
+
+`base` es una cadena vacía cuando la configuración no tiene `base`.
+
+</Callout>
+
+#### Devuelve
+
+(`EvClassNameMap<T>`): `{ base, variants }`, donde `variants[axis][value]` es un nombre de clase.
+
+### Listar los ejes de variantes [#variants]
+
+Devuelve los nombres de los ejes, en el orden en que se declararon. Resulta práctico para construir los argTypes de Storybook o una tabla de props.
+
+```typescript
+const button = ev({
+  variants: {
+    size: {
+      small: {},
+      large: {},
+    },
+    color: {
+      primary: {},
+      secondary: {},
+    },
+  },
+});
+
+button.variants(); // ['size', 'color']
+```
+
+Una configuración sin `variants` devuelve `[]`.
+
+#### Devuelve
+
+(`Array<VariantKeys<T>>`): Los nombres de los ejes. Es un array nuevo en cada llamada, así que modificarlo no afecta a la función.
+
+### Listar los valores de las variantes [#variantmap]
+
+Devuelve los valores declarados para cada eje, en el orden en que se declararon. Los valores enteros van primero, en orden ascendente, sin importar el orden en que los hayas declarado. Úsalo para rellenar los `argTypes` de Storybook sin repetir los valores a mano.
+
+```typescript
+const button = ev({
+  variants: {
+    size: {
+      small: {},
+      large: {},
+    },
+    disabled: {
+      true: {},
+    },
+  },
+});
+
+button.variantMap(); // { size: ['small', 'large'], disabled: ['true'] }
+```
+
+```typescript
+const meta = {
+  argTypes: {
+    size: {
+      control: 'select',
+      options: button.variantMap().size,
+    },
+  },
+};
+```
+
+Los valores booleanos y numéricos se listan en su forma de cadena, `'true'` y `'1'`. Los valores heredados mediante `extend` van primero, seguidos de los que añade el hijo. Una configuración sin `variants` devuelve `{}`.
+
+#### Devuelve
+
+(`Record<axis, string[]>`): Un objeto nuevo en cada llamada, con un array de valores por eje.
+
+### Leer las variantes predeterminadas [#defaultvariants]
+
+Devuelve los valores de `defaultVariants`, combinados con los heredados mediante `extend`. El valor del hijo gana en un eje que ambos declaran.
+
+```typescript
+const button = ev({
+  variants: {
+    size: {
+      small: {},
+      large: {},
+    },
+  },
+  defaultVariants: {
+    size: 'small',
+  },
+});
+
+button.defaultVariants(); // { size: 'small' }
+```
+
+Una configuración sin `defaultVariants` devuelve `{}`.
+
+#### Devuelve
+
+(`EvVariants<T>`): Un objeto nuevo en cada llamada. Modificarlo no cambia los valores predeterminados.
+
+### Separar las props de variantes [#splitvariantprops]
+
+Separa un objeto de props en las props de variantes y todo lo demás. Úsalo en un componente para que las props de variantes lleguen a la función de estilos y el resto llegue al elemento.
+
+```tsx
+type ButtonProps = ComponentPropsWithoutRef<'button'> & VariantProps<typeof button>;
+
+function Button(props: ButtonProps) {
+  const [variantProps, rest] = button.splitVariantProps(props);
+
+  return <button css={button(variantProps)} {...rest} />;
+}
+```
+
+Los ejes heredados mediante `extend` cuentan como props de variantes. El objeto de entrada no se modifica.
+
+#### Devuelve
+
+(`[variantProps, rest]`): Dos objetos nuevos. `variantProps` contiene las claves que son ejes de variantes y `rest` contiene las demás.
+
+### Slots [#slots]
+
+Declara `config.slots` en lugar de `config.base` cuando un componente está formado por varios elementos. Los valores de las variantes y el `style` compuesto se indexan entonces por nombre de slot, y la llamada devuelve una función de estilos por slot.
+
+```tsx
+const card = ev({
+  slots: {
+    root: {
+      padding: 16,
+    },
+    title: {
+      fontWeight: 600,
+    },
+  },
+  variants: {
+    size: {
+      small: {},
+      large: {
+        root: {
+          padding: 24,
+        },
+        title: {
+          fontSize: 20,
+        },
+      },
+    },
+  },
+  compoundSlots: [
+    {
+      slots: ['root', 'title'],
+      style: {
+        margin: 0,
+      },
+    },
+  ],
+  defaultVariants: {
+    size: 'small',
+  },
+});
+
+const { root, title } = card({
+  size: 'large',
+});
+
+<section css={root()}>
+  <h3 css={title()}>Title</h3>
+</section>;
+```
+
+Cada función de slot recibe las mismas variantes que la llamada. El valor de cada eje se resuelve a partir de las props del slot, después de las props de la llamada y por último de `defaultVariants`; las entradas compuestas se comparan, en cada slot, con los valores que este resolvió.
+
+Los estilos de un slot se ordenan así: su entrada en `slots`, las entradas de `variants` que coinciden, las de `compoundVariants` que coinciden y, por último, las de `compoundSlots` que coinciden.
+
+Los helpers de nombres de clase difieren de la forma simple en dos puntos:
+
+- `className(card, variants)` devuelve un nombre de clase por slot, como `{ root: string, title: string }`.
+- `classNameMap(card)` es un error de tipos y lanza un error.
+
+`card.variants()` no cambia.
+
+`config.base` no se puede combinar con `config.slots`, y dondequiera que se nombre un slot solo se aceptan los nombres de slot declarados. En ambos casos es un error de tipos.
+
+#### Devuelve
+
+(`EvSlotsFunction<N, T>`): Al llamarla devuelve `{ [slot]: (slotVariants?) => SerializedStyles[] }`.
+
+Consulta [Slots](./slots.mdx) para ver una guía paso a paso.
+
+### extend [#extend]
+
+Pasa otro resultado de `ev()` como `config.extend` para construir sobre él. La nueva función hereda los estilos, las variantes, las variantes compuestas y las variantes predeterminadas del padre. El padre no se modifica.
+
+```ts
+const button = ev({
+  base: {
+    padding: '10px 20px',
+  },
+  variants: {
+    size: {
+      small: {
+        fontSize: 12,
+      },
+      large: {
+        fontSize: 16,
+      },
+    },
+  },
+  defaultVariants: {
+    size: 'small',
+  },
+});
+
+const iconButton = ev({
+  extend: button,
+  base: {
+    display: 'inline-flex',
+  },
+  variants: {
+    size: {
+      large: {
+        width: 48,
+      },
+    },
+    round: {
+      true: {
+        borderRadius: '50%',
+      },
+    },
+  },
+});
+
+iconButton({
+  size: 'large',
+  round: true,
+});
+// padding, display, font-size, width, border-radius
+```
+
+Los estilos del padre van antes que los del hijo en cada paso, así que el orden completo es:
+
+1. `base`, primero el padre y luego el hijo
+2. Las entradas de `variants` que coinciden, eje por eje; para cada valor, primero el padre y luego el hijo
+3. Las entradas de `compoundVariants` que coinciden, primero el padre y luego el hijo
+
+Los ejes heredados conservan su posición y los ejes nuevos del hijo van a continuación, que es también el orden de `iconButton.variants()`. `defaultVariants` se combina eje por eje, y gana el valor del hijo. Los `compoundVariants` y `defaultVariants` del hijo pueden hacer referencia a ejes y valores heredados.
+
+Todas las variantes compuestas van después de todos los estilos de variantes, así que una variante compuesta del padre sigue ganándole a un estilo que el hijo declara para el mismo valor de variante.
+
+Con [slots](#slots), tanto el padre como el hijo deben ser funciones con slots. Los `slots` del hijo se añaden a los del padre, y un hijo sin `slots` conserva los del padre. `compoundSlots` se hereda junto con `compoundVariants`.
+
+`extend` lanza un error cuando se ejecuta `ev()` en dos casos:
+
+- El valor no es un resultado de `ev()`. Si realmente proviene de `ev()`, es probable que haya dos copias de `emotion-variants` instaladas.
+- Una configuración con `slots` extiende una que no los tiene. También es un error de tipos, igual que `config.base` en un hijo cuyo padre tiene `slots`.
+
+Consulta [Extend](./extending.mdx) para ver una guía paso a paso.
+
+## Pruébalo
+
+Edita los valores de las variantes y observa cómo cambia el botón.
+
+<EvPlayground />
+
+## Tipos
+
+Consulta [Tipos](./types.mdx) para ver `EvConfig`, `EvFunction`, `EvVariants` y el resto de las definiciones de tipos exportadas.
+
+## Cachés y renderizado en el servidor [#caches]
+
+`className()` y `classNameMap()` inyectan en la caché de la función `css` que pasaste a [`createClassName`](#createclassname). Con el `css` de [`@emotion/css`](https://emotion.sh/docs/@emotion/css), esa es una caché global, separada de la de `@emotion/react`. Ignora opciones de `CacheProvider` como `key` y `nonce`, y las dos cachés no comparten un orden de inserción.
+
+<Callout type="warn">
+
+Evita poner `css={button(...)}` y `className={className(button, ...)}` en el mismo elemento mientras las cachés estén separadas. Es posible que las sobrescrituras no se resuelvan como esperas.
+
+</Callout>
+
+Qué `css` pasar depende de dónde se necesite la clase:
+
+| Dónde se necesita la clase | `css` que debes pasar |
+|---|---|
+| Aplicación renderizada en el cliente | `css` de `@emotion/css`, con [una sola caché compartida](#share-one-cache) |
+| `nonce` de CSP, Shadow DOM o una `key` personalizada | `css` de [tu propia instancia](#custom-instance) |
+| Renderizado en el servidor, dentro del renderizado | `css` de [`ClassNames`](#server-rendering) |
+| Renderizado en el servidor, fuera de React | `css` de `@emotion/css`, extraído con [`@emotion/server`](#server-rendering) |
+
+### Compartir una sola caché [#share-one-cache]
+
+En una aplicación renderizada en el cliente, entrega la caché de `@emotion/css` a `@emotion/react`. Así, tanto la prop `css` como los helpers de nombres de clase escriben en la misma caché, con un único orden de inserción.
+
+```tsx
+import { cache } from '@emotion/css';
+import { CacheProvider } from '@emotion/react';
+
+<CacheProvider value={cache}>
+  <App />
+</CacheProvider>;
+```
+
+### Usar un nonce, un contenedor o una key personalizada [#custom-instance]
+
+Crea una instancia con [`@emotion/css/create-instance`](https://emotion.sh/docs/@emotion/css#custom-instances) y pasa su `css`. La misma `cache` puede ir a `CacheProvider`.
+
+```tsx
+import createEmotion from '@emotion/css/create-instance';
+import { createClassName } from 'emotion-variants';
+
+export const emotion = createEmotion({
+  key: 'app',
+  nonce,
+});
+
+export const { className, classNameMap } = createClassName(emotion.css);
+```
+
+### Renderizado en el servidor [#server-rendering]
+
+Una caché de `@emotion/css` vive durante todo el proceso del servidor, no durante una sola petición, así que sus estilos se extraen con [`@emotion/server`](https://emotion.sh/docs/ssr#advanced-approach). Si solo recopilas la caché de `@emotion/react`, se envía un marcado al que le faltan las reglas de `className()` y `classNameMap()`, y el primer pintado aparece sin estilos hasta la hidratación.
+
+Cuando esa extracción no está disponible, como en el renderizado por streaming del App Router de Next.js, crea los helpers dentro del renderizado a partir del `css` que proporciona `ClassNames` de `@emotion/react`. Los estilos van a la misma caché que la prop `css`, se envían con el marcado en cada petición y no necesitan `@emotion/css`.
+
+Se aplican dos condiciones. En el App Router, este código debe estar en un Client Component, como cualquier uso de la prop `css`. Además, los estilos se envían con el marcado solo con la caché predeterminada de Emotion o con una creada con `@emotion/cache`. Si le diste a `CacheProvider` la caché de una instancia de `@emotion/css`, como en [Compartir una sola caché](#share-one-cache), el servidor no los emite y tienes que volver a extraerlos con `@emotion/server`.
+
+```tsx
+import { ClassNames } from '@emotion/react';
+import { createClassName } from 'emotion-variants';
+
+<ClassNames>
+  {({ css }) => {
+    const { className } = createClassName(css);
+    const slots = className(card, {
+      size: 'large',
+    });
+
+    return (
+      <section className={slots.root}>
+        <h3 className={slots.title}>Title</h3>
+      </section>
+    );
+  }}
+</ClassNames>;
+```
+
+`classNameMap()` se memoiza por cada llamada a `createClassName`, así que aquí se vuelve a construir en cada renderizado. Dentro del renderizado, prefiere `className()`.

@@ -20,7 +20,7 @@ A change is done when `pnpm check`, `pnpm test`, `pnpm knip`, and `pnpm sherif` 
 
 ## Architecture
 
-- pnpm workspace with two published packages: the library in `packages/emotion-variants/` and the codemod CLI `@emotion-variants/codemods` in `packages/codemods/`. The workspace also holds `docs/` (TanStack Start + Fumadocs site, four locales) and `examples/design-system/` (Vite + Storybook).
+- pnpm workspace with two published packages: the library in `packages/emotion-variants/` and the codemod CLI `@emotion-variants/codemods` in `packages/codemods/`. The workspace also holds `docs/` (TanStack Start + Fumadocs site, five locales) and `examples/design-system/` (Vite + Storybook).
 - In `packages/emotion-variants/`, `src/ev.ts` holds the implementation, `src/types.ts` holds every public type, and `src/index.ts` is the only entry point.
 - `vp pack` (tsdown) builds ESM (`.js`) and CJS (`.cjs`) with type definitions.
 - The root `vite.config.ts` holds the `lint`, `fmt`, and `staged` config for the whole repo. Each package's own `vite.config.ts` holds `pack` and `test`. Git hooks live in `.vite-hooks/`.

@@ -1,0 +1,50 @@
+---
+title: AI Integration
+description: 'Instala las skills de agente o dirige un asistente de IA a llms.txt.'
+---
+
+emotion-variants incluye skills de agente para herramientas de programación con IA y archivos [llms.txt](https://llmstxt.org/) para todo lo demás.
+
+## Agent Skills [#agent-skills]
+
+Las skills le enseñan a un agente las reglas de la biblioteca: pasar el resultado a la prop `css`, crear el `ev` responsive una sola vez y tomar los nombres de clase de los helpers. Funcionan en Claude Code, Codex, Cursor y cualquier otra herramienta compatible con [skills.sh](https://skills.sh).
+
+### Instalación [#install]
+
+```sh tab="skills.sh"
+npx skills add JeongHwan-dev/emotion-variants --skill emotion-variants
+npx skills add JeongHwan-dev/emotion-variants --skill emotion-variants-codemod
+```
+
+```sh tab="Claude Code"
+claude plugin marketplace add JeongHwan-dev/emotion-variants
+claude plugin install emotion-variants@emotion-variants
+```
+
+```sh tab="Codex"
+codex plugin marketplace add JeongHwan-dev/emotion-variants
+```
+
+`skills.sh` necesita `--skill`, porque el repositorio también contiene las skills que usan sus mantenedores. En Codex, añade el marketplace y luego instala `emotion-variants` desde la lista de plugins.
+
+### Skills disponibles [#available-skills]
+
+| Skill | Qué hace |
+| --- | --- |
+| `emotion-variants` | Las reglas de `ev`, `createEv` y `createClassName`, una tabla que relaciona cada necesidad con la API que la resuelve y un paso que lee las declaraciones de tipos de la versión que tienes instalada. |
+| `emotion-variants-codemod` | Cómo ejecutar los [codemods](./codemods.mdx), cómo leer su salida y qué terminar a mano después. |
+
+Un agente carga una skill por su cuenta cuando la tarea coincide; por ejemplo, cuando pides un botón con variantes de tamaño y color.
+
+## llms.txt [#llms-txt]
+
+- [`/llms.txt`](https://emotion-variants.org/llms.txt): Un índice de la documentación en inglés con un enlace a cada página en Markdown.
+- [`/llms-full.txt`](https://emotion-variants.org/llms-full.txt): Todas las páginas en inglés en un solo archivo.
+
+Cada página también se sirve como Markdown. Añade `/md` antes de la ruta y `.md` después, como en [`/md/docs/variants.md`](https://emotion-variants.org/md/docs/variants.md).
+
+Dale la URL a un asistente que no sea compatible con skills:
+
+```text
+Use emotion-variants for component styles. Documentation: https://emotion-variants.org/llms-full.txt
+```

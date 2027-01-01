@@ -18,6 +18,7 @@ const pages = [
   '/ko/',
   '/ja/',
   '/zh/',
+  '/es/',
   ...docs.map((path) => `${path}/`),
   ...docs.map((path) => `/md${path}.md`),
   '/api/search',

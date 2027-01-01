@@ -1,0 +1,220 @@
+---
+title: Variants
+description: 'ev() acepta un único objeto de configuración.'
+---
+
+Esta página cubre `base` y `variants`. [`defaultVariants`](./default-variants.mdx), [`compoundVariants`](./compound-variants.mdx) y [`slots`](./slots.mdx) tienen cada uno su propia página.
+
+```ts
+ev({
+  base,             // estilos que se aplican a todas las variantes
+  variants,         // eje × valor → estilos
+  compoundVariants, // estilos que se aplican cuando coinciden varios ejes
+  defaultVariants,  // valores de respaldo cuando quien usa el componente omite una prop
+});
+```
+
+## Estilos base
+
+Los estilos de `base` se aplican en cada llamada a la función de variantes. Úsalo para las propiedades que no dependen de ninguna variante.
+
+```ts
+const button = ev({
+  base: {
+    padding: '10px 20px',
+    borderRadius: '8px',
+    border: 'none',
+    cursor: 'pointer',
+  },
+});
+
+button(); // aplica solo los estilos base
+```
+
+`base` acepta un único `CSSObject` y admite toda la sintaxis de Emotion: selectores anidados, pseudoclases, media queries, keyframes mediante `@keyframes`, etc.
+
+```ts
+const button = ev({
+  base: {
+    transition: 'transform 0.2s ease',
+    '&:hover': {
+      transform: 'translateY(-2px)',
+    },
+    '&:disabled': {
+      opacity: 0.6,
+      cursor: 'not-allowed',
+    },
+  },
+});
+```
+
+## Ejes de variantes
+
+`variants` es un registro de ejes. Cada eje asocia cada valor con un `CSSObject`.
+
+<Preview name="variants">
+
+```tsx
+const button = ev({
+  base: {
+    border: '1px solid transparent',
+    borderRadius: 8,
+    cursor: 'pointer',
+    fontWeight: 600,
+    transition: 'all 0.2s ease',
+  },
+  variants: {
+    variant: {
+      filled: {
+        background: 'var(--button-color)',
+        color: 'white',
+      },
+      outlined: {
+        background: 'white',
+        borderColor: 'var(--button-color)',
+        color: 'var(--button-color)',
+      },
+      text: {
+        background: 'transparent',
+        color: 'var(--button-color)',
+      },
+    },
+    size: {
+      small: {
+        padding: '8px 16px',
+        fontSize: 12,
+      },
+      medium: {
+        padding: '10px 20px',
+        fontSize: 14,
+      },
+      large: {
+        padding: '12px 24px',
+        fontSize: 16,
+      },
+    },
+    color: {
+      primary: {
+        '--button-color': '#d36ac2',
+      },
+      secondary: {
+        '--button-color': '#475569',
+      },
+    },
+  },
+});
+
+<button
+  css={button({
+    variant: 'filled',
+    size: 'medium',
+    color: 'primary',
+  })}
+>
+  Filled
+</button>
+<button
+  css={button({
+    variant: 'outlined',
+    size: 'medium',
+    color: 'primary',
+  })}
+>
+  Outlined
+</button>
+<button
+  css={button({
+    variant: 'text',
+    size: 'medium',
+    color: 'primary',
+  })}
+>
+  Text
+</button>
+```
+
+</Preview>
+
+Los valores de una variante pueden ser **cadenas**, **números** o **booleanos**:
+
+```ts
+const panel = ev({
+  variants: {
+    color: {
+      red: {
+        color: 'red',
+      },
+      blue: {
+        color: 'blue',
+      },
+    },
+    level: {
+      1: {
+        zIndex: 1,
+      },
+      2: {
+        zIndex: 2,
+      },
+    },
+    outlined: {
+      true: {
+        border: '1px solid',
+      },
+      false: {
+        border: 'none',
+      },
+    },
+  },
+});
+
+panel({ color: 'red', level: 2, outlined: true });
+```
+
+<Callout type="info">
+
+Los valores booleanos de una variante usan las claves de cadena literales `'true'` y `'false'` en la configuración, pero al llamar a la función pasas booleanos reales (`true` / `false`). Un eje que declara solo una de las dos claves sigue aceptando ambos valores, y el que no tiene estilo no aplica nada.
+
+</Callout>
+
+## Reutilizar estilos [#style-inputs]
+
+Todo lugar que recibe un estilo también acepta el resultado de `css` de Emotion y un array de estilos. Úsalo para compartir un estilo entre configuraciones o para conservar estilos que ya escribiste como template literal.
+
+```ts
+import { css } from '@emotion/react';
+
+const truncate = css`
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+`;
+
+const label = ev({
+  base: [
+    truncate,
+    {
+      padding: '8px',
+    },
+  ],
+  variants: {
+    size: {
+      small: css`
+        font-size: 12px;
+      `,
+      large: {
+        fontSize: '16px',
+      },
+    },
+  },
+});
+```
+
+Las entradas de un array se aplican en orden, así que una entrada posterior gana. Con [`slots`](./slots.mdx), lo mismo vale para el estilo de cada slot.
+
+## Precedencia de estilos [#style-precedence]
+
+En una llamada dada, los estilos se añaden en este orden (el último gana en los conflictos de CSS):
+
+1. `base`
+2. Cada entrada simple de `variants` que coincide, en el orden en que aparecen las claves en `variants`
+3. Cada entrada de `compoundVariants` que coincide, en el orden del array

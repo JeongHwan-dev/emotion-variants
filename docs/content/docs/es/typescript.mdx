@@ -1,0 +1,135 @@
+---
+title: TypeScript
+description: 'emotion-variants ya infiere los tipos de las variantes a partir de tu configuración.'
+---
+
+Esta página muestra cómo **derivar las props de un componente de React** a partir de un resultado de `ev()`, para que los tipos de las props de tu componente y sus estilos se mantengan sincronizados.
+
+## El tipo VariantProps
+
+`emotion-variants` exporta `VariantProps`. Pásale el tipo de cualquier resultado de `ev()` y te devuelve las variantes:
+
+```ts
+import { ev, type VariantProps } from 'emotion-variants';
+
+const button = ev({
+  variants: {
+    size: {
+      small: {},
+      medium: {},
+      large: {},
+    },
+    color: {
+      primary: {},
+      danger: {},
+    },
+  },
+});
+
+type ButtonVariants = VariantProps<typeof button>;
+// { size?: 'small' | 'medium' | 'large'; color?: 'primary' | 'danger' }
+```
+
+Añade un nuevo valor a `variants.size` y `ButtonVariants['size']` se actualiza automáticamente.
+
+## Combinar con las props de un elemento HTML
+
+Para un componente polimórfico similar a un botón, haz una intersección con `ComponentPropsWithoutRef`:
+
+```tsx
+import type { ComponentPropsWithoutRef } from 'react';
+
+export type ButtonProps = ComponentPropsWithoutRef<'button'> & ButtonVariants;
+
+export function Button({ size, color, ...rest }: ButtonProps) {
+  return <button css={button({ size, color })} {...rest} />;
+}
+```
+
+## Separar las props de variantes
+
+Nombrar cada variante en el patrón de desestructuración implica editar el componente cada vez que se añade un eje. [`splitVariantProps`](./ev.mdx#splitvariantprops) las separa por ti:
+
+```tsx
+export function Button(props: ButtonProps) {
+  const [variantProps, rest] = button.splitVariantProps(props);
+
+  return <button css={button(variantProps)} {...rest} />;
+}
+```
+
+## Con valores predeterminados razonables
+
+Declara los valores predeterminados una sola vez, en `defaultVariants`, y pasa las props sin modificarlas. Una prop omitida llega como `undefined` y aun así se resuelve al valor predeterminado, de modo que un segundo conjunto de valores predeterminados en el límite de las props solo sería un lugar donde ambos podrían desincronizarse:
+
+```tsx
+const button = ev({
+  variants: {
+    /* ... */
+  },
+  defaultVariants: {
+    size: 'medium',
+    color: 'primary',
+  },
+});
+
+export function Button({ size, color, ...rest }: ButtonProps) {
+  return <button css={button({ size, color })} {...rest} />;
+}
+```
+
+Consulta [Default Variants](./default-variants.mdx) para ver las reglas de resolución.
+
+## Reenviar refs
+
+```tsx
+import { forwardRef, type ComponentPropsWithoutRef } from 'react';
+
+export type ButtonProps = ComponentPropsWithoutRef<'button'> & ButtonVariants;
+
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
+  ({ size, color, ...rest }, ref) => (
+    <button ref={ref} css={button({ size, color })} {...rest} />
+  ),
+);
+```
+
+## Extraer solo un subconjunto
+
+Si quieres exponer solo algunos ejes como props (por ejemplo, ocultar `density` de la API pública), selecciónalos con `Pick`:
+
+```ts
+type PublicButtonProps =
+  ComponentPropsWithoutRef<'button'> &
+  Pick<ButtonVariants, 'size' | 'color'>;
+```
+
+## Hacer obligatoria una variante
+
+`VariantProps` hace que todas las variantes sean opcionales. Cuando un componente no debería renderizarse sin alguna, `RequiredVariantProps` vuelve obligatorias las claves que indiques:
+
+```ts
+import type { RequiredVariantProps } from 'emotion-variants';
+
+type ButtonVariants = RequiredVariantProps<typeof button, 'color'>;
+// { size?: 'small' | 'medium' | 'large' } & { color: 'primary' | 'danger' }
+```
+
+Omite el segundo argumento para que todas las variantes sean obligatorias. Esto solo cambia los tipos de las props: `button()` sigue aceptando un objeto parcial.
+
+## Reexportar desde tu sistema de diseño
+
+Si mantienes un paquete de sistema de diseño que usa `emotion-variants` internamente, exporta los tipos de las props para que quienes lo usan no tengan que importar archivos de estilos internos:
+
+```ts
+// design-system/src/button/index.ts
+export { Button } from './button';
+export type { ButtonProps } from './button';
+```
+
+Quienes usan tu paquete importan `ButtonProps` desde él y nunca tocan la configuración de `ev()` subyacente.
+
+## Consulta también
+
+- [Tipos](./types.mdx)
+- [Default Variants](./default-variants.mdx)

@@ -28,7 +28,7 @@ The repository is a pnpm workspace with two published packages: the library in `
 | `packages/emotion-variants/tests/`       | `ev.test.ts` for runtime behavior, `types.test.ts` for types |
 | `packages/codemods/src/cli.ts`           | The `@emotion-variants/codemods` command                     |
 | `packages/codemods/src/transforms/`      | One jscodeshift transform per file                           |
-| `docs/`                                  | The docs site (TanStack Start + Fumadocs, four locales)      |
+| `docs/`                                  | The docs site (TanStack Start + Fumadocs, five locales)      |
 | `examples/design-system/`                | An example design system (Vite + Storybook)                  |
 
 The library has no runtime dependencies. The only peer dependency is `@emotion/react`.
@@ -62,9 +62,9 @@ pnpm docs:dev     # start the docs dev server
 pnpm docs:build   # prerender to docs/dist/client, then a link check
 ```
 
-Pages live in `docs/content/docs/<lang>/`: `en` (English), `ko` (Korean), `ja` (Japanese), and `zh` (Simplified Chinese).
+Pages live in `docs/content/docs/<lang>/`: `en` (English), `ko` (Korean), `ja` (Japanese), `zh` (Simplified Chinese), and `es` (Spanish).
 
-- `en` is the source. Edit the same page in all four locales in one change.
+- `en` is the source. Edit the same page in all five locales in one change.
 - Adding, renaming, or removing a page also updates `meta.json` in each locale.
 - Code samples must match the current public API, and stay the same in every locale. Only prose and code comments are translated.
 - Run `pnpm docs:build` after adding or renaming a page or heading to catch broken links.

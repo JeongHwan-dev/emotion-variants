@@ -1,0 +1,329 @@
+---
+title: Compound Variants
+description: 'Las variantes compuestas aplican estilos solo cuando coinciden todos los valores de variante que indicas.'
+---
+
+Son la respuesta a "quiero este estilo solo cuando `variant: 'outlined'` *y* `color: 'danger'`". También puedes indicar un solo eje: en ese caso se comporta como un estilo de variante que se aplica después de todos los demás.
+
+## Uso
+
+Una variante compuesta aplica estilos solo cuando **varios ejes** coinciden con valores concretos. Es útil para patrones del tipo "X se ve distinto cuando además es Y".
+
+<Preview name="compound-variants">
+
+```tsx
+const button = ev({
+  base: {
+    border: '1px solid transparent',
+    borderRadius: 8,
+    cursor: 'pointer',
+    fontWeight: 600,
+    transition: 'all 0.2s ease',
+  },
+  variants: {
+    variant: {
+      filled: {
+        background: '#d36ac2',
+        color: 'white',
+      },
+      outlined: {
+        background: 'white',
+        borderColor: '#d36ac2',
+        color: '#d36ac2',
+      },
+    },
+    size: {
+      small: {
+        padding: '8px 16px',
+        fontSize: 12,
+      },
+      large: {
+        padding: '12px 24px',
+        fontSize: 16,
+      },
+    },
+  },
+  compoundVariants: [
+    {
+      variants: {
+        variant: 'filled',
+        size: 'large',
+      },
+      style: {
+        boxShadow: '0 4px 12px rgba(211, 106, 194, 0.4)',
+      },
+    },
+    {
+      variants: {
+        variant: 'outlined',
+        size: 'large',
+      },
+      style: {
+        boxShadow: '0 2px 6px rgba(211, 106, 194, 0.2)',
+      },
+    },
+  ],
+});
+
+<button
+  css={button({
+    variant: 'filled',
+    size: 'small',
+  })}
+>
+  Filled small
+</button>
+<button
+  css={button({
+    variant: 'filled',
+    size: 'large',
+  })}
+>
+  Filled large
+</button>
+<button
+  css={button({
+    variant: 'outlined',
+    size: 'large',
+  })}
+>
+  Outlined large
+</button>
+```
+
+</Preview>
+
+Los dos botones grandes coinciden con una variante compuesta y reciben una sombra, más intensa en el botón filled. El botón pequeño no coincide con ninguna.
+
+Las variantes compuestas se evalúan en el orden del array y se apilan **después** de las variantes simples que coinciden, así que pueden sobrescribirlas con seguridad.
+
+## Cuándo usarlas
+
+Usa una variante compuesta cuando:
+
+- Un estilo depende de dos o más ejes a la vez.
+- Expresar el estilo como una variante de un solo eje te obligaría a inventar un eje nuevo o a duplicar valores.
+- Empieza a colarse CSS condicional dentro del componente (`size === 'lg' && color === 'primary' && ...`).
+
+Si un estilo depende de un solo eje, ponlo directamente en `variants`: las variantes compuestas son para el producto cartesiano.
+
+## Patrón: filled / outlined / text × color
+
+Un patrón común en los sistemas de diseño: el mismo conjunto de colores con tres estilos distintos.
+
+```ts
+import { ev } from 'emotion-variants';
+
+const button = ev({
+  base: {
+    padding: '8px 16px',
+    borderRadius: 8,
+    cursor: 'pointer',
+    border: 'none',
+  },
+
+  variants: {
+    variant: {
+      filled: {},
+      outlined: {
+        background: 'white',
+        border: '2px solid currentColor',
+      },
+      text: {
+        background: 'transparent',
+      },
+    },
+    color: {
+      primary: {},
+      danger: {},
+    },
+  },
+
+  compoundVariants: [
+    // Filled
+    {
+      variants: {
+        variant: 'filled',
+        color: 'primary',
+      },
+      style: {
+        background: '#d36ac2',
+        color: 'white',
+      },
+    },
+    {
+      variants: {
+        variant: 'filled',
+        color: 'danger',
+      },
+      style: {
+        background: '#dc2626',
+        color: 'white',
+      },
+    },
+
+    // Outlined
+    {
+      variants: {
+        variant: 'outlined',
+        color: 'primary',
+      },
+      style: {
+        color: '#d36ac2',
+      },
+    },
+    {
+      variants: {
+        variant: 'outlined',
+        color: 'danger',
+      },
+      style: {
+        color: '#dc2626',
+      },
+    },
+
+    // Text
+    {
+      variants: {
+        variant: 'text',
+        color: 'primary',
+      },
+      style: {
+        color: '#d36ac2',
+      },
+    },
+    {
+      variants: {
+        variant: 'text',
+        color: 'danger',
+      },
+      style: {
+        color: '#dc2626',
+      },
+    },
+  ],
+
+  defaultVariants: {
+    variant: 'filled',
+    color: 'primary',
+  },
+});
+```
+
+La variante `color` tiene objetos vacíos en `variants` porque el estilo solo tiene sentido **en combinación** con `variant`. Las variantes compuestas contienen los valores reales.
+
+## Patrón: sobrescritura de size × density
+
+A veces una variante compuesta ajusta una propiedad base solo en una intersección concreta.
+
+```ts
+const card = ev({
+  base: {
+    padding: 16,
+    borderRadius: 12,
+  },
+  variants: {
+    size: {
+      sm: {
+        padding: 12,
+      },
+      md: {
+        padding: 16,
+      },
+      lg: {
+        padding: 24,
+      },
+    },
+    density: {
+      comfortable: {},
+      compact: {},
+    },
+  },
+  compoundVariants: [
+    {
+      variants: {
+        size: 'lg',
+        density: 'compact',
+      },
+      style: {
+        padding: 16,
+      },
+    },
+  ],
+});
+```
+
+Solo la esquina `lg + compact` sobrescribe el padding natural del tamaño.
+
+## Coincidir con varios valores [#matching-several-values]
+
+Una condición puede ser un array. Coincide cuando la variante tiene **cualquiera** de los valores indicados, así que una sola entrada cubre lo que de otro modo sería una copia por valor.
+
+```ts
+const button = ev({
+  variants: {
+    variant: {
+      filled: {},
+      outlined: {},
+      text: {},
+    },
+    color: {
+      primary: {},
+      danger: {},
+    },
+  },
+  compoundVariants: [
+    {
+      variants: {
+        variant: ['outlined', 'text'],
+        color: 'danger',
+      },
+      style: {
+        color: 'crimson',
+      },
+    },
+  ],
+});
+
+button({ variant: 'outlined', color: 'danger' }); // incluye el estilo compuesto
+button({ variant: 'text', color: 'danger' }); // también lo incluye
+button({ variant: 'filled', color: 'danger' }); // NO lo incluye
+```
+
+Los ejes se siguen combinando con AND. Todos los ejes indicados tienen que coincidir; un array solo amplía lo que cuenta como coincidencia para su propio eje. Un array vacío nunca coincide.
+
+## El orden importa
+
+En cada llamada, las variantes compuestas se añaden **después** de las variantes simples, en el orden en que aparecen en el array. Si dos variantes compuestas coinciden y definen la misma propiedad, gana la última.
+
+```ts
+compoundVariants: [
+  {
+    variants: {
+      size: 'lg',
+    },
+    style: {
+      fontWeight: 600,
+    },
+  },
+  {
+    variants: {
+      size: 'lg',
+      color: 'primary',
+    },
+    style: {
+      fontWeight: 700, // sobrescribe la entrada anterior
+    },
+  },
+],
+```
+
+<Callout type="idea">
+
+Puedes incluir variantes compuestas que coincidan con **un solo** eje. Se comportan como variantes normales, pero son útiles cuando quieres mantener todas las reglas "condicionales" en un mismo lugar.
+
+</Callout>
+
+## Consulta también
+
+- [Default Variants](./default-variants.mdx)

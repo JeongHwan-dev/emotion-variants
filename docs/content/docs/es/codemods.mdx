@@ -1,0 +1,91 @@
+---
+title: Codemods
+description: 'Reescribe tu código para una nueva versión de emotion-variants con un solo comando.'
+---
+
+`@emotion-variants/codemods` es una herramienta de línea de comandos que reescribe tus archivos fuente ante un cambio incompatible. Está construida sobre [jscodeshift](https://github.com/facebook/jscodeshift) y necesita Node.js 22 o posterior.
+
+```bash
+npx @emotion-variants/codemods <transform> <path...> [options]
+```
+
+Haz commit de tu trabajo o guárdalo en el stash antes de ejecutar un codemod, para que el resultado sea fácil de revisar y de deshacer.
+
+## v3-class-name
+
+Mueve las llamadas de nombres de clase de v2 a los [helpers de v3](./migration.mdx#migrating-to-v3).
+
+### Crea el módulo de helpers
+
+El codemod añade las importaciones de `className` y `classNameMap`, pero no crea el módulo del que provienen. Añádelo primero.
+
+```ts
+// src/class-name.ts
+import { css } from '@emotion/css';
+import { createClassName } from 'emotion-variants';
+
+export const { className, classNameMap } = createClassName(css);
+```
+
+### Ejecuta el codemod
+
+Pasa los archivos o directorios que quieres reescribir y el módulo de helpers como `--helpers`.
+
+```bash
+npx @emotion-variants/codemods v3-class-name src --helpers ./src/class-name.ts
+```
+
+```diff
++ import { className, classNameMap } from './class-name';
+
+- button.className({ size: 'large' });
++ className(button, { size: 'large' });
+
+- button.classNames.variants.size.small;
++ classNameMap(button).variants.size.small;
+
+- import type { EvClassNames } from 'emotion-variants';
++ import type { EvClassNameMap } from 'emotion-variants';
+```
+
+### Opciones
+
+| Opción               | Descripción                                                                                                                                                                                                                  |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--helpers <module>` | El módulo que exporta `className` y `classNameMap`. Una ruta que empieza por `./`, `../` o `/` se importa de forma relativa a cada archivo. Cualquier otra cosa, como `@/class-name`, se importa tal como está escrita. |
+| `--dry`              | Informa de lo que cambiaría sin escribir ningún archivo.                                                                                                                                                                     |
+| `--print`            | Imprime los archivos transformados.                                                                                                                                                                                          |
+
+### Qué reescribe
+
+El codemod no tiene información de tipos, así que decide según cómo llega un valor al archivo. Reescribe `.className()` y `.classNames` en estos receptores:
+
+- Una variable asignada a partir de una llamada a `ev()` en el mismo archivo.
+- Un nombre importado, como `button` desde `./button.styles`.
+- Una propiedad de un nombre importado, como `styles.button`.
+
+Cuando el archivo ya usa el nombre `className` o `classNameMap` para una variable o una prop, el helper se importa con otro nombre.
+
+```tsx
+import { className as evClassName } from './class-name';
+
+const Button = ({ className }: Props) => (
+  <button className={[evClassName(button), className].join(' ')} />
+);
+```
+
+### Qué deja en tus manos
+
+Una llamada sobre cualquier otro valor se queda como está; por ejemplo, un resultado de `ev()` que una función recibe como parámetro. La salida enumera cada una con su número de línea.
+
+```text
+REP src/use-recipe.ts line 4: left .className() unchanged because its receiver is not a known ev() result
+```
+
+El codemod no detecta la desestructuración (`const { classNames } = button`), el acceso computado (`button['classNames']`), `typeof button.classNames` ni una reexportación de `EvClassNames`. TypeScript informa de cada uno de estos casos después de la actualización.
+
+También deja en tus manos estos pasos:
+
+- Desinstala `@emotion/css` si nada más que el módulo de helpers lo necesitaba.
+- Revisa los lugares que dependen del orden de `base`. `classNameMap()` ahora inyecta `base` antes que las variantes, como explica la [guía de migración](./migration.mdx#migrating-to-v3).
+- Ejecuta tu formateador y tu verificador de tipos. El código insertado no está formateado según tu estilo.

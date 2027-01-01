@@ -1,0 +1,151 @@
+---
+title: Overrides
+description: 'A veces una instancia necesita un estilo que no corresponde a ningún eje: un botón que ocupa todo el ancho en un formulario, una tarjeta con un margen puntual.'
+---
+
+`ev()` no tiene una vía de escape `class` ni `css` en su configuración, así que las sobrescrituras se hacen en el lugar de la llamada.
+
+## Uso
+
+### Añade estilos a la prop css
+
+La función de variantes devuelve `SerializedStyles[]`, y la prop `css` de Emotion acepta arrays. Pon tus estilos adicionales **después** del resultado de la variante y ganarán.
+
+<Preview name="overrides">
+
+```tsx
+<button
+  css={[
+    button({
+      size: 'large',
+    }),
+    {
+      width: '100%',
+    },
+  ]}
+>
+  Submit
+</button>
+```
+
+</Preview>
+
+Emotion aplana los arrays anidados, así que el spread es opcional. Ambas formas se comportan igual:
+
+```tsx
+<button css={[...button({ size: 'large' }), { width: '100%' }]}>Submit</button>;
+```
+
+El orden es el mecanismo: Emotion concatena en el orden del array y, entre declaraciones de **igual especificidad**, gana la última. Si pones la sobrescritura primero, pierde:
+
+```tsx
+// ✗ los estilos de base/variante sobrescriben `width`
+<button css={[{ width: '100%' }, button({ size: 'large' })]}>Submit</button>;
+
+// ✓ la sobrescritura va al final
+<button css={[button({ size: 'large' }), { width: '100%' }]}>Submit</button>;
+```
+
+### Acepta sobrescrituras como prop
+
+Dale al componente una prop para estilos adicionales y añádela en la misma posición. Así, quien lo llama sobrescribe sin saber cómo se construyen los estilos.
+
+```tsx
+import type { Interpolation, Theme } from '@emotion/react';
+import type { ComponentPropsWithoutRef } from 'react';
+import type { VariantProps } from 'emotion-variants';
+
+type ButtonProps = ComponentPropsWithoutRef<'button'> &
+  VariantProps<typeof button> & {
+    styleOverride?: Interpolation<Theme>;
+  };
+
+function Button({ size, color, styleOverride, ...rest }: ButtonProps) {
+  return <button css={[button({ size, color }), styleOverride]} {...rest} />;
+}
+```
+
+```tsx
+<Button size="large" styleOverride={{ width: '100%' }}>
+  Submit
+</Button>
+```
+
+<Callout type="warn">
+
+No llames `css` a esa prop. El runtime de JSX de Emotion consume `css` en el lugar de la llamada y le entrega al componente un `className` en su lugar, así que una prop `css` nunca llega a `Button` y la sobrescritura se descarta sin avisar. Cualquier otro nombre se pasa sin cambios.
+
+</Callout>
+
+### Sobrescribir donde se usa className
+
+[`className()`](./ev.mdx#classname) devuelve una sola clase, así que añadir otra clase **no** gana de forma fiable: ambas clases tienen la misma especificidad y gana la que Emotion haya insertado después.
+
+```tsx
+// ✗ el orden no está garantizado
+<button className={`${className(button, { size: 'large' })} ${myClass}`}>Submit</button>;
+```
+
+Compón los estilos en lugar de las clases y luego convierte el resultado en una sola clase con el mismo `css` que pasaste a [`createClassName`](./ev.mdx#createclassname):
+
+```tsx
+import { css } from '@emotion/css';
+
+const full = css(button({ size: 'large' }), { width: '100%' });
+
+<button className={full}>Submit</button>;
+```
+
+<Callout type="warn">
+
+El orden solo decide los empates. Una declaración plana nunca gana a un selector más específico, así que `{ width: '100%' }` añadido después de una variante no gana mientras se aplique la regla `&:hover` de esa variante. Usa el mismo selector que estás sobrescribiendo:
+
+```tsx
+<button
+  css={[
+    button({ size: 'large' }),
+    {
+      width: '100%',
+      '&:hover': {
+        width: '100%',
+      },
+    },
+  ]}
+>
+  Submit
+</button>;
+```
+
+</Callout>
+
+## Cuándo añadir una variante en su lugar
+
+Recurre a una sobrescritura cuando el estilo pertenece a **un solo lugar de llamada**. Si escribes la misma sobrescritura dos veces, es un eje:
+
+```ts
+// Dos lugares de llamada necesitaban todo el ancho: conviértelo en una variante.
+const button = ev({
+  variants: {
+    size: {
+      small: {},
+      large: {},
+    },
+    fullWidth: {
+      true: {
+        width: '100%',
+      },
+      false: {},
+    },
+  },
+  defaultVariants: {
+    fullWidth: false,
+  },
+});
+```
+
+Así la vía de la sobrescritura queda para los casos realmente puntuales, y el caso repetido recibe un nombre, un tipo y un nombre de clase.
+
+## Consulta también
+
+- [Variants → Precedencia de estilos](./variants.mdx#style-precedence)
+- [Compound Variants](./compound-variants.mdx): estilos para una combinación, no para una sola instancia
