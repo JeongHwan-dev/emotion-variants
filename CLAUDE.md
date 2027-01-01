@@ -26,14 +26,17 @@ A change is done when `pnpm check`, `pnpm test`, `pnpm knip`, and `pnpm sherif` 
 - The root `vite.config.ts` holds the `lint`, `fmt`, and `staged` config for the whole repo. Each package's own `vite.config.ts` holds `pack` and `test`. Git hooks live in `.vite-hooks/`.
 - Root scripts delegate to the packages, so every command above runs from the repo root.
 - The library has no runtime dependencies. Its only peer dependency is `@emotion/react ^11`.
-- In `packages/codemods/`, `src/cli.ts` is the `bin` entry and each file in `src/transforms/` is one jscodeshift transform, built to CJS because jscodeshift loads transforms with `require`. Transform tests are inline input and output strings in `tests/`.
+- In `packages/codemods/`, `src/cli.ts` is the `bin` entry and each file in `src/transforms/` is one jscodeshift transform, built to CJS because jscodeshift loads transforms with `require`. Transform tests are inline input and output strings in `tests/`. `tests/cli.test.ts` runs the built `dist/cli.cjs`, so this package's `test` script packs first.
+- The repo develops on Node 26 (`.nvmrc`) and TypeScript 7, but the published packages support Node 22, TypeScript 5.0, and `@emotion/react@11.0.0`. Only CI checks these floors (`.github/workflows/ci.yml`), so write `packages/*/src` against Node 22 APIs and type syntax that TypeScript 5.0 parses.
+- `docs/` and `examples/design-system/` resolve `emotion-variants` to `packages/emotion-variants/src/index.ts` through tsconfig `paths`, so a public API change reaches them without a build.
 - `plugin/` is the agent plugin for Claude Code and Codex. It holds two hand-written skills in `plugin/skills/` and is not an npm package. `.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json` at the repo root list it.
 - Tests live in `packages/emotion-variants/tests/`, not next to the source: `ev.test.ts` for runtime behavior, `types.test.ts` for type inference.
 
 ## Conventions
 
 - Never import `@emotion/css` in `packages/emotion-variants/src`. Users pass their own `css` function through `createClassName(css)`.
-- Named exports only. Import types with `import type`.
+- Named exports only, except the transforms in `packages/codemods/src/transforms/`, which jscodeshift loads through a default export. Import types with `import type`.
+- The library declares `sideEffects: false`. Define each export directly instead of computing it with a top-level call, so a bundler can drop the ones an app does not import.
 - Change a public API in this order: `src/types.ts`, `src/ev.ts`, `src/index.ts`, `tests/` (all in `packages/emotion-variants/`), then `docs/`.
 - Prefix thrown error messages with `[emotion-variants]`.
 - A change to the flags, output, or exit codes of the `packages/codemods` CLI also updates `plugin/skills/emotion-variants-codemod/SKILL.md`. A public API change that adds or removes a rule or pattern also updates `plugin/skills/emotion-variants/SKILL.md`.
