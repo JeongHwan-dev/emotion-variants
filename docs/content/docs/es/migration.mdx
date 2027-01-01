@@ -1,0 +1,154 @@
+---
+title: Migración
+description: 'Qué debes cambiar al actualizar emotion-variants a v3 o v2.'
+---
+
+## Migrar a v3 [#migrating-to-v3]
+
+La v3.0.0 deja de importar `@emotion/css`. Los helpers de nombres de clase salen del resultado de `ev()` y reciben de ti la función `css` de Emotion. El código que solo usa la prop `css` no necesita ningún cambio más allá del paso de instalación.
+
+### @emotion/css ya no es una peer dependency
+
+Si nunca llamas a `className()` ni usas `classNames`, desinstálalo.
+
+```diff
+- pnpm add emotion-variants @emotion/react @emotion/css
++ pnpm add emotion-variants @emotion/react
+```
+
+### Los helpers de nombres de clase vienen de createClassName
+
+Crea los helpers una sola vez con la función `css` que debe inyectar los estilos y luego pasa el resultado de `ev()` como primer argumento.
+
+```ts
+// class-name.ts
+import { css } from '@emotion/css';
+import { createClassName } from 'emotion-variants';
+
+export const { className, classNameMap } = createClassName(css);
+```
+
+```diff
+- button.className({ size: 'large' });
++ className(button, { size: 'large' });
+
+- button.classNames.variants.size.small;
++ classNameMap(button).variants.size.small;
+
+- card.className({ size: 'large' }).title;
++ className(card, { size: 'large' }).title;
+```
+
+El [codemod `v3-class-name`](./codemods.mdx#v3-class-name) hace por ti estas ediciones y el cambio de nombre del tipo que aparece más abajo.
+
+Pasar el `css` de `@emotion/css` conserva el comportamiento de v2, con una excepción: `classNameMap()` ahora inyecta `base` antes que las variantes, mientras que v2 lo inyectaba después. Si concatenas la clase de `base` con una clase de variante que define la misma propiedad, ahora gana la variante donde antes ganaba `base`. Para usar `nonce`, `container` o una caché compartida, consulta [Cachés y renderizado en el servidor](./ev.mdx#caches).
+
+### Los tipos de función pierden sus miembros de nombres de clase
+
+`className` y `classNames` desaparecen de ambos tipos. Los helpers se tipan con el nuevo [`ClassNameHelpers`](./types.mdx#classnamehelpers).
+
+### classNames ahora es classNameMap
+
+La tabla de búsqueda cambia de nombre para que ya no se diferencie de `className()` por una sola letra. Su tipo cambia de nombre con ella.
+
+```diff
+- import type { EvClassNames } from 'emotion-variants';
++ import type { EvClassNameMap } from 'emotion-variants';
+```
+
+## Migrar a v2 [#migrating-to-v2]
+
+La v2.0.0 cambia tres comportamientos y añade una peer dependency obligatoria. La mayoría de las bases de código solo necesitan el paso de instalación.
+
+### Instala la nueva peer dependency
+
+En v2, `@emotion/css` es obligatorio. Es la base de `className()` y `classNames`, y se importa incondicionalmente, así que hace falta incluso si solo usas la prop `css`. [La v3 elimina este requisito](#migrating-to-v3).
+
+```diff
+- pnpm add emotion-variants @emotion/react
++ pnpm add emotion-variants @emotion/react @emotion/css
+```
+
+### undefined ahora recurre al valor predeterminado
+
+En v1, la configuración y las props se combinaban con el spread de objetos, así que un `undefined` explícito borraba el valor predeterminado. La v2 resuelve cada clave con `??`.
+
+```ts
+const button = ev({
+  variants: {
+    size: {
+      small: {},
+      large: {},
+    },
+  },
+  defaultVariants: {
+    size: 'small',
+  },
+});
+
+button({ size: undefined });
+// v1: ningún estilo de size
+// v2: 'small'
+```
+
+**Qué eliminar.** Cualquier solución alternativa que quitara `undefined` antes de la llamada o que duplicara el valor predeterminado en el límite de las props:
+
+```diff
+  function Button({ size }: Props) {
+-   const variants = size !== undefined ? { size } : {};
+-   return <button css={button(variants)}>Click</button>;
++   return <button css={button({ size })}>Click</button>;
+  }
+```
+
+```diff
+- function Button({ size = 'small' }: Props) {
++ function Button({ size }: Props) {
+    return <button css={button({ size })}>Click</button>;
+  }
+```
+
+`false` y `0` no se ven afectados: son valores de variante reales y nunca fueron reemplazados por el valor predeterminado.
+
+### La llamada siempre devuelve un array
+
+La v1 devolvía `Interpolation<unknown>`, que era un objeto `SerializedStyles` suelto cuando coincidía exactamente un estilo. La v2 siempre devuelve `SerializedStyles[]`.
+
+```diff
+- (variants?: EvVariants<T>): Interpolation<unknown>;
++ (variants?: EvVariants<T>): SerializedStyles[];
+```
+
+La prop `css` acepta ambos, así que `css={button(...)}` no necesita cambios. El código que inspeccionaba el resultado sí:
+
+```diff
+- const styles = button({ size: 'large' });
+- const list = Array.isArray(styles) ? styles : [styles];
++ const list = button({ size: 'large' });
+```
+
+### classNames devuelve nombres de clase reales
+
+En v1, cada entrada era la cadena `"[object Object]"`: `String()` aplicado a un `SerializedStyles`. La v2 inyecta cada estilo a través de `@emotion/css` y devuelve la clase generada.
+
+```ts
+button.classNames.variants.size.small;
+// v1: '[object Object]'
+// v2: 'css-def456'
+```
+
+No se inyecta nada hasta que lees `classNames` por primera vez, y el resultado se memoiza, así que el código que solo usa la prop `css` no paga ningún costo.
+
+Si esquivabas el comportamiento anterior construyendo los nombres de clase por tu cuenta, elimina ese código. Ten en cuenta que `classNames` sigue cubriendo solo `base` y los valores de variante individuales; para las variantes compuestas usa `className()`.
+
+### Nuevo: el método className
+
+La v2 añade un método que devuelve una sola clase para toda la combinación, incluidas las variantes compuestas. Es útil para las props `className` y para código que no es de React.
+
+```tsx
+<button className={button.className({ size: 'large', color: 'primary' })}>Click me</button>;
+```
+
+### Nuevo: el tipo EvClassNames
+
+`EvClassNames<T>` ahora se exporta. Consulta [Tipos](./types.mdx).

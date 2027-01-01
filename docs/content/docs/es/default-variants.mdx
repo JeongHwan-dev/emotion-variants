@@ -1,0 +1,227 @@
+---
+title: Default Variants
+description: 'defaultVariants permite que quien usa el componente omita props y aun así obtenga un componente con estilos.'
+---
+
+Esta página cubre cuándo usarlas, los errores comunes y patrones para elegir valores predeterminados sensatos.
+
+## Uso
+
+`defaultVariants` define los valores de respaldo que se usan cuando quien usa el componente omite una variante.
+
+<Preview name="default-variants">
+
+```tsx
+const button = ev({
+  base: {
+    border: '1px solid transparent',
+    borderRadius: 8,
+    cursor: 'pointer',
+    fontWeight: 600,
+    transition: 'all 0.2s ease',
+  },
+  variants: {
+    variant: {
+      filled: {
+        background: 'var(--button-color)',
+        color: 'white',
+      },
+      outlined: {
+        background: 'white',
+        borderColor: 'var(--button-color)',
+        color: 'var(--button-color)',
+      },
+      text: {
+        background: 'transparent',
+        color: 'var(--button-color)',
+      },
+    },
+    size: {
+      small: {
+        padding: '8px 16px',
+        fontSize: 12,
+      },
+      medium: {
+        padding: '10px 20px',
+        fontSize: 14,
+      },
+      large: {
+        padding: '12px 24px',
+        fontSize: 16,
+      },
+    },
+    color: {
+      primary: {
+        '--button-color': '#d36ac2',
+      },
+      secondary: {
+        '--button-color': '#475569',
+      },
+    },
+  },
+  defaultVariants: {
+    variant: 'filled',
+    size: 'medium',
+    color: 'primary',
+  },
+});
+
+<button css={button()}>Default</button>
+<button
+  css={button({
+    variant: 'outlined',
+  })}
+>
+  Outlined
+</button>
+<button
+  css={button({
+    size: 'small',
+  })}
+>
+  Small
+</button>
+```
+
+</Preview>
+
+## Define valores predeterminados que coincidan con el caso más común
+
+Si el 80 % de las llamadas a `<Button>` en tu código usan `size: 'medium'` y `color: 'primary'`, esos deberían ser los valores predeterminados.
+
+```ts
+const button = ev({
+  variants: {
+    size: {
+      small: {},
+      medium: {},
+      large: {},
+    },
+    color: {
+      primary: {},
+      secondary: {},
+      danger: {},
+    },
+  },
+  defaultVariants: {
+    size: 'medium',
+    color: 'primary',
+  },
+});
+
+button();                  // medium primary
+button({ size: 'large' }); // large primary
+```
+
+## Pasa las props opcionales directamente
+
+Cada clave se resuelve con `props[key] ?? defaultVariants[key]`, así que tanto `undefined` como `null` recurren al valor predeterminado. Puedes pasar una prop opcional a la función de variantes sin comprobarla antes.
+
+```tsx
+type Props = {
+  size?: 'small' | 'medium' | 'large';
+};
+
+function Button({ size }: Props) {
+  // `size` es undefined cuando se omite la prop; 'medium' se aplica igualmente.
+  return <button css={button({ size })}>Click</button>;
+}
+```
+
+```ts
+button({ size: undefined }); // idéntico a button(): medium primary
+```
+
+`null` recurre al valor predeterminado de la misma forma en runtime, pero `EvVariants` no lo incluye: con `strictNullChecks`, un valor que puede ser `null` debe normalizarse a `undefined` antes de pasarlo.
+
+Esto significa que no necesitas un valor predeterminado en la prop (`{ size = 'medium' }`) además de `defaultVariants`. Elige un único lugar para declarar el valor predeterminado; `defaultVariants` es el que también cubre las llamadas directas a `button()` desde fuera del componente.
+
+<Callout type="warn">
+
+`false` y `0` son valores de variante válidos, así que se usan tal cual en lugar de recurrir al valor predeterminado.
+
+```ts
+const badge = ev({
+  variants: {
+    outlined: {
+      true: {
+        border: '1px solid',
+      },
+      false: {
+        border: 'none',
+      },
+    },
+  },
+  defaultVariants: {
+    outlined: true,
+  },
+});
+
+badge({ outlined: false }); // border: none, no el estilo predeterminado de `true`
+```
+
+</Callout>
+
+## Valores predeterminados para variantes booleanas
+
+Usa los literales `true` / `false`, no las claves de cadena:
+
+```ts
+const chip = ev({
+  variants: {
+    outlined: {
+      true: {
+        border: '1px solid',
+      },
+      false: {
+        border: 'none',
+      },
+    },
+  },
+  defaultVariants: {
+    outlined: false,
+  },
+});
+
+chip(); // aplica el estilo de `false`
+```
+
+## Los valores predeterminados se llevan bien con las variantes compuestas
+
+Los valores predeterminados aportan los valores de variante iniciales con los que se evalúan las coincidencias de las variantes compuestas.
+
+```ts
+const button = ev({
+  variants: {
+    size: {
+      small: {},
+      large: {},
+    },
+    color: {
+      primary: {},
+      danger: {},
+    },
+  },
+  compoundVariants: [
+    {
+      variants: {
+        size: 'large',
+        color: 'primary',
+      },
+      style: {
+        fontWeight: 'bold',
+      },
+    },
+  ],
+  defaultVariants: {
+    size: 'large',
+    color: 'primary',
+  },
+});
+
+button(); // bold porque los valores predeterminados cumplen la condición compuesta
+```
+
+## Consulta también
+
+- [Compound Variants](./compound-variants.mdx)

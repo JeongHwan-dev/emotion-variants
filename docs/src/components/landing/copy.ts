@@ -531,4 +531,85 @@ export const copy = {
     notFoundLead: '该页面可能已被移动或删除。',
     backHome: '返回首页',
   },
+  es: {
+    description:
+      'API de variantes con seguridad de tipos para Emotion. Crea estilos de componentes con múltiples variantes sin repetir llamadas a css().',
+    docs: 'Documentación',
+    changelog: 'Registro de cambios',
+    title: 'API de variantes con seguridad de tipos para Emotion',
+    tagline: 'Compón estilos de componentes con múltiples variantes, sin repetir llamadas a css().',
+    getStarted: 'Comenzar',
+    github: 'Ver en GitHub',
+    copy: 'Copiar',
+    copied: 'Copiado',
+    featuresLabel: 'Características',
+    featuresTitle: 'Los tipos salen de tu configuración, los estilos pasan por Emotion',
+    featuresLead:
+      'Variantes compuestas y predeterminadas, estilos serializados una sola vez y nombres de clase que puedes leer. Sin configurar el bundler y sin Providers.',
+    features: [
+      [
+        'Seguridad de tipos',
+        'Inferencia completa de TypeScript para las claves, los valores y las combinaciones de las variantes. Sin casts y sin `any`.',
+      ],
+      [
+        'Variantes compuestas',
+        'Aplica estilos específicos solo cuando coinciden varias variantes, como `large` + `primary`.',
+      ],
+      [
+        'Variantes predeterminadas',
+        'Define valores predeterminados razonables para que se puedan omitir props y el componente siga teniendo estilo.',
+      ],
+      [
+        'Estilos preserializados',
+        'Los estilos base se serializan una sola vez, al definirlos. Cada llamada solo elige los estilos que coinciden para la prop `css` de Emotion.',
+      ],
+      [
+        'Listo para Emotion',
+        'Funciona con la prop `css` de `@emotion/react`. Sin configurar el bundler y sin Providers.',
+      ],
+      [
+        'Acceso a classNameMap',
+        'Lee directamente los nombres de clase generados cuando trabajes fuera de React o en pruebas.',
+      ],
+    ],
+    compareLabel: 'Before & After',
+    compareTitle: 'Míralo en código',
+    compareLead:
+      'Desplázate para ver cómo un botón hecho solo con Emotion se convierte en una única configuración de `ev()`.',
+    compare: [
+      [
+        'Estilos repartidos en tres lugares',
+        'Con Emotion a secas, las tablas de búsqueda, los tipos de props escritos a mano y los spreads condicionales dentro del componente describen el mismo botón. Añadir un `size` implica tocar cada uno de ellos.',
+      ],
+      [
+        'Una sola configuración lo contiene todo',
+        'Los estilos compartidos pasan a `base`, las tablas de búsqueda a `variants`, el spread condicional a `compoundVariants` y los valores predeterminados de los argumentos a `defaultVariants`. Un nuevo `size` es una entrada en un solo lugar.',
+      ],
+      [
+        'Tipos inferidos, un componente de una línea',
+        '`VariantProps` construye los tipos de las props a partir de la configuración. Añadir una variante no requiere editar tipos. El componente solo pasa sus props a la función de estilos.',
+      ],
+    ],
+    conceptsLabel: 'Conceptos',
+    conceptsTitle: 'Una configuración, todas las combinaciones',
+    conceptsLead: 'Elige un concepto para ver cómo cambia la configuración.',
+    concepts: [
+      ['Variants', 'Todas las opciones de estilo en un solo lugar.'],
+      ['Defaults', 'El valor que se usa cuando se omite una prop.'],
+      ['Compound', 'Estilos extra para combinaciones específicas.'],
+      ['Slots', 'Da estilo a varias partes a la vez.'],
+      ['Overrides', 'Estilos puntuales en el lugar de la llamada.'],
+      ['Extend', 'Amplía una configuración existente.'],
+      ['Responsive', 'Un valor distinto por tamaño de pantalla.'],
+      ['Types', 'Tipos de props, generados para ti.'],
+    ],
+    readDocs: 'Leer la documentación',
+    ctaTitle: 'Empieza con un componente',
+    ctaLead: 'Instala el paquete y mueve los estilos de un componente a `ev()`.',
+    license: 'Publicado bajo la licencia MIT.',
+    editOnGitHub: 'Editar esta página en GitHub',
+    notFoundTitle: 'Página no encontrada',
+    notFoundLead: 'Es posible que la página se haya movido o ya no exista.',
+    backHome: 'Volver al inicio',
+  },
 } satisfies Record<Lang, unknown>;

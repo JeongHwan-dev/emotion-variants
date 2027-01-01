@@ -1,0 +1,26 @@
+{
+  "pages": [
+    "---Primeros pasos---",
+    "introduction",
+    "installation",
+    "quick-start",
+    "---Conceptos---",
+    "variants",
+    "default-variants",
+    "compound-variants",
+    "slots",
+    "overrides",
+    "extending",
+    "responsive",
+    "---Guías---",
+    "typescript",
+    "migration",
+    "codemods",
+    "ai-integration",
+    "---Referencia---",
+    "ev",
+    "create-ev",
+    "types",
+    "changelog"
+  ]
+}

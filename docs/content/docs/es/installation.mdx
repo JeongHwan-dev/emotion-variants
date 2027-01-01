@@ -1,0 +1,90 @@
+---
+title: Instalación
+description: 'Instala emotion-variants con sus peer dependencies de Emotion y habilita la prop css.'
+---
+
+## Requisitos
+
+- **React** 16.14 o posterior: el runtime automático de JSX (`react/jsx-runtime`) llegó en la versión 16.14
+- **`@emotion/react`** 11.x
+
+## Instalación
+
+```sh tab="npm"
+npm install emotion-variants @emotion/react
+```
+
+```sh tab="pnpm"
+pnpm add emotion-variants @emotion/react
+```
+
+```sh tab="yarn"
+yarn add emotion-variants @emotion/react
+```
+
+```sh tab="bun"
+bun add emotion-variants @emotion/react
+```
+
+`@emotion/react` es la única peer dependency. Serializa tus estilos para la prop `css`.
+
+[`className()` y `classNameMap()`](./ev.mdx#createclassname) reciben de ti una función `css` de Emotion, normalmente la de `@emotion/css`. Instala `@emotion/css` solo si los usas.
+
+## Habilita la prop css
+
+`emotion-variants` devuelve valores que pasas a la prop `css` de Emotion. Asegúrate de que tu proyecto esté configurado para usarla. La configuración más sencilla apunta el runtime automático de JSX a Emotion:
+
+```json
+// tsconfig.json
+{
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "@emotion/react"
+  }
+}
+```
+
+Ambas opciones son obligatorias. `jsxImportSource` no tiene efecto con `"jsx": "react"`: esa es la transformación clásica, que llama a `React.createElement` y nunca consulta un origen de importación.
+
+O por archivo, para un proyecto que no puede cambiar la configuración de forma global:
+
+```tsx
+/** @jsxImportSource @emotion/react */
+```
+
+El pragma también necesita el runtime automático, así que debe ser lo primero del archivo y el archivo debe compilarse con `react-jsx`. En versiones de React anteriores a la 16.14, usa en su lugar el [plugin de Babel de Emotion](https://emotion.sh/docs/css-prop#babel-plugin) con la transformación clásica.
+
+Consulta la [guía de instalación de Emotion](https://emotion.sh/docs/css-prop) para otras configuraciones (Next.js, Vite, etc.).
+
+## Verificación
+
+Crea un componente pequeño y renderízalo. Si TypeScript autocompleta `size` dentro de `button({ ... })`, todo está listo.
+
+```tsx
+import type { ComponentPropsWithoutRef } from 'react';
+import { ev, type VariantProps } from 'emotion-variants';
+
+const button = ev({
+  base: {
+    padding: '8px 16px',
+  },
+  variants: {
+    size: {
+      sm: {
+        fontSize: 12,
+      },
+      lg: {
+        fontSize: 16,
+      },
+    },
+  },
+});
+
+type ButtonProps = ComponentPropsWithoutRef<'button'> & VariantProps<typeof button>;
+
+export function Button({ size, ...rest }: ButtonProps) {
+  return <button css={button({ size })} {...rest} />;
+}
+```
+
+Siguiente: [Inicio rápido](./quick-start.mdx).
