@@ -148,6 +148,10 @@ fix(core): handle three edge cases found in review
 - `variants()` returns a copy, so changing it no longer affects the function.
 ```
 
+## Code of conduct
+
+Everyone who takes part in this project is expected to follow the [Code of Conduct](./CODE_OF_CONDUCT.md).
+
 ## Reporting security issues
 
 Please don't open a public issue for a vulnerability. Follow [SECURITY.md](./SECURITY.md) instead.
